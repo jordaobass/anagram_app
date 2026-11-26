@@ -83,10 +83,13 @@ class ControladorBiblioteca extends Notifier<EstadoBiblioteca> {
     return EstadoBiblioteca(carregando: conectada);
   }
 
-  RepositorioPedaleira? get _repositorio => ref.read(conexaoProvider.notifier).repositorio;
+  /// Nulo também com a lista já descartada (o app fechou durante uma leitura):
+  /// a resposta que chega depois cai no "não é mais a mesma conexão" de cada
+  /// passo, em vez de usar o `ref` morto.
+  RepositorioPedaleira? get _repositorio => ref.mounted ? ref.read(conexaoProvider.notifier).repositorio : null;
 
   /// A conexão de [repositorio] ainda é a de agora (o cabo não saiu nem
-  /// reconectou durante a espera).
+  /// reconectou durante a espera) e a lista ainda existe.
   bool _mesmaConexao(RepositorioPedaleira repositorio) => identical(_repositorio, repositorio);
 
   /// Descobre as áreas (e a ativa) antes da primeira lista. Se os ajustes não
