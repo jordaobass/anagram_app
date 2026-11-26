@@ -15,15 +15,8 @@ import 'package:anagram_app/nucleo/protocolo/api_anagram.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../apoio/esperar_lista.dart';
 import '../apoio/fixtures.dart';
-
-Future<void> _esperarLista(ProviderContainer container) async {
-  for (var i = 0; i < 500; i++) {
-    final estado = container.read(bibliotecaProvider);
-    if (!estado.carregando && estado.ocupados.isNotEmpty) return;
-    await Future<void>.delayed(const Duration(milliseconds: 2));
-  }
-}
 
 typedef _Bancada = (ProviderContainer, SaidaMidiDemonstracao);
 
@@ -36,7 +29,7 @@ Future<_Bancada> _conectar({void Function(TransporteDemonstracao)? ajuste}) asyn
   ]);
   container.read(bibliotecaProvider);
   await container.read(conexaoProvider.notifier).conectarDemonstracao();
-  await _esperarLista(container);
+  await esperarLista(container);
   return (container, midi);
 }
 
@@ -45,7 +38,7 @@ TransporteDemonstracao _pedaleira(ProviderContainer container) =>
 
 Future<void> _irPara(ProviderContainer container, String area) async {
   await container.read(bibliotecaProvider.notifier).selecionarArea(area);
-  await _esperarLista(container);
+  await esperarLista(container);
 }
 
 void main() {
@@ -58,7 +51,7 @@ void main() {
 
     await container.read(conexaoProvider.notifier).desconectar();
     await container.read(conexaoProvider.notifier).conectarDemonstracao();
-    await _esperarLista(container);
+    await esperarLista(container);
     final pedaleira = _pedaleira(container);
     final nomeNaPadrao = pedaleira.conteudoDoSlot(1)!['preset']['name'];
     // depois de reconectar a lista volta para a área ativa ("user")

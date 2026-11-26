@@ -7,6 +7,7 @@ import 'package:anagram_app/apresentacao/textos.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../apoio/conexao_demo.dart';
+import '../apoio/esperar_lista.dart';
 import '../apoio/fixtures.dart';
 import '../apoio/textos_pt.dart';
 
@@ -30,7 +31,7 @@ void main() {
   test('should_reload_the_list_and_open_the_current_preset_when_the_slot_changed_outside_the_app', () async {
     final (container, pedaleira) = await conectarDemonstracao();
     container.read(bibliotecaProvider); // nasce e agenda a leitura da lista
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await esperarLista(container);
     expect(container.read(bibliotecaProvider).resumo(SlotPreset(3))?.id, isNotEmpty);
     final novo = lerExemplo('13');
     pedaleira.substituirSlot(3, novo);
