@@ -1,0 +1,49 @@
+# Análise e testes do app (mobile/) em todo PR e em push para main e release/*.
+# Roda no mesmo container Linux do desenvolvimento: as capturas de referência
+# (test/capturas/goldens) são renderizadas no Linux, então não há job de
+# macOS nem de Windows. Falhando uma captura, as diferenças vão como artefato.
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'release/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: ghcr.io/cirruslabs/flutter:3.41.7
+    env:
+      PUB_CACHE: /root/.pub-cache
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: /root/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('mobile/pubspec.lock') }}
+          restore-keys: pub-${{ runner.os }}-
+      - name: Dependências
+        run: flutter pub get
+      - name: Análise
+        run: flutter analyze
+      - name: Testes
+        run: flutter test
+      - name: Diferenças das capturas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-com-diferenca
+          path: mobile/test/capturas/failures/
+          if-no-files-found: ignore
