@@ -18,8 +18,9 @@ import 'estado_editor.dart';
 
 mixin GravacaoDoEditor on Notifier<EstadoEditor>, AoVivoDoEditor {
   /// Program Change para o slot; devolve se a pedaleira passou a estar nele.
+  /// [depoisDeSalvar]: sem a troca, o motivo vai para o registro.
   @protected
-  Future<bool> trocarSlotNaPedaleira(SlotPreset slot);
+  Future<bool> trocarSlotNaPedaleira(SlotPreset slot, {bool depoisDeSalvar = false});
 
   /// Salvar (Cmd+S): grava no slot aberto, sem perguntar — é a origem.
   /// Antes relê o slot: se ele mudou por fora desde que foi aberto, nada é
@@ -125,7 +126,7 @@ mixin GravacaoDoEditor on Notifier<EstadoEditor>, AoVivoDoEditor {
     final uuidSalvo = relido.uuid;
     final atual = !editou ? relido : (uuidSalvo == null ? editadoDurante : editadoDurante.comUuid(uuidSalvo));
     state = state.copiar(slot: slot, area: area, original: relido, atual: atual);
-    final trocou = await trocarSlotNaPedaleira(slot);
+    final trocou = await trocarSlotNaPedaleira(slot, depoisDeSalvar: true);
     state = state.copiar(slotNaPedaleira: trocou);
     ref.read(bibliotecaProvider.notifier).registrarSalvo(slot, relido.nome, id: relido.uuid);
     // o Program Change fez a pedaleira tocar a versão gravada; a edição feita
