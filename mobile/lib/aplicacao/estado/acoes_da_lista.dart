@@ -10,6 +10,7 @@ import '../../nucleo/protocolo/erros_anagram.dart';
 import '../../nucleo/resultado.dart';
 import '../copias/copia_automatica.dart';
 import '../provedores.dart';
+import '../registro_de_gravacao.dart';
 import 'controlador_biblioteca.dart';
 import 'controlador_conexao.dart';
 import 'controlador_editor.dart';
@@ -36,8 +37,10 @@ class AcoesDaLista {
     if (await _ref.read(guardaDeCopiaProvider)?.lerEGuardar(repositorio, slot, area) case final erro?) {
       return Falha(erro);
     }
+    final antes = biblioteca.resumo(slot);
     final resultado = await repositorio.excluir(slot, area: area);
     if (resultado is Sucesso) {
+      registrarGravacaoDoResumo(AcaoDeGravacao.limpar, slot, antes, area: area);
       _ref.read(bibliotecaProvider.notifier).registrarVazio(slot);
       _ref.read(editorProvider.notifier).aoLimparSlot(slot, area: area);
     }

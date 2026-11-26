@@ -16,6 +16,7 @@ import '../../nucleo/protocolo/erros_anagram.dart';
 import '../../nucleo/resultado.dart';
 import '../casos_de_uso/salvar_no_slot.dart';
 import '../copias/copia_automatica.dart';
+import '../registro_de_gravacao.dart';
 import 'controlador_biblioteca.dart';
 import 'controlador_conexao.dart';
 import 'controlador_editor.dart';
@@ -124,10 +125,23 @@ class ControladorOrganizar extends Notifier<OperacaoPendente?> {
     final feito = pendente.operacao == OperacaoPreset.mover
         ? await repositorio.trocarPresets(origem, destino, area: area)
         : await repositorio.trocarBancos(origem.banco, destino.banco, area: area);
+    if (feito is Sucesso) _registrarTroca(pendente, destino, area);
     return switch (feito) {
       Sucesso() => Organizado(pendente.operacao, origem, destino),
       Falha(:final erro) => FalhaAoOrganizar(erro),
     };
+  }
+
+  /// Mover e trocar bancos não leem os slots: o preset de cada um vem da lista.
+  void _registrarTroca(OperacaoPendente pendente, SlotPreset destino, String? area) {
+    final origem = pendente.origem;
+    if (pendente.operacao == OperacaoPreset.trocarBanco) {
+      registrarGravacao(AcaoDeGravacao.trocarBancos, 'B${origem.banco}↔B${destino.banco}', area: area);
+      return;
+    }
+    final lista = ref.read(bibliotecaProvider);
+    registrarGravacaoDoResumo(AcaoDeGravacao.mover, destino, lista.resumo(origem), area: area);
+    registrarGravacaoDoResumo(AcaoDeGravacao.mover, origem, lista.resumo(destino), area: area);
   }
 
   /// Os slots que uma troca reescreve: os dois presets, ou os três de cada banco.
@@ -153,7 +167,7 @@ class ControladorOrganizar extends Notifier<OperacaoPendente?> {
     // dois presets com o mesmo uuid confundiriam a pedaleira e a lista
     final copia = original.comUuid(novoUuidPreset());
     final gravacao = await SalvarNoSlot(repositorio, copia: ref.read(guardaDeCopiaProvider))
-        .executar(destino, copia, sobrescreverConfirmado: confirmado, area: area);
+        .executar(destino, copia, sobrescreverConfirmado: confirmado, area: area, acao: AcaoDeGravacao.clonar);
     return switch (gravacao) {
       PresetSalvo() => Organizado(OperacaoPreset.clonar, origem, destino),
       SlotOcupado(:final nomeAtual) => DestinoOcupado(destino, nomeAtual),

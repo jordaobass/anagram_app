@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../nucleo/mcp/ferramenta_mcp.dart';
 import '../casos_de_uso/salvar_no_slot.dart';
+import '../registro_de_gravacao.dart';
 import 'avisos_mcp.dart';
 import 'sessao_mcp.dart';
 
@@ -41,7 +42,7 @@ class SalvarPreset extends FerramentaMcp {
       return ResultadoFerramenta.recusa('The preset changed while the player was confirming; nothing was saved. '
           'Call save_preset again so the player confirms the current version.');
     }
-    return _gravado(await sessao.editor.salvar());
+    return _gravado(await sessao.editor.salvar(acao: AcaoDeGravacao.mcp));
   }
 
   static ResultadoFerramenta _gravado(ResultadoSalvar? resultado) => switch (resultado) {

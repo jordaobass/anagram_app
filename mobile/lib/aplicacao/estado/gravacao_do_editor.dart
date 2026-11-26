@@ -11,6 +11,7 @@ import '../../nucleo/modelo/slot_preset.dart';
 import '../../nucleo/protocolo/erros_anagram.dart';
 import '../casos_de_uso/salvar_no_slot.dart';
 import '../copias/copia_automatica.dart';
+import '../registro_de_gravacao.dart';
 import 'ao_vivo_do_editor.dart';
 import 'controlador_biblioteca.dart';
 import 'estado_editor.dart';
@@ -29,7 +30,8 @@ mixin GravacaoDoEditor on Notifier<EstadoEditor>, AoVivoDoEditor {
   /// como": gravar direto poria o preset no mesmo número de outra área.
   /// Com a fábrica na tela, devolve null sem escolher destino: a cópia
   /// pergunta primeiro a área (a tela cuida disso).
-  Future<ResultadoSalvar?> salvar({bool mesmoAlteradoFora = false}) async {
+  /// [acao] só muda o que vai para o registro (o save_preset da IA é [AcaoDeGravacao.mcp]).
+  Future<ResultadoSalvar?> salvar({bool mesmoAlteradoFora = false, AcaoDeGravacao acao = AcaoDeGravacao.salvar}) async {
     if (_motivoParaNaoGravar() case final recusa?) return recusa;
     if (ref.read(bibliotecaProvider).naFabrica) return null;
     final slot = state.slot;
@@ -39,7 +41,7 @@ mixin GravacaoDoEditor on Notifier<EstadoEditor>, AoVivoDoEditor {
     }
     // importado (sem original) não é o que está no slot: pergunta antes
     final original = state.original;
-    return _gravar(slot, confirmado: original != null, aberto: mesmoAlteradoFora ? null : original);
+    return _gravar(slot, confirmado: original != null, aberto: mesmoAlteradoFora ? null : original, acao: acao);
   }
 
   /// Salvar como: slot ocupado e diferente da origem volta [SlotOcupado] até
@@ -49,7 +51,8 @@ mixin GravacaoDoEditor on Notifier<EstadoEditor>, AoVivoDoEditor {
     if (_motivoParaNaoGravar() case final recusa?) return recusa;
     final origem = slot == state.slot && _slotNaAreaDaTela;
     final aberto = origem && !confirmado ? state.original : null;
-    final resultado = await _gravar(slot, confirmado: confirmado || origem, aberto: aberto);
+    final resultado =
+        await _gravar(slot, confirmado: confirmado || origem, aberto: aberto, acao: AcaoDeGravacao.salvarComo);
     if (resultado is! SlotOcupado && resultado is! SlotAlteradoFora) state = state.copiar(escolhendoDestino: false);
     return resultado;
   }
@@ -79,7 +82,8 @@ mixin GravacaoDoEditor on Notifier<EstadoEditor>, AoVivoDoEditor {
 
   /// [aberto]: o que o app leu do slot ao abrir; com ele, o slot é relido e
   /// só é gravado se ainda tiver isso.
-  Future<ResultadoSalvar> _gravar(SlotPreset slot, {required bool confirmado, DocumentoPreset? aberto}) async {
+  Future<ResultadoSalvar> _gravar(SlotPreset slot,
+      {required bool confirmado, DocumentoPreset? aberto, required AcaoDeGravacao acao}) async {
     final repositorio = repositorioAtual;
     final atual = state.atual;
     if (repositorio == null || atual == null) {
@@ -94,13 +98,19 @@ mixin GravacaoDoEditor on Notifier<EstadoEditor>, AoVivoDoEditor {
     state = state.copiar(salvando: true);
     try {
       final resultado = await SalvarNoSlot(repositorio, copia: ref.read(guardaDeCopiaProvider))
-          .executar(slot, documento, sobrescreverConfirmado: confirmado, area: area, aberto: aberto);
+          .executar(slot, documento,
+              sobrescreverConfirmado: confirmado, area: area, aberto: aberto, acao: _acaoDoRegistro(acao));
       if (resultado case PresetSalvo(:final relido)) await _aplicarSalvo(slot, area, relido, gravado: atual);
       return resultado;
     } finally {
       state = state.copiar(salvando: false);
     }
   }
+
+  /// Sem original, o que vai para o slot não veio de slot nenhum (importado,
+  /// backup ou novo): o registro diz isso em vez de "salvar".
+  AcaoDeGravacao _acaoDoRegistro(AcaoDeGravacao pedida) =>
+      state.original == null && pedida != AcaoDeGravacao.mcp ? AcaoDeGravacao.importar : pedida;
 
   /// [gravado] é o documento que estava aberto quando a gravação começou. Se a
   /// pessoa editou nesse meio-tempo (knob, bypass, nome), a edição fica na
