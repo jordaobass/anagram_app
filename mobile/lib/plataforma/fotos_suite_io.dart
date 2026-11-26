@@ -1,6 +1,10 @@
 // A pasta de dados do Darkglass Suite é a "appData" do Electron mais
 // "Darkglass Suite" (main.js do Suite 6.11.4); os tons baixados do TONE3000
 // ficam em t3k/<neural-models-t3k|irs-t3k>/<id>/tone.jpg (função rQe).
+// No Windows o Suite vem da Microsoft Store (MSIX): o "appData" dele é
+// virtualizado em %LOCALAPPDATA%\Packages\<pacote>\LocalCache\Roaming, e o
+// %APPDATA% que este app enxerga não tem a pasta (conferido numa instalação
+// real do Suite pela loja). Por isso a do pacote é procurada primeiro.
 // No macOS com sandbox, o HOME aponta para o contêiner do app e a pasta não é
 // achada: o bloco fica com a arte dele, sem erro.
 import 'dart:io';
@@ -9,9 +13,32 @@ import 'package:flutter/widgets.dart';
 
 import 'fotos_suite.dart';
 
-FotosDoSuite? fotosDoSuiteInstalado() {
-  final pasta = pastaDoSuite(Platform.operatingSystem, Platform.environment);
-  return pasta == null || !pasta.existsSync() ? null : FotosNaPasta(pasta.path);
+FotosDoSuite? fotosDoSuiteInstalado() => fotosDoSuiteDe(Platform.operatingSystem, Platform.environment);
+
+FotosDoSuite? fotosDoSuiteDe(String sistema, Map<String, String> ambiente) {
+  final candidatas = [
+    if (sistema == 'windows') ..._pastasDoSuiteDaLoja(ambiente),
+    ?pastaDoSuite(sistema, ambiente),
+  ];
+  for (final pasta in candidatas) {
+    if (pasta.existsSync()) return FotosNaPasta(pasta.path);
+  }
+  return null;
+}
+
+const _prefixoPacoteDaLoja = 'DarkglassElectronics.DarkglassSuite_';
+
+/// A pasta de dados do Suite dentro de cada pacote MSIX dele instalado.
+Iterable<Directory> _pastasDoSuiteDaLoja(Map<String, String> ambiente) {
+  final local = ambiente['LOCALAPPDATA']?.trim();
+  if (local == null || local.isEmpty) return const [];
+  final pacotes = Directory(_juntar([local, 'Packages'])!);
+  if (!pacotes.existsSync()) return const [];
+  return pacotes
+      .listSync(followLinks: false)
+      .whereType<Directory>()
+      .where((pacote) => pacote.uri.pathSegments.lastWhere((s) => s.isNotEmpty).startsWith(_prefixoPacoteDaLoja))
+      .map((pacote) => Directory(_juntar([pacote.path, 'LocalCache', 'Roaming', 'Darkglass Suite'])!));
 }
 
 ImageProvider? imagemDeArquivo(String caminho) => FileImage(File(caminho));
