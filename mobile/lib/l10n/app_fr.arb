@@ -97,6 +97,8 @@
   "renomearPresetSemantica": "Renommer le preset {nome}",
   "avisoAoVivoDesligado": "DIRECT COUPÉ — les modifications restent dans l’app, la pédale ne change pas.",
   "avisoAudicao": "ÉCOUTE — la pédale reste sur son propre emplacement (pas de MIDI USB).",
+  "avisoCopiaTemporaria": "La pédale joue une copie temporaire. Enregistrez avec ENREGISTRER de l’app : le Save de la pédale crée un nouveau preset.",
+  "dicaCopiaTemporaria": "En direct, l’app envoie le preset modifié comme une copie temporaire, hors de tout emplacement. Le Save de l’écran de la pédale enregistre cette copie dans le prochain emplacement libre au lieu de remplacer celui qui est ouvert ; ENREGISTRER dans l’app enregistre dans l’emplacement ouvert et y ramène la pédale.",
   "naoSalvo": "NON ENREGISTRÉ",
   "escolhaUmPreset": "Choisissez un preset",
   "slotEstaVazio": "L’emplacement {slot} est vide",

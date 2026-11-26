@@ -684,6 +684,18 @@ abstract class AppLocalizations {
   /// **'AUDIÇÃO — a pedaleira continua no slot dela (sem USB MIDI).'**
   String get avisoAudicao;
 
+  /// Faixa do preset, Ao vivo ligado com edição não salva (ou sem o Program Change): o Save da tela da pedaleira grava a cópia temporária no próximo slot livre.
+  ///
+  /// In pt, this message translates to:
+  /// **'A pedaleira está tocando uma cópia temporária. Salve pelo SALVAR do app — o Save da pedaleira cria um preset novo.'**
+  String get avisoCopiaTemporaria;
+
+  /// No description provided for @dicaCopiaTemporaria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao vivo, o app manda o preset editado como uma cópia temporária, fora de qualquer slot. O Save da tela da pedaleira grava essa cópia no próximo slot livre, em vez de substituir o slot aberto; o SALVAR do app grava no slot aberto e volta a pedaleira para ele.'**
+  String get dicaCopiaTemporaria;
+
   /// No description provided for @naoSalvo.
   ///
   /// In pt, this message translates to:

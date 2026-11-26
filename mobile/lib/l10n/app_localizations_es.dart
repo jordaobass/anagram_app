@@ -368,6 +368,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'AUDICIÓN — la pedalera sigue en su slot (sin USB MIDI).';
 
   @override
+  String get avisoCopiaTemporaria =>
+      'La pedalera está sonando una copia temporal. Guarda con el GUARDAR de la app: el Save de la pedalera crea un preset nuevo.';
+
+  @override
+  String get dicaCopiaTemporaria =>
+      'En vivo, la app envía el preset editado como una copia temporal, fuera de cualquier slot. El Save de la pantalla de la pedalera graba esa copia en el siguiente slot libre en lugar de reemplazar el slot abierto; el GUARDAR de la app graba en el slot abierto y devuelve la pedalera a él.';
+
+  @override
   String get naoSalvo => 'SIN GUARDAR';
 
   @override

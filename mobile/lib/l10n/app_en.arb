@@ -97,6 +97,8 @@
   "renomearPresetSemantica": "Rename preset {nome}",
   "avisoAoVivoDesligado": "LIVE OFF — edits stay in the app, the pedal doesn't change.",
   "avisoAudicao": "PREVIEW — the pedal stays on its own slot (no USB MIDI).",
+  "avisoCopiaTemporaria": "The pedal is playing a temporary copy. Save with the app's SAVE — the pedal's Save creates a new preset.",
+  "dicaCopiaTemporaria": "In live mode the app sends the edited preset as a temporary copy that lives in no slot. Pressing Save on the pedal's screen writes that copy to the next free slot instead of replacing the open one; the app's SAVE writes to the open slot and switches the pedal back to it.",
   "naoSalvo": "NOT SAVED",
   "escolhaUmPreset": "Pick a preset",
   "slotEstaVazio": "Slot {slot} is empty",

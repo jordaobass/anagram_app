@@ -65,6 +65,12 @@ class EstadoEditor {
     return !identical(editado, gravado) && editado.assinaturaSemCena != gravado.assinaturaSemCena;
   }
 
+  /// A pedaleira toca uma cópia temporária (try_anagram_preset), fora de
+  /// qualquer slot: com Ao vivo ligado, há edição não salva ou o Program
+  /// Change não a levou ao slot aberto. O Save da TELA da pedaleira grava essa
+  /// cópia no próximo slot livre, não no slot aberto.
+  bool get pedaleiraNaCopiaTemporaria => aoVivo && atual != null && (naoSalvo || !slotNaPedaleira);
+
   BlocoPreset? get blocoSelecionado {
     final posicao = selecionado;
     return posicao == null ? null : atual?.bloco(posicao);
