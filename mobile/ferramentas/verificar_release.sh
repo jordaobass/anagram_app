@@ -3,7 +3,8 @@
 # versão com a arte da pedaleira (a mesma da tela da Anagram), e só ela: as
 # miniaturas de anagramanswers.com (A2) não vão para o público.
 # Entram as fotos dos gabinetes do Suite (dg_cab_*.webp, A13) e os presets de
-# fábrica que o Suite traz embutidos (fabrica.json, U18).
+# fábrica que o Suite traz embutidos (fabrica.json, U18). E os links de
+# download dos READMEs têm de estar na versão do pubspec (RELEASE_CHECK=1).
 # A pasta assets/blocos_terceiros/ é declarada no pubspec e o Flutter embarca
 # TUDO o que estiver nela, por isso ela tem de sair de um clone limpo:
 #   git clone … && cd mobile
@@ -43,4 +44,12 @@ loja=$(find "$pasta" -type f -name 'mk_*.png' | wc -l)
 registrados=$(grep -c '"origem": *"marketplace"' "$pasta/indice.json" || true)
 [ "$loja" -eq "$registrados" ] || falhar "$loja imagens mk_*.png, mas $registrados entradas do Marketplace no indice.json."
 
-echo "ok: $pedaleira imagens da pedaleira e $loja do Marketplace, nenhum outro arquivo de terceiros."
+# os links de download dos READMEs têm de apontar para a versão do pubspec:
+# fora do release o teste aceita a versão publicada anterior (RELEASE_CHECK)
+if ! (cd "$raiz" && RELEASE_CHECK=1 flutter test test/versao/links_download_readme_test.dart >/dev/null 2>&1); then
+  echo "ERRO: os links de download do README.md/README.pt-BR.md não apontam para a versão do pubspec." >&2
+  echo "Veja: cd mobile && RELEASE_CHECK=1 flutter test test/versao/links_download_readme_test.dart" >&2
+  exit 1
+fi
+
+echo "ok: READMEs apontam para a versão do pubspec; $pedaleira imagens da pedaleira e $loja do Marketplace, nenhum outro arquivo de terceiros."
