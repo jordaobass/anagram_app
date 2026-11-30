@@ -17,6 +17,7 @@ import '../aplicacao/tema.dart';
 import '../aplicacao/versao_nova.dart';
 import '../l10n/app_localizations.dart';
 import 'rotas.dart';
+import 'tema/estilos_editor.dart';
 import 'tema/tema_app.dart';
 
 class AppAnagram extends ConsumerStatefulWidget {
@@ -47,12 +48,15 @@ class _AppAnagramState extends ConsumerState<AppAnagram> {
     // conexão, não só quando alguma tela os pede; ouvir não redesenha o app
     ref.listen(blocosDaPedaleiraProvider, (_, _) {});
     final escolhido = ref.watch(idiomaProvider);
+    final tema = ref.watch(temaProvider);
+    // um estilo de editor vale nos dois brilhos do sistema: é sempre escuro
+    final estilo = EstilosEditor.paleta(tema);
     return MaterialApp.router(
       title: AppAnagram.titulo,
       debugShowCheckedModeBanner: false,
-      theme: TemaApp.claro(),
-      darkTheme: TemaApp.escuro(),
-      themeMode: _modo(ref.watch(temaProvider)),
+      theme: estilo == null ? TemaApp.claro() : TemaApp.doEstilo(estilo),
+      darkTheme: estilo == null ? TemaApp.escuro() : TemaApp.doEstilo(estilo),
+      themeMode: _modo(tema),
       routerConfig: _roteador,
       locale: escolhido == null ? null : Locale(escolhido.codigo),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -65,5 +69,6 @@ class _AppAnagramState extends ConsumerState<AppAnagram> {
         EscolhaTema.sistema => ThemeMode.system,
         EscolhaTema.escuro => ThemeMode.dark,
         EscolhaTema.claro => ThemeMode.light,
+        EscolhaTema.estudio || EscolhaTema.grade || EscolhaTema.mono || EscolhaTema.rack => ThemeMode.dark,
       };
 }

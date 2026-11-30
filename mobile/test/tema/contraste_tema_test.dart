@@ -1,7 +1,9 @@
-// Contraste dos pares por papel nos DOIS temas, medido com a luminância da cor
+// Contraste dos pares por papel no case (escuro e claro) e nos estilos do
+// editor (DECISOES TC7), medido com a luminância da cor
 // de verdade (Color.computeLuminance), não lido de texto. Texto e ícone que
 // informam: 4,5:1 (WCAG AA). Traço que é o único sinal de um estado (anel de
 // foco, contorno da seleção, arco do knob, fita da família): 3:1.
+import 'package:anagram_app/apresentacao/tema/estilos_editor.dart';
 import 'package:anagram_app/apresentacao/tema/paleta.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +18,11 @@ void _passa(String par, Color frente, Color fundo, double minimo) =>
         reason: '$par: ${contraste(frente, fundo).toStringAsFixed(2)}:1, mínimo $minimo:1');
 
 void main() {
-  for (final (nome, p) in [('escuro', Paleta.escura), ('claro', Paleta.clara)]) {
+  for (final (nome, p) in [
+    ('escuro', Paleta.escura),
+    ('claro', Paleta.clara),
+    for (final MapEntry(key: tema, value: nome) in EstilosEditor.nomes.entries) (nome, EstilosEditor.paleta(tema)!),
+  ]) {
     final superficies = {'fundo-case': p.fundoCase, 'painel': p.painel, 'painel-elevado': p.painelElevado};
 
     test('should_keep_text_roles_above_aa_on_every_surface_in_the_${nome}_theme', () {

@@ -13,6 +13,9 @@ abstract final class TemaApp {
 
   static ThemeData claro() => _tema(Paleta.clara);
 
+  /// Um dos estilos do editor (DECISOES TC7): o mesmo desenho sobre outra paleta.
+  static ThemeData doEstilo(Paleta paleta) => _tema(paleta);
+
   /// O tema da área de configuração de um bloco temático: o mesmo desenho
   /// do app sobre a paleta e a tipografia do painel; os botões de contorno
   /// viram placas (fundo elevado, forma do painel).
