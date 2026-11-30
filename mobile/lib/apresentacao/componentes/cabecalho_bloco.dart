@@ -32,7 +32,7 @@ class CabecalhoBloco extends ConsumerWidget {
           ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               identidade,
               const SizedBox(height: Espacos.s),
-              Align(alignment: Alignment.centerRight, child: acoes),
+              Align(alignment: AlignmentDirectional.centerEnd, child: acoes),
             ])
           : Row(children: [Expanded(child: identidade), acoes]),
     );

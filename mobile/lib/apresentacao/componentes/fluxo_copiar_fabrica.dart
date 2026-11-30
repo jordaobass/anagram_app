@@ -54,7 +54,7 @@ Future<String?> _escolherArea(BuildContext context, AreasDaPedaleira areas) asyn
         Padding(
           padding: const EdgeInsets.fromLTRB(Espacos.l, Espacos.s, Espacos.l, 0),
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: BotaoCancelarDialogo(rotulo: l.cancelar, aoTocar: () => Navigator.pop(contexto)),
           ),
         ),

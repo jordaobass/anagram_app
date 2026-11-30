@@ -153,11 +153,19 @@ class _Fita extends StatelessWidget {
         ),
         if (naoSalvo) ...[
           const SizedBox(width: Espacos.s),
-          Container(
-            key: const ValueKey('selo-nao-salvo'),
-            padding: const EdgeInsets.symmetric(horizontal: Espacos.s, vertical: Espacos.xxs),
-            color: context.cores.fitaAlerta,
-            child: Text(AppLocalizations.of(context).naoSalvo, style: tema.labelMedium?.copyWith(color: context.cores.sobreAlerta)),
+          // em idioma de palavra longa ("NICHT GESPEICHERT") e na janela
+          // mínima, o selo encolhe em vez de estourar a fita (DECISOES I6)
+          Flexible(
+            child: Container(
+              key: const ValueKey('selo-nao-salvo'),
+              padding: const EdgeInsets.symmetric(horizontal: Espacos.s, vertical: Espacos.xxs),
+              color: context.cores.fitaAlerta,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(AppLocalizations.of(context).naoSalvo,
+                    style: tema.labelMedium?.copyWith(color: context.cores.sobreAlerta)),
+              ),
+            ),
           ),
         ],
       ]),

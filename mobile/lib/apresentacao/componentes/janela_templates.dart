@@ -133,7 +133,7 @@ class SeparadorGrupo extends StatelessWidget {
         width: largura,
         margin: const EdgeInsets.symmetric(horizontal: Espacos.m),
         padding: const EdgeInsets.symmetric(horizontal: Espacos.s),
-        decoration: BoxDecoration(border: Border(left: BorderSide(color: estilo.tintaTexto))),
+        decoration: BoxDecoration(border: BorderDirectional(start: BorderSide(color: estilo.tintaTexto))),
         alignment: Alignment.center,
         child: Text(texto.toUpperCase(),
             key: const ValueKey('separador-templates-app'),

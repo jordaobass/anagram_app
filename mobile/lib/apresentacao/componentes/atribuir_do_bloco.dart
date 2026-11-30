@@ -31,7 +31,7 @@ class AtribuirDoBloco extends ConsumerWidget {
     final definicao = ref.watch(definicaoBlocoProvider(bloco.uri));
     final footswitch = id.tipo == TipoControle.footswitch;
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: OutlinedButton.icon(
         key: const ValueKey('atribuir-do-bloco'),
         icon: const Icon(Icons.add_link),
@@ -67,7 +67,7 @@ class AtribuirDoBloco extends ConsumerWidget {
         onPressed: () => Navigator.pop(contexto, parametro),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: Medidas.alvoMinimo),
-          child: Align(alignment: Alignment.centerLeft, child: Text(nome)),
+          child: Align(alignment: AlignmentDirectional.centerStart, child: Text(nome)),
         ),
       );
 }

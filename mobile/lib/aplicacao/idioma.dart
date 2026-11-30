@@ -10,16 +10,53 @@ enum IdiomaApp {
   portugues('pt'),
   ingles('en'),
   espanhol('es'),
-  frances('fr');
+  frances('fr'),
+  polones('pl'),
+  alemao('de'),
+  italiano('it'),
+  holandes('nl'),
+  sueco('sv'),
+  dinamarques('da'),
+  noruegues('nb'),
+  finlandes('fi'),
+  tcheco('cs'),
+  eslovaco('sk'),
+  hungaro('hu'),
+  romeno('ro'),
+  croata('hr'),
+  grego('el'),
+  ucraniano('uk'),
+  russo('ru'),
+  turco('tr'),
+  arabe('ar'),
+  hebraico('he'),
+  persa('fa'),
+  urdu('ur'),
+  hindi('hi'),
+  bengali('bn'),
+  tamil('ta'),
+  indonesio('id'),
+  malaio('ms'),
+  vietnamita('vi'),
+  tailandes('th'),
+  japones('ja'),
+  coreano('ko'),
+  chines('zh');
 
   const IdiomaApp(this.codigo);
   final String codigo;
 
   static IdiomaApp? doCodigo(String? codigo) => values.where((i) => i.codigo == codigo).firstOrNull;
 
-  /// O do sistema, se for um dos quatro; qualquer outro cai no inglês.
-  static IdiomaApp doSistema(String codigoSistema) =>
-      doCodigo(codigoSistema.toLowerCase().split(RegExp('[-_]')).first) ?? ingles;
+  /// O do sistema, se o app o tiver; qualquer outro cai no inglês. Alguns
+  /// sistemas ainda mandam códigos antigos ou genéricos: "no" é o norueguês
+  /// (bokmål), "iw" o hebraico e "in" o indonésio.
+  static IdiomaApp doSistema(String codigoSistema) {
+    final codigo = codigoSistema.toLowerCase().split(RegExp('[-_]')).first;
+    return doCodigo(_codigosAntigos[codigo] ?? codigo) ?? ingles;
+  }
+
+  static const _codigosAntigos = {'no': 'nb', 'nn': 'nb', 'iw': 'he', 'in': 'id'};
 }
 
 final preferenciasIdiomaProvider = Provider<PreferenciasIdioma>((ref) => PreferenciasIdiomaLocais());
