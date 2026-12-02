@@ -178,6 +178,10 @@ abstract final class Medidas {
   static const double setaChip = 18;
   static const double larguraDialogo = 440;
 
+  /// O botão do idioma nas Configurações: cabe o nome mais longo ("Bahasa
+  /// Indonesia") sem esticar pela tela toda.
+  static const double larguraSeletorIdioma = 280;
+
   /// Biblioteca de efeitos: cabe uma lista confortável no notebook, e no
   /// celular o diálogo encolhe até a tela.
   static const double larguraBiblioteca = 560;

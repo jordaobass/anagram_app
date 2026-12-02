@@ -40,7 +40,12 @@ class EditorPrincipal extends ConsumerWidget {
         SizedBox(height: espaco),
         MolduraCase(
           preenchimento: const EdgeInsets.all(Espacos.m),
-          child: compacto ? const GradeCompacta() : const GradeBlocos(),
+          // a cadeia segue o sinal da pedaleira, da entrada à saída: sempre da
+          // esquerda para a direita, mesmo num idioma escrito ao contrário (I7)
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: compacto ? const GradeCompacta() : const GradeBlocos(),
+          ),
         ),
         SizedBox(height: espaco),
         if (ref.watch(editorProvider.select((e) => e.blocoSelecionado != null))) _painel() else const DicaMontarCadeia(),
@@ -51,6 +56,10 @@ class EditorPrincipal extends ConsumerWidget {
   }
 
   Widget _painel() => MolduraCase(
-        child: PainelParametros(tamanhoKnob: compacto ? Medidas.knobCompacto : Medidas.knobAmplo, compacto: compacto),
+        // knobs, faders e gráficos como no aparelho, também em idioma RTL (I7)
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: PainelParametros(tamanhoKnob: compacto ? Medidas.knobCompacto : Medidas.knobAmplo, compacto: compacto),
+        ),
       );
 }

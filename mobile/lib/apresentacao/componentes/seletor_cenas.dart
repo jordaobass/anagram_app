@@ -40,9 +40,9 @@ class SeletorCenas extends ConsumerWidget {
             Expanded(child: _FitaDeCenas(cenas: documento.cenas, ativa: documento.cenaAtiva, botao: botao)),
           if (aoLado) const PilulasModoFootswitches(espacoAntes: Espacos.m),
         ]),
-        if (!aoLado) const Align(alignment: Alignment.centerRight, child: PilulasModoFootswitches()),
+        if (!aoLado) const Align(alignment: AlignmentDirectional.centerEnd, child: PilulasModoFootswitches()),
         const SizedBox(height: Espacos.xs),
-        const Align(alignment: Alignment.centerLeft, child: ChaveControlarCenas()),
+        const Align(alignment: AlignmentDirectional.centerStart, child: ChaveControlarCenas()),
         const AvisoErroModoFootswitches(),
       ]);
     });

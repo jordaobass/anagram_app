@@ -49,8 +49,14 @@ class TelaConfiguracoes extends ConsumerWidget {
     return [
       // o idioma vem antes de tudo: quem caiu num idioma que não lê precisa achá-lo
       TituloSecao(l.idioma),
-      const Align(alignment: Alignment.centerLeft, child: SeletorIdioma()),
-      ..._secao(l.temaSecao, const Align(alignment: Alignment.centerLeft, child: SeletorTema())),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: Medidas.larguraSeletorIdioma),
+          child: const SeletorIdioma(),
+        ),
+      ),
+      ..._secao(l.temaSecao, const Align(alignment: AlignmentDirectional.centerStart, child: SeletorTema())),
       ..._secao(
           l.pdSecao,
           _pedaleira(

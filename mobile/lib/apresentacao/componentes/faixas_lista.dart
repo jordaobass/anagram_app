@@ -25,7 +25,7 @@ class FaixaOrganizar extends ConsumerWidget {
     return Container(
       key: const ValueKey('faixa-organizar'),
       color: context.cores.tally,
-      padding: const EdgeInsets.only(left: Espacos.m),
+      padding: const EdgeInsetsDirectional.only(start: Espacos.m),
       child: Row(children: [
         Expanded(child: Text(texto, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: context.cores.sobreTally))),
         TextButton(

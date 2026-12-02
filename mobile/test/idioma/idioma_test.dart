@@ -1,11 +1,16 @@
 // Idioma da interface: escolhido em Configurações, muda na hora e fica guardado;
-// sem escolha, segue o sistema. As quatro traduções têm de cobrir as mesmas
+// sem escolha, segue o sistema. Todas as traduções têm de cobrir as mesmas
 // frases, com os mesmos espaços para preencher, senão uma tela aparece com
-// buraco ou com o nome do preset faltando num dos idiomas.
+// buraco ou com o nome do preset faltando num dos idiomas. Árabe, hebraico,
+// persa e urdu viram a tela da direita para a esquerda; a cadeia de blocos
+// e os knobs não (DECISOES I7).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:anagram_app/aplicacao/estado/controlador_editor.dart';
 import 'package:anagram_app/aplicacao/idioma.dart';
+import 'package:anagram_app/nucleo/modelo/slot_preset.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,8 +40,10 @@ Map<String, Set<String>> _espacos(String idioma) => {
 Future<void> _escolherNasConfiguracoes(WidgetTester tester, String codigo) async {
   await tester.tap(find.byKey(const ValueKey('botao-configuracoes')));
   await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('seletor-idioma')));
+  await tester.pumpAndSettle();
   final opcao = find.byKey(ValueKey('idioma-$codigo'));
-  await tester.scrollUntilVisible(opcao, 200, scrollable: find.byType(Scrollable).first);
+  await tester.scrollUntilVisible(opcao, 200, scrollable: find.byType(Scrollable).last);
   await tester.tap(opcao);
   await tester.pumpAndSettle();
 }
@@ -80,27 +87,52 @@ void main() {
     expect(find.text('ABRIR DEMOSTRACIÓN'), findsOneWidget);
   });
 
-  test('should_fall_back_to_english_when_the_system_language_is_not_one_of_the_four', () {
-    expect(IdiomaApp.doSistema('de-DE'), IdiomaApp.ingles);
+  test('should_fall_back_to_english_only_when_the_app_does_not_have_the_system_language', () {
     expect(IdiomaApp.doSistema('pt_BR'), IdiomaApp.portugues);
     expect(IdiomaApp.doSistema('es-419'), IdiomaApp.espanhol);
     expect(IdiomaApp.doSistema('fr-CA'), IdiomaApp.frances);
+    expect(IdiomaApp.doSistema('pl-PL'), IdiomaApp.polones);
+    expect(IdiomaApp.doSistema('zh-Hans-CN'), IdiomaApp.chines);
+    expect(IdiomaApp.doSistema('ar-EG'), IdiomaApp.arabe);
+    expect(IdiomaApp.doSistema('no-NO'), IdiomaApp.noruegues, reason: 'código antigo do norueguês');
+    expect(IdiomaApp.doSistema('iw-IL'), IdiomaApp.hebraico, reason: 'código antigo do hebraico');
+    expect(IdiomaApp.doSistema('in-ID'), IdiomaApp.indonesio, reason: 'código antigo do indonésio');
+    expect(IdiomaApp.doSistema('sw-KE'), IdiomaApp.ingles);
   });
 
-  test('should_have_the_same_sentences_in_portuguese_english_and_spanish', () {
-    final portugues = _chaves('pt');
+  test('should_have_a_translation_file_for_every_language_of_the_app_and_no_other', () {
+    final arquivos = {
+      for (final f in Directory('lib/l10n').listSync())
+        if (RegExp(r'app_(\w+)\.arb$').firstMatch(f.path) case final m?) m.group(1)!,
+    };
 
-    expect(_chaves('en'), portugues, reason: 'falta ou sobra tradução em inglês');
-    expect(_chaves('es'), portugues, reason: 'falta ou sobra tradução em espanhol');
+    expect(arquivos, {for (final i in IdiomaApp.values) i.codigo});
   });
 
-  test('should_have_in_french_exactly_the_english_sentences_with_the_same_placeholders', () {
+  test('should_have_in_every_language_exactly_the_english_sentences_with_the_same_placeholders', () {
     final ingles = _espacos('en');
-    final frances = _espacos('fr');
+    // o modelo em português tem as mesmas frases; os espaços dele podem ter um
+    // detalhe a mais (erroOperacaoEmCurso), as traduções seguem o inglês
+    expect(_chaves('pt'), ingles.keys.toSet(), reason: 'o modelo em português e o inglês têm de ter as mesmas frases');
 
-    expect(frances.keys.toSet(), ingles.keys.toSet(), reason: 'falta ou sobra tradução em francês');
-    for (final MapEntry(key: chave, value: espacos) in ingles.entries) {
-      expect(frances[chave], espacos, reason: 'espaços para preencher diferentes em "$chave"');
+    for (final idioma in IdiomaApp.values.where((i) => i != IdiomaApp.ingles && i != IdiomaApp.portugues)) {
+      final traducao = _espacos(idioma.codigo);
+      expect(traducao.keys.toSet(), ingles.keys.toSet(), reason: 'falta ou sobra tradução em ${idioma.codigo}');
+      for (final MapEntry(key: chave, value: espacos) in ingles.entries) {
+        expect(traducao[chave], espacos, reason: 'espaços para preencher diferentes em "$chave" (${idioma.codigo})');
+      }
     }
+  });
+
+  testWidgets('should_turn_the_screen_right_to_left_in_arabic_but_keep_the_signal_chain_left_to_right', (tester) async {
+    final c = await abrirDemonstracao(tester, idioma: IdiomaApp.arabe);
+    unawaited(c.read(editorProvider.notifier).abrirSlot(SlotPreset.doRotulo('01A')));
+    await tester.pumpAndSettle();
+
+    expect(Directionality.of(tester.element(find.byType(Scaffold).first)), TextDirection.rtl);
+    expect(Directionality.of(tester.element(find.byKey(const ValueKey('casa-1-1')))), TextDirection.ltr);
+    final primeira = tester.getCenter(find.byKey(const ValueKey('casa-1-1')));
+    final segunda = tester.getCenter(find.byKey(const ValueKey('casa-1-2')));
+    expect(primeira.dx, lessThan(segunda.dx), reason: 'a entrada continua à esquerda, como na pedaleira');
   });
 }

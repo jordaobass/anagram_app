@@ -85,9 +85,16 @@ Future<ProviderContainer> abrirDemonstracao(WidgetTester tester,
     List<Override> overrides = const [],
     IndiceMiniaturas? indice,
     PresetsDeFabrica? fabrica,
-    EscolhaTema tema = EscolhaTema.escuro}) async {
+    EscolhaTema tema = EscolhaTema.escuro,
+    IdiomaApp idioma = IdiomaApp.portugues}) async {
   await montarApp(tester,
-      tamanho: tamanho, densidade: densidade, overrides: overrides, indice: indice, fabrica: fabrica, tema: tema);
+      tamanho: tamanho,
+      densidade: densidade,
+      overrides: overrides,
+      indice: indice,
+      fabrica: fabrica,
+      tema: tema,
+      idioma: idioma);
   return entrarNaDemonstracao(tester);
 }
 

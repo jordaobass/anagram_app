@@ -17,7 +17,7 @@ class FaixaEscolherDestino extends ConsumerWidget {
     return Container(
       key: const ValueKey('faixa-escolher-destino'),
       color: context.cores.tally,
-      padding: const EdgeInsets.only(left: Espacos.m),
+      padding: const EdgeInsetsDirectional.only(start: Espacos.m),
       child: Row(children: [
         Expanded(
           child: Text(l.salvarComoEscolhaDestino,
