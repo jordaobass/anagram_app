@@ -55,8 +55,8 @@ void main() {
             }));
   }
 
-  // espanhol e francês têm as frases mais longas
-  for (final idioma in [IdiomaApp.espanhol, IdiomaApp.frances]) {
+  // espanhol, francês e russo têm as frases mais longas
+  for (final idioma in [IdiomaApp.espanhol, IdiomaApp.frances, IdiomaApp.russo]) {
     testWidgets('should_fit_the_editor_when_the_window_is_at_its_minimum_size_${idioma.name}',
         (tester) => _noWindows(() async {
               await _editorComEq(tester, const Size(Medidas.larguraMinimaJanela, Medidas.alturaMinimaJanela), idioma);

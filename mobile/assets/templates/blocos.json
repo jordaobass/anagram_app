@@ -11,13 +11,15 @@
       "pt": "Neutral Ground",
       "en": "Neutral Ground",
       "es": "Neutral Ground",
-      "fr": "Neutral Ground"
+      "fr": "Neutral Ground",
+      "ru": "Neutral Ground"
      },
      "descricao": {
       "pt": "Padrão do Ignissor — comece a ajustar daqui!",
       "en": "Ignissor default - Start tweaking!",
       "es": "Valores por defecto del Ignissor: ¡empieza a ajustar!",
-      "fr": "Réglage par défaut de l'Ignissor : à vous de jouer !"
+      "fr": "Réglage par défaut de l'Ignissor : à vous de jouer !",
+      "ru": "Настройки Ignissor по умолчанию — начните отсюда!"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -55,13 +57,15 @@
       "pt": "Studio Glue",
       "en": "Studio Glue",
       "es": "Studio Glue",
-      "fr": "Studio Glue"
+      "fr": "Studio Glue",
+      "ru": "Studio Glue"
      },
      "descricao": {
       "pt": "Som uniforme, com bom sustain.",
       "en": "Even sound with good sustain.",
       "es": "Sonido parejo con buen sustain.",
-      "fr": "Son homogène avec un bon sustain."
+      "fr": "Son homogène avec un bon sustain.",
+      "ru": "Ровный звук с хорошим сустейном."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -99,13 +103,15 @@
       "pt": "Slap 'n' Pop",
       "en": "Slap 'n' Pop",
       "es": "Slap 'n' Pop",
-      "fr": "Slap 'n' Pop"
+      "fr": "Slap 'n' Pop",
+      "ru": "Slap 'n' Pop"
      },
      "descricao": {
       "pt": "Segura os picos do polegar e do pop, mas mantém o ataque",
       "en": "Catch thumb and pop spikes but keep the attack",
       "es": "Atrapa los picos del pulgar y del pop, pero conserva el ataque",
-      "fr": "Maîtrise les pics du pouce et du pop tout en gardant l'attaque"
+      "fr": "Maîtrise les pics du pouce et du pop tout en gardant l'attaque",
+      "ru": "Ловит пики от удара большим пальцем и щипка, но сохраняет атаку."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -143,13 +149,15 @@
       "pt": "Demudifier",
       "en": "Demudifier",
       "es": "Demudifier",
-      "fr": "Demudifier"
+      "fr": "Demudifier",
+      "ru": "Demudifier"
      },
      "descricao": {
       "pt": "Coloque antes de um drive para ganhar clareza",
       "en": "Place in front of a drive to increase clarity",
       "es": "Colócalo delante de un drive para ganar claridad",
-      "fr": "À placer devant un drive pour gagner en clarté"
+      "fr": "À placer devant un drive pour gagner en clarté",
+      "ru": "Ставьте перед перегрузом, чтобы звук стал разборчивее."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -187,13 +195,15 @@
       "pt": "Cordial",
       "en": "Cordial",
       "es": "Cordial",
-      "fr": "Cordial"
+      "fr": "Cordial",
+      "ru": "Cordial"
      },
      "descricao": {
       "pt": "Sustain longo e controle geral, bom companheiro para acordes",
       "en": "Long sustain and overall control, a good companion for chords",
       "es": "Sustain largo y control general, buen compañero para acordes",
-      "fr": "Long sustain et contrôle global, un bon compagnon pour les accords"
+      "fr": "Long sustain et contrôle global, un bon compagnon pour les accords",
+      "ru": "Длинный сустейн и общий контроль — хороший спутник для аккордов."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -231,13 +241,15 @@
       "pt": "Pick Metal",
       "en": "Pick Metal",
       "es": "Pick Metal",
-      "fr": "Pick Metal"
+      "fr": "Pick Metal",
+      "ru": "Pick Metal"
      },
      "descricao": {
       "pt": "Graves firmes e controlados, com ataque de palheta nítido. Último na cadeia de sinal",
       "en": "Punchy and controlled low end with clear pick attack. Last in the signal chain",
       "es": "Graves contundentes y controlados con un ataque de púa nítido. Último en la cadena de señal",
-      "fr": "Grave percutant et maîtrisé avec une attaque de médiator nette. En dernier dans la chaîne"
+      "fr": "Grave percutant et maîtrisé avec une attaque de médiator nette. En dernier dans la chaîne",
+      "ru": "Плотный и собранный низ с чёткой атакой медиатора. Последним в цепочке."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -274,12 +286,14 @@
      "nome": {
       "pt": "Suave e transparente",
       "en": "Gentle and transparent",
-      "es": "Suave y transparente"
+      "es": "Suave y transparente",
+      "ru": "Мягко и прозрачно"
      },
      "descricao": {
       "pt": "Ratio baixo nas três bandas: só segura os picos, sem mudar o caráter.",
       "en": "Low ratio on all three bands: only holds the peaks, keeps the character.",
-      "es": "Ratio bajo en las tres bandas: solo sujeta los picos, sin cambiar el carácter."
+      "es": "Ratio bajo en las tres bandas: solo sujeta los picos, sin cambiar el carácter.",
+      "ru": "Низкий Ratio во всех трёх полосах: держит только пики, не меняя характер."
      },
      "valores": {
       "lomid_xo_freq": 250,
@@ -315,12 +329,14 @@
      "nome": {
       "pt": "Slap e pop",
       "en": "Slap and pop",
-      "es": "Slap y pop"
+      "es": "Slap y pop",
+      "ru": "Слэп и щипок"
      },
      "descricao": {
       "pt": "Agudos com ataque rápido e mais compressão para domar o pop; graves quase soltos.",
       "en": "Fast, heavier compression on the highs to tame the pop; lows nearly free.",
-      "es": "Agudos con ataque rápido y más compresión para domar el pop; graves casi libres."
+      "es": "Agudos con ataque rápido y más compresión para domar el pop; graves casi libres.",
+      "ru": "Быстрая атака и сильнее компрессия на верхах, чтобы укротить щипок; низ почти свободен."
      },
      "valores": {
       "lomid_xo_freq": 200,
@@ -356,12 +372,14 @@
      "nome": {
       "pt": "Grave travado",
       "en": "Locked low end",
-      "es": "Grave firme"
+      "es": "Grave firme",
+      "ru": "Зажатый низ"
      },
      "descricao": {
       "pt": "Graves bem comprimidos e constantes, médios leves e agudos sem compressão.",
       "en": "Heavily compressed, steady lows; light mids; uncompressed highs.",
-      "es": "Graves muy comprimidos y constantes, medios ligeros y agudos sin compresión."
+      "es": "Graves muy comprimidos y constantes, medios ligeros y agudos sin compresión.",
+      "ru": "Сильно сжатый, ровный низ; середина слегка; верха без компрессии."
      },
      "valores": {
       "lomid_xo_freq": 200,
@@ -397,12 +415,14 @@
      "nome": {
       "pt": "Paralelo (estilo NY)",
       "en": "Parallel (NY style)",
-      "es": "Paralelo (estilo NY)"
+      "es": "Paralelo (estilo NY)",
+      "ru": "Параллельная (NY)"
      },
      "descricao": {
       "pt": "Compressão pesada nas três bandas misturada com o sinal seco pelo Clean Level.",
       "en": "Heavy compression on all bands blended with the dry signal through Clean Level.",
-      "es": "Compresión fuerte en las tres bandas mezclada con la señal seca por el Clean Level."
+      "es": "Compresión fuerte en las tres bandas mezclada con la señal seca por el Clean Level.",
+      "ru": "Сильная компрессия во всех полосах, подмешанная к чистому сигналу через Clean Level."
      },
      "valores": {
       "lomid_xo_freq": 250,
@@ -438,12 +458,14 @@
      "nome": {
       "pt": "Limitador de picos",
       "en": "Peak limiter",
-      "es": "Limitador de picos"
+      "es": "Limitador de picos",
+      "ru": "Лимитер пиков"
      },
      "descricao": {
       "pt": "Só age nos picos mais altos, com ratio alto e ataque muito rápido.",
       "en": "Acts only on the loudest peaks, with high ratio and very fast attack.",
-      "es": "Solo actúa en los picos más altos, con ratio alto y ataque muy rápido."
+      "es": "Solo actúa en los picos más altos, con ratio alto y ataque muy rápido.",
+      "ru": "Работает только на самых громких пиках: высокий Ratio и очень быстрая атака."
      },
      "valores": {
       "lomid_xo_freq": 250,
@@ -485,13 +507,15 @@
       "pt": "Glass Drive",
       "en": "Glass Drive",
       "es": "Glass Drive",
-      "fr": "Glass Drive"
+      "fr": "Glass Drive",
+      "ru": "Glass Drive"
      },
      "descricao": {
       "pt": "Padrão do Entropia — clareza cristalina",
       "en": "Entropia defaults - Glass-like clarity",
       "es": "Valores por defecto del Entropia: claridad cristalina",
-      "fr": "Réglage par défaut de l'Entropia : une clarté cristalline"
+      "fr": "Réglage par défaut de l'Entropia : une clarté cristalline",
+      "ru": "Настройки Entropia по умолчанию — прозрачная чёткость."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -523,13 +547,15 @@
       "pt": "Hard Rock Bite",
       "en": "Hard Rock Bite",
       "es": "Hard Rock Bite",
-      "fr": "Hard Rock Bite"
+      "fr": "Hard Rock Bite",
+      "ru": "Hard Rock Bite"
      },
      "descricao": {
       "pt": "Distorção com médios à frente para caber e se destacar numa mixagem densa de rock",
       "en": "Mid-Forward Distortion to fit and cut through a dense rock mix",
       "es": "Distorsión con medios al frente para encajar y destacar en una mezcla densa de rock",
-      "fr": "Distorsion axée sur les médiums pour trouver sa place et percer dans un mix rock chargé"
+      "fr": "Distorsion axée sur les médiums pour trouver sa place et percer dans un mix rock chargé",
+      "ru": "Искажение с акцентом на середину, чтобы прорезать плотный рок-микс."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -561,13 +587,15 @@
       "pt": "Tubey Tone",
       "en": "Tubey Tone",
       "es": "Tubey Tone",
-      "fr": "Tubey Tone"
+      "fr": "Tubey Tone",
+      "ru": "Tubey Tone"
      },
      "descricao": {
       "pt": "Saturação leve como a de um amp valvulado, quente e encorpada!",
       "en": "Tube amp-like low gain breakup, warm and woolly!",
       "es": "Saturación suave como la de un ampli a válvulas, ¡cálida y lanosa!",
-      "fr": "Saturation légère façon ampli à lampes, chaude et cotonneuse !"
+      "fr": "Saturation légère façon ampli à lampes, chaude et cotonneuse !",
+      "ru": "Лёгкий ламповый перегруз — тёплый и пушистый!"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -599,13 +627,15 @@
       "pt": "Nasty Attack",
       "en": "Nasty Attack",
       "es": "Nasty Attack",
-      "fr": "Nasty Attack"
+      "fr": "Nasty Attack",
+      "ru": "Nasty Attack"
      },
      "descricao": {
       "pt": "Quer ser ouvido e ainda segurar os graves? Experimente este!",
       "en": "Want to be heard and still support the low end? Try here!",
       "es": "¿Quieres que te oigan y aun así sostener los graves? ¡Prueba aquí!",
-      "fr": "Envie d'être entendu tout en soutenant le grave ? Essayez celui-ci !"
+      "fr": "Envie d'être entendu tout en soutenant le grave ? Essayez celui-ci !",
+      "ru": "Хотите, чтобы вас слышали, но и низ не пропадал? Попробуйте это!"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -637,13 +667,15 @@
       "pt": "Panic!",
       "en": "Panic!",
       "es": "Panic!",
-      "fr": "Panic!"
+      "fr": "Panic!",
+      "ru": "Panic!"
      },
      "descricao": {
       "pt": "Uma musa inspirou este som saturado e maluco!",
       "en": "There was a muse that inspired this crazy overdriven sound!",
       "es": "¡Hubo una musa que inspiró este sonido saturado y loco!",
-      "fr": "Une muse a inspiré ce son saturé complètement fou !"
+      "fr": "Une muse a inspiré ce son saturé complètement fou !",
+      "ru": "Этот безумный перегруженный звук вдохновила одна муза!"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -675,13 +707,15 @@
       "pt": "Alpha and Omega",
       "en": "Alpha and Omega",
       "es": "Alpha and Omega",
-      "fr": "Alpha and Omega"
+      "fr": "Alpha and Omega",
+      "ru": "Alpha and Omega"
      },
      "descricao": {
       "pt": "Junta o drive de médios do Alpha com os agudos do Omega. O melhor dos dois mundos!",
       "en": "Combines middle drive from Alpha to the high end of Omega. Best of both worlds!",
       "es": "Combina el drive de medios del Alpha con los agudos del Omega. ¡Lo mejor de los dos mundos!",
-      "fr": "Associe le drive des médiums de l'Alpha aux aigus de l'Omega. Le meilleur des deux mondes !"
+      "fr": "Associe le drive des médiums de l'Alpha aux aigus de l'Omega. Le meilleur des deux mondes !",
+      "ru": "Середина от перегруза Alpha и верха от Omega. Лучшее из обоих миров!"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -713,13 +747,15 @@
       "pt": "Electric Drive",
       "en": "Electric Drive",
       "es": "Electric Drive",
-      "fr": "Electric Drive"
+      "fr": "Electric Drive",
+      "ru": "Electric Drive"
      },
      "descricao": {
       "pt": "Distorção insana com o novo B3K Turbo! Experimente tocar slap nele!",
       "en": "Distortion insanity with the new B3K Turbo! Try slapping this!",
       "es": "¡Distorsión demencial con el nuevo B3K Turbo! ¡Prueba a tocar slap!",
-      "fr": "Une distorsion démente avec le nouveau B3K Turbo ! Essayez-le en slap !"
+      "fr": "Une distorsion démente avec le nouveau B3K Turbo ! Essayez-le en slap !",
+      "ru": "Безумное искажение с новым B3K Turbo! Попробуйте слэпом!"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -751,13 +787,15 @@
       "pt": "Synth-like drive",
       "en": "Synth-like drive",
       "es": "Synth-like drive",
-      "fr": "Synth-like drive"
+      "fr": "Synth-like drive",
+      "ru": "Synth-like drive"
      },
      "descricao": {
       "pt": "Timbre de pouco ganho que lembra um sintetizador",
       "en": "Low gain synth like tone",
       "es": "Tono de poca ganancia parecido a un sintetizador",
-      "fr": "Son à faible gain aux accents de synthé"
+      "fr": "Son à faible gain aux accents de synthé",
+      "ru": "Лёгкий перегруз с синтезаторным звучанием."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -789,13 +827,15 @@
       "pt": "Carnivore",
       "en": "Carnivore",
       "es": "Carnivore",
-      "fr": "Carnivore"
+      "fr": "Carnivore",
+      "ru": "Carnivore"
      },
      "descricao": {
       "pt": "Saturação suja e quente. Funciona muito bem em afinações graves.",
       "en": "Dirty and warm grind. Works great with low tunings.",
       "es": "Saturación sucia y cálida. Funciona muy bien con afinaciones graves.",
-      "fr": "Un grain sale et chaud. Idéal avec les accordages graves."
+      "fr": "Un grain sale et chaud. Idéal avec les accordages graves.",
+      "ru": "Грязный и тёплый скрежет. Отлично работает в пониженных строях."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -827,13 +867,15 @@
       "pt": "Vintage Growl",
       "en": "Vintage Growl",
       "es": "Vintage Growl",
-      "fr": "Vintage Growl"
+      "fr": "Vintage Growl",
+      "ru": "Vintage Growl"
      },
      "descricao": {
       "pt": "Rosnado de amp valvulado no talo, com muito ganho",
       "en": "High gain pushed tube amp growl",
       "es": "Gruñido de ampli a válvulas forzado, con mucha ganancia",
-      "fr": "Grondement d'ampli à lampes poussé, à fort gain"
+      "fr": "Grondement d'ampli à lampes poussé, à fort gain",
+      "ru": "Рычание раскачанного лампового усилителя на высоком гейне."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -865,13 +907,15 @@
       "pt": "Ultimate Fuzz",
       "en": "Ultimate Fuzz",
       "es": "Ultimate Fuzz",
-      "fr": "Ultimate Fuzz"
+      "fr": "Ultimate Fuzz",
+      "ru": "Ultimate Fuzz"
      },
      "descricao": {
       "pt": "Drive Omega Turbo para tudo o que você precisa de fuzz",
       "en": "Omega Turbo drive to cover your fuzz needs",
       "es": "Drive Omega Turbo para cubrir todo lo que necesites de fuzz",
-      "fr": "Drive Omega Turbo pour couvrir tous vos besoins de fuzz"
+      "fr": "Drive Omega Turbo pour couvrir tous vos besoins de fuzz",
+      "ru": "Перегруз Omega Turbo на все случаи, когда нужен фуз."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -903,13 +947,15 @@
       "pt": "Modern Metal",
       "en": "Modern Metal",
       "es": "Modern Metal",
-      "fr": "Modern Metal"
+      "fr": "Modern Metal",
+      "ru": "Modern Metal"
      },
      "descricao": {
       "pt": "Som de muito ganho e bem articulado",
       "en": "Very articulate hi-gain sound",
       "es": "Sonido de alta ganancia muy articulado",
-      "fr": "Son à fort gain très articulé"
+      "fr": "Son à fort gain très articulé",
+      "ru": "Очень разборчивый звук с высоким гейном."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -941,13 +987,15 @@
       "pt": "Rocky Road",
       "en": "Rocky Road",
       "es": "Rocky Road",
-      "fr": "Rocky Road"
+      "fr": "Rocky Road",
+      "ru": "Rocky Road"
      },
      "descricao": {
       "pt": "Timbre atemporal de hard rock",
       "en": "Timeless hard rock tone",
       "es": "Tono atemporal de hard rock",
-      "fr": "Un son hard rock intemporel"
+      "fr": "Un son hard rock intemporel",
+      "ru": "Вечный хард-роковый звук."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -979,13 +1027,15 @@
       "pt": "Slightly Hairy",
       "en": "Slightly Hairy",
       "es": "Slightly Hairy",
-      "fr": "Slightly Hairy"
+      "fr": "Slightly Hairy",
+      "ru": "Slightly Hairy"
      },
      "descricao": {
       "pt": "Ah, eu disse levemente?",
       "en": "Oh, did I say slightly?",
       "es": "Ah, ¿dije ligeramente?",
-      "fr": "Oh, j'ai dit légèrement ?"
+      "fr": "Oh, j'ai dit légèrement ?",
+      "ru": "Слегка, говорите?"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -1017,13 +1067,15 @@
       "pt": "Sand People",
       "en": "Sand People",
       "es": "Sand People",
-      "fr": "Sand People"
+      "fr": "Sand People",
+      "ru": "Sand People"
      },
      "descricao": {
       "pt": "Imagine-se num deserto, numa galáxia muito, muito distante...",
       "en": "Picture yourself in a desert in galaxy far, far away...",
       "es": "Imagínate en un desierto, en una galaxia muy, muy lejana...",
-      "fr": "Imaginez-vous dans un désert, dans une galaxie lointaine, très lointaine..."
+      "fr": "Imaginez-vous dans un désert, dans une galaxie lointaine, très lointaine...",
+      "ru": "Представьте себя в пустыне далёкой-далёкой галактики…"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -1055,13 +1107,15 @@
       "pt": "Vintage Dirt",
       "en": "Vintage Dirt",
       "es": "Vintage Dirt",
-      "fr": "Vintage Dirt"
+      "fr": "Vintage Dirt",
+      "ru": "Vintage Dirt"
      },
      "descricao": {
       "pt": "Distorção cheia, com médios realçados",
       "en": "Full mid-enhanced distortion",
       "es": "Distorsión llena con los medios realzados",
-      "fr": "Distorsion pleine aux médiums renforcés"
+      "fr": "Distorsion pleine aux médiums renforcés",
+      "ru": "Плотное искажение с подчёркнутой серединой."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -1093,13 +1147,15 @@
       "pt": "Modern Peaches",
       "en": "Modern Peaches",
       "es": "Modern Peaches",
-      "fr": "Modern Peaches"
+      "fr": "Modern Peaches",
+      "ru": "Modern Peaches"
      },
      "descricao": {
       "pt": "Um som distorcido moderno, com um leve corte",
       "en": "A modern distorted sound with a slight edge",
       "es": "Un sonido distorsionado moderno con un ligero filo",
-      "fr": "Un son distordu moderne avec un léger mordant"
+      "fr": "Un son distordu moderne avec un léger mordant",
+      "ru": "Современный искажённый звук с лёгкой остротой."
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -1130,12 +1186,14 @@
      "nome": {
       "pt": "Drive só nos médios",
       "en": "Drive on the mids only",
-      "es": "Drive solo en los medios"
+      "es": "Drive solo en los medios",
+      "ru": "Перегруз только на середине"
      },
      "descricao": {
       "pt": "Graves limpos e comprimidos, distorção só nos médios; agudos sem drive.",
       "en": "Clean, compressed lows; distortion only on the mids; highs without drive.",
-      "es": "Graves limpios y comprimidos, distorsión solo en los medios; agudos sin drive."
+      "es": "Graves limpios y comprimidos, distorsión solo en los medios; agudos sin drive.",
+      "ru": "Чистый сжатый низ, искажение только на середине; верха без перегруза."
      },
      "valores": {
       "lo_comp_type": 1,
@@ -1165,12 +1223,14 @@
      "nome": {
       "pt": "Moderno agressivo",
       "en": "Aggressive modern",
-      "es": "Moderno agresivo"
+      "es": "Moderno agresivo",
+      "ru": "Агрессивный современный"
      },
      "descricao": {
       "pt": "Graves firmes e muito comprimidos, médios e agudos com drive alto.",
       "en": "Tight, heavily compressed lows; high drive on mids and highs.",
-      "es": "Graves firmes y muy comprimidos, medios y agudos con drive alto."
+      "es": "Graves firmes y muy comprimidos, medios y agudos con drive alto.",
+      "ru": "Плотный, сильно сжатый низ; сильный перегруз на середине и верхах."
      },
      "valores": {
       "lo_comp_type": 1,
@@ -1200,12 +1260,14 @@
      "nome": {
       "pt": "Sujo sutil",
       "en": "Subtle grit",
-      "es": "Sucio sutil"
+      "es": "Sucio sutil",
+      "ru": "Лёгкая грязь"
      },
      "descricao": {
       "pt": "Pouco drive nos médios e agudos, para dar cor sem perder a definição.",
       "en": "A little drive on mids and highs, for color without losing definition.",
-      "es": "Poco drive en medios y agudos, para dar color sin perder definición."
+      "es": "Poco drive en medios y agudos, para dar color sin perder definición.",
+      "ru": "Немного перегруза на середине и верхах — для окраски без потери чёткости."
      },
      "valores": {
       "lo_comp_type": 2,
@@ -1235,12 +1297,14 @@
      "nome": {
       "pt": "Graves limpos + agudos com bite",
       "en": "Clean lows + biting highs",
-      "es": "Graves limpios + agudos con mordida"
+      "es": "Graves limpios + agudos con mordida",
+      "ru": "Чистый низ + кусачие верха"
      },
      "descricao": {
       "pt": "Graves comprimidos e limpos, médios sem drive e drive só nos agudos.",
       "en": "Compressed clean lows, mids without drive and drive only on the highs.",
-      "es": "Graves comprimidos y limpios, medios sin drive y drive solo en los agudos."
+      "es": "Graves comprimidos y limpios, medios sin drive y drive solo en los agudos.",
+      "ru": "Сжатый чистый низ, середина без перегруза, перегруз только на верхах."
      },
      "valores": {
       "lo_comp_type": 1,
@@ -1276,13 +1340,15 @@
       "pt": "Filthy Funk",
       "en": "Filthy Funk",
       "es": "Filthy Funk",
-      "fr": "Filthy Funk"
+      "fr": "Filthy Funk",
+      "ru": "Filthy Funk"
      },
      "descricao": {
       "pt": "Filtrado, sujo e funkeado",
       "en": "Filtered, filthy and funky",
       "es": "Filtrado, sucio y funky",
-      "fr": "Filtré, crasseux et funky"
+      "fr": "Filtré, crasseux et funky",
+      "ru": "Фильтрованный, грязный и фанковый."
      },
      "valores": null
     },
@@ -1293,13 +1359,15 @@
       "pt": "80's Pop",
       "en": "80's Pop",
       "es": "80's Pop",
-      "fr": "80's Pop"
+      "fr": "80's Pop",
+      "ru": "80's Pop"
      },
      "descricao": {
       "pt": "Som clássico das músicas pop dos anos 80",
       "en": "Classic 80's pop song sound",
       "es": "Sonido clásico de las canciones pop de los 80",
-      "fr": "Le son classique de la pop des années 80"
+      "fr": "Le son classique de la pop des années 80",
+      "ru": "Классический звук поп-песен 80-х."
      },
      "valores": null
     },
@@ -1310,13 +1378,15 @@
       "pt": "Percussive Sub",
       "en": "Percussive Sub",
       "es": "Percussive Sub",
-      "fr": "Percussive Sub"
+      "fr": "Percussive Sub",
+      "ru": "Percussive Sub"
      },
      "descricao": {
       "pt": "Sub grave e gostoso. Experimente com o arpejador!",
       "en": "Low and nice sub. Try with arpeggiator!",
       "es": "Sub grave y agradable. ¡Pruébalo con el arpegiador!",
-      "fr": "Un sub bien grave et agréable. Essayez avec l'arpégiateur !"
+      "fr": "Un sub bien grave et agréable. Essayez avec l'arpégiateur !",
+      "ru": "Низкий и приятный саб. Попробуйте с арпеджиатором!"
      },
      "valores": null
     },
@@ -1327,13 +1397,15 @@
       "pt": "Fuzzy Filter",
       "en": "Fuzzy Filter",
       "es": "Fuzzy Filter",
-      "fr": "Fuzzy Filter"
+      "fr": "Fuzzy Filter",
+      "ru": "Fuzzy Filter"
      },
      "descricao": {
       "pt": "Modulado e com fuzz, ótimo para notas longas",
       "en": "Modulated and fuzzy, great for longer notes",
       "es": "Modulado y con fuzz, genial para notas largas",
-      "fr": "Modulé et fuzzé, idéal pour les notes longues"
+      "fr": "Modulé et fuzzé, idéal pour les notes longues",
+      "ru": "Модулированный и фузовый, отлично для длинных нот."
      },
      "valores": null
     },
@@ -1344,13 +1416,15 @@
       "pt": "Solid Gold",
       "en": "Solid Gold",
       "es": "Solid Gold",
-      "fr": "Solid Gold"
+      "fr": "Solid Gold",
+      "ru": "Solid Gold"
      },
      "descricao": {
       "pt": "Som de pop moderno, é mágico!",
       "en": "Modern pop sound, it's magic!",
       "es": "Sonido pop moderno, ¡es magia!",
-      "fr": "Un son pop moderne, c'est magique !"
+      "fr": "Un son pop moderne, c'est magique !",
+      "ru": "Современный поп-звук — просто магия!"
      },
      "valores": null
     },
@@ -1361,13 +1435,15 @@
       "pt": "808 Sub Bass",
       "en": "808 Sub Bass",
       "es": "808 Sub Bass",
-      "fr": "808 Sub Bass"
+      "fr": "808 Sub Bass",
+      "ru": "808 Sub Bass"
      },
      "descricao": {
       "pt": "Clássico moderno, grande e encorpado",
       "en": "Big and thicc modern classic",
       "es": "Clásico moderno, grande y bien gordo",
-      "fr": "Un classique moderne, gros et épais"
+      "fr": "Un classique moderne, gros et épais",
+      "ru": "Большая и жирная современная классика."
      },
      "valores": null
     },
@@ -1378,13 +1454,15 @@
       "pt": "Mougish",
       "en": "Mougish",
       "es": "Mougish",
-      "fr": "Mougish"
+      "fr": "Mougish",
+      "ru": "Mougish"
      },
      "descricao": {
       "pt": "Som clássico de baixo de sintetizador analógico",
       "en": "Classic analog synth bass sound",
       "es": "Sonido clásico de bajo de sintetizador analógico",
-      "fr": "Le son classique de basse de synthé analogique"
+      "fr": "Le son classique de basse de synthé analogique",
+      "ru": "Классический бас аналогового синтезатора."
      },
      "valores": null
     },
@@ -1395,13 +1473,15 @@
       "pt": "Silky Bass",
       "en": "Silky Bass",
       "es": "Silky Bass",
-      "fr": "Silky Bass"
+      "fr": "Silky Bass",
+      "ru": "Silky Bass"
      },
      "descricao": {
       "pt": "Som de baixo macio, ouvido em muitos discos",
       "en": "Smooth bass sound heard in many albums",
       "es": "Sonido de bajo suave que se oye en muchos discos",
-      "fr": "Un son de basse soyeux entendu sur de nombreux albums"
+      "fr": "Un son de basse soyeux entendu sur de nombreux albums",
+      "ru": "Мягкий бас, знакомый по множеству альбомов."
      },
      "valores": null
     },
@@ -1412,13 +1492,15 @@
       "pt": "Acid Reptile",
       "en": "Acid Reptile",
       "es": "Acid Reptile",
-      "fr": "Acid Reptile"
+      "fr": "Acid Reptile",
+      "ru": "Acid Reptile"
      },
      "descricao": {
       "pt": "Hipnótico, borbulhante e funkeado!",
       "en": "Hypnotic, squelching and funky!",
       "es": "¡Hipnótico, burbujeante y funky!",
-      "fr": "Hypnotique, gargouillant et funky !"
+      "fr": "Hypnotique, gargouillant et funky !",
+      "ru": "Гипнотический, хлюпающий и фанковый!"
      },
      "valores": null
     },
@@ -1429,13 +1511,15 @@
       "pt": "Synthwave",
       "en": "Synthwave",
       "es": "Synthwave",
-      "fr": "Synthwave"
+      "fr": "Synthwave",
+      "ru": "Synthwave"
      },
      "descricao": {
       "pt": "Encorpado, com punch e retrofuturista!",
       "en": "Thick, punchy and retro-futuristic!",
       "es": "¡Denso, contundente y retrofuturista!",
-      "fr": "Épais, percutant et rétrofuturiste !"
+      "fr": "Épais, percutant et rétrofuturiste !",
+      "ru": "Плотный, упругий, ретрофутуристичный!"
      },
      "valores": null
     },
@@ -1446,13 +1530,15 @@
       "pt": "Big Swell",
       "en": "Big Swell",
       "es": "Big Swell",
-      "fr": "Big Swell"
+      "fr": "Big Swell",
+      "ru": "Big Swell"
      },
      "descricao": {
       "pt": "Toque notas longas e deixe o baixo encher a sala",
       "en": "Play long notes and let the bass fill the room",
       "es": "Toca notas largas y deja que el bajo llene la sala",
-      "fr": "Jouez des notes longues et laissez la basse remplir la pièce"
+      "fr": "Jouez des notes longues et laissez la basse remplir la pièce",
+      "ru": "Играйте длинные ноты, и бас заполнит комнату."
      },
      "valores": null
     },
@@ -1463,13 +1549,15 @@
       "pt": "Burning Bass",
       "en": "Burning Bass",
       "es": "Burning Bass",
-      "fr": "Burning Bass"
+      "fr": "Burning Bass",
+      "ru": "Burning Bass"
      },
      "descricao": {
       "pt": "Este baixo vai queimar o seu subwoofer",
       "en": "This bass will burn thru your subwoofer",
       "es": "Este bajo va a quemar tu subwoofer",
-      "fr": "Cette basse va brûler votre caisson de basses"
+      "fr": "Cette basse va brûler votre caisson de basses",
+      "ru": "Этот бас прожжёт ваш сабвуфер."
      },
      "valores": null
     }

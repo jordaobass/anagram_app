@@ -1,4 +1,4 @@
-// O que cada parâmetro faz com o som, em pt/en/es. O texto do próprio pedal
+// O que cada parâmetro faz com o som, em pt/en/es/ru. O texto do próprio pedal
 // vence (o Threshold do Ignissor fala da banda; o do Suppressor, de porta de
 // ruído); sem ele, vale a regra pelo tipo do parâmetro. Sem nenhum dos dois,
 // não há explicação — melhor nada que um balão vazio ou um palpite.
@@ -7,19 +7,19 @@ import 'dart:convert';
 
 import 'definicao_bloco.dart';
 
-/// Um texto nos três idiomas do app.
+/// Um texto nos idiomas do app (o francês ainda cai no inglês).
 class TextoExplicacao {
   const TextoExplicacao(this.porIdioma);
 
   factory TextoExplicacao.doJson(Map<String, dynamic> json) =>
       TextoExplicacao({for (final e in json.entries) e.key: e.value as String});
 
-  static const idiomas = ['pt', 'en', 'es'];
+  static const idiomas = ['pt', 'en', 'es', 'ru'];
   static const _reserva = 'en';
 
   final Map<String, String> porIdioma;
 
-  /// Idioma fora dos três cai no inglês.
+  /// Idioma sem texto próprio cai no inglês.
   String em(String idioma) => porIdioma[idioma] ?? porIdioma[_reserva] ?? porIdioma.values.first;
 }
 
