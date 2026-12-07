@@ -71,6 +71,20 @@ void main() {
     expect(find.text('OUVRIR LA DÉMO'), findsOneWidget);
   });
 
+  testWidgets('should_switch_to_russian_and_keep_the_choice_when_russkiy_is_picked_in_settings', (tester) async {
+    final preferencias = PreferenciasIdiomaEmMemoria();
+    await montarApp(tester, overrides: [preferenciasIdiomaProvider.overrideWithValue(preferencias)]);
+
+    await _escolherNasConfiguracoes(tester, 'ru');
+
+    expect(find.text('Настройки'), findsOneWidget);
+    expect(preferencias.salvo, 'ru');
+    // pageBack procura a dica "Back"; em russo o botão diz "Назад"
+    await tester.tap(find.byTooltip('Назад'));
+    await tester.pumpAndSettle();
+    expect(find.text('ОТКРЫТЬ ДЕМО'), findsOneWidget);
+  });
+
   testWidgets('should_follow_the_system_language_when_no_language_was_picked', (tester) async {
     tester.platformDispatcher.localesTestValue = const [Locale('es', 'AR')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -80,11 +94,12 @@ void main() {
     expect(find.text('ABRIR DEMOSTRACIÓN'), findsOneWidget);
   });
 
-  test('should_fall_back_to_english_when_the_system_language_is_not_one_of_the_four', () {
+  test('should_fall_back_to_english_when_the_system_language_is_not_one_of_the_five', () {
     expect(IdiomaApp.doSistema('de-DE'), IdiomaApp.ingles);
     expect(IdiomaApp.doSistema('pt_BR'), IdiomaApp.portugues);
     expect(IdiomaApp.doSistema('es-419'), IdiomaApp.espanhol);
     expect(IdiomaApp.doSistema('fr-CA'), IdiomaApp.frances);
+    expect(IdiomaApp.doSistema('ru-RU'), IdiomaApp.russo);
   });
 
   test('should_have_the_same_sentences_in_portuguese_english_and_spanish', () {
@@ -101,6 +116,16 @@ void main() {
     expect(frances.keys.toSet(), ingles.keys.toSet(), reason: 'falta ou sobra tradução em francês');
     for (final MapEntry(key: chave, value: espacos) in ingles.entries) {
       expect(frances[chave], espacos, reason: 'espaços para preencher diferentes em "$chave"');
+    }
+  });
+
+  test('should_have_in_russian_exactly_the_english_sentences_with_the_same_placeholders', () {
+    final ingles = _espacos('en');
+    final russo = _espacos('ru');
+
+    expect(russo.keys.toSet(), ingles.keys.toSet(), reason: 'falta ou sobra tradução em russo');
+    for (final MapEntry(key: chave, value: espacos) in ingles.entries) {
+      expect(russo[chave], espacos, reason: 'espaços para preencher diferentes em "$chave"');
     }
   });
 }

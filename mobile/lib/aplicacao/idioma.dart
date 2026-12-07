@@ -10,14 +10,15 @@ enum IdiomaApp {
   portugues('pt'),
   ingles('en'),
   espanhol('es'),
-  frances('fr');
+  frances('fr'),
+  russo('ru');
 
   const IdiomaApp(this.codigo);
   final String codigo;
 
   static IdiomaApp? doCodigo(String? codigo) => values.where((i) => i.codigo == codigo).firstOrNull;
 
-  /// O do sistema, se for um dos quatro; qualquer outro cai no inglês.
+  /// O do sistema, se for um dos cinco; qualquer outro cai no inglês.
   static IdiomaApp doSistema(String codigoSistema) =>
       doCodigo(codigoSistema.toLowerCase().split(RegExp('[-_]')).first) ?? ingles;
 }

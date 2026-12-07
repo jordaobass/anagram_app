@@ -7,7 +7,7 @@ multiplataforma.
 
 > **App não oficial, sem vínculo com a Darkglass Electronics.** Anagram é marca do fabricante.
 
-Interface em **português, inglês e espanhol**: segue o idioma do sistema e pode ser trocada na tela
+Interface em **português, inglês, espanhol, francês e russo**: segue o idioma do sistema e pode ser trocada na tela
 Sobre (ícone ⓘ). Os textos ficam em `lib/l10n/app_*.arb`; o português é o modelo.
 
 Sem anúncios, sem compras no app, sem telemetria e sem coleta de dados: o app conversa com a
