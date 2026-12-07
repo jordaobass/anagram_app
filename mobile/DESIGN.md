@@ -532,3 +532,36 @@ entre eles e a barra azul com título em display; sem tema de painel: o case.
 degrau da tela com e sem reflexo/grade; traços 3:1; marcador sobre destaque e bandas 4,5:1; faixa, LCD,
 campo, barra azul, cartões e tinta gravada).
 <!-- /paineis-tema -->
+
+<!-- estilos-editor: bloco mantido junto com docs/DECISOES.md (TC7) -->
+## Estilos de editor (2026-12-07)
+
+Este bloco vale por cima de qualquer frase anterior deste arquivo que diga o contrário. Origem: proposta do
+contribuidor (PR #48), aceita pelo dono em 2026-12-07.
+
+Além de Do sistema, Escuro e Claro, Configurações › Aparência oferece quatro **estilos de editor**: Studio, Grid,
+Mono e Rack. Nomes próprios, iguais em todo idioma. Todos são escuros, também com o sistema no claro, e derivam
+do case escuro: trocam superfícies, tintas e a cor de ação/seleção; LEDs, modos, alerta e erro continuam os do
+case, para o significado não mudar com o estilo. Primeira iteração: só cor (cantos e tipografia são os do case).
+As cores moram em `lib/apresentacao/tema/paleta.dart` (`Paleta.estudio`, `.grade`, `.mono`, `.rack`).
+
+### Cada estilo tem a SUA cor de seleção/ação
+**The One Tally Rule, por estilo.** "Âmbar" nas regras deste arquivo quer dizer **a cor de ação/seleção do estilo
+em uso** (`tally` para preenchimento, `tally-tinta` para texto, contorno de seleção e anel de foco). O âmbar
+#F0B429 é a do Escuro e do Claro; cada estilo de editor tem a sua, e ela segue as mesmas regras: seleção e ação,
+nada mais; nunca decoração nem cor de família; seleção é contorno de 2px ou preenchimento nela, nunca a fita gaffer.
+
+| Estilo | tally | tally-tinta | sobre-tally | Contraste (tinta no painel · sobre-tally) | Mais perto de |
+|---|---|---|---|---|---|
+| Escuro (case) | #F0B429 | #F0B429 | #1A1405 | 9,1:1 · 9,8:1 | drive, ΔE 36 |
+| Claro (case) | #F0B429 | #865600 | #1A1405 | 5,4:1 · 9,8:1 | gabinete, ΔE 27 |
+| Studio | #A8F5C8 (menta clara) | #A8F5C8 | #06201D | 12,7:1 · 13,4:1 | modulação, ΔE 24,5 |
+| Grid | #E83CF0 (magenta) | #E83CF0 | #1A0700 | 5,9:1 · 5,9:1 | reverb, ΔE 38 |
+| Mono | #7CF03C (verde-limão) | #7CF03C | #141414 | 12,6:1 · 12,6:1 | compressor, ΔE 32 |
+| Rack | #4DB6FF (azul) | #5CBDFF | #04121F | 8,5:1 · 8,5:1 | equalizador, ΔE 22 |
+
+**The Distinct Action Rule.** A cor de ação/seleção de cada jogo fica a **ΔE CIE76 ≥ 20** de `erro`, da fita
+gaffer e de toda cor de família do mesmo jogo; senão o contorno de seleção some na fita da família ao lado ou
+parece aviso de erro. Medido em `test/tema/contraste_tema_test.dart`, que reprovou a primeira versão: no Mono a
+ação era o branco da fita gaffer e do texto (ΔE 0); no Grid, um laranja-vermelho a ΔE 7 do amplificador e 10 do
+erro; no Studio, uma menta (#4FD1C5) a ΔE 15 da modulação.
