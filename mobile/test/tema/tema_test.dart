@@ -74,7 +74,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(preferencias.salvo, 'grade');
-    expect(_fundoDaTela(tester), EstilosEditor.grade.fundoCase);
+    expect(_fundoDaTela(tester), Paleta.grade.fundoCase);
     expect(find.text('Grid'), findsOneWidget, reason: 'nome próprio, sem tradução');
   });
 
@@ -91,8 +91,6 @@ void main() {
   test('should_read_the_saved_editor_styles', () {
     for (final estilo in EstilosEditor.nomes.keys) {
       expect(EscolhaTema.doCodigo(estilo.codigo), estilo);
-      expect(estilo.ehEstilo, isTrue);
     }
-    expect(EscolhaTema.claro.ehEstilo, isFalse);
   });
 }

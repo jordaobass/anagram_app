@@ -21,9 +21,6 @@ enum EscolhaTema {
   final String codigo;
 
   static EscolhaTema? doCodigo(String? codigo) => values.where((t) => t.codigo == codigo).firstOrNull;
-
-  /// Um dos estilos de editor: tem jogo de cores próprio e é sempre escuro.
-  bool get ehEstilo => index > claro.index;
 }
 
 final preferenciasTemaProvider = Provider<PreferenciasTema>((ref) => PreferenciasTemaLocais());
