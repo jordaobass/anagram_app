@@ -1809,7 +1809,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ceTodas => 'ВСЕ СЦЕНЫ';
 
   @override
-  String get ceAtiva => 'ТОЛЬКО АКТИВНУЮ СЦЕНУ';
+  String get ceAtiva => 'АКТИВНАЯ СЦЕНА';
 
   @override
   String get ceTodasDica =>
