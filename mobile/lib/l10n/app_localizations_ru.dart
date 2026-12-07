@@ -366,6 +366,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'ПРОСЛУШИВАНИЕ — педаль остаётся на своём слоте (нет USB MIDI).';
 
   @override
+  String get avisoCopiaTemporaria =>
+      'Педаль играет временную копию. Сохраняйте кнопкой СОХРАНИТЬ в приложении — Save на педали создаёт новый пресет.';
+
+  @override
+  String get dicaCopiaTemporaria =>
+      'В режиме LIVE приложение отправляет изменённый пресет как временную копию, которая не лежит ни в одном слоте. Save на экране педали записывает эту копию в следующий свободный слот, а не заменяет открытый; СОХРАНИТЬ в приложении записывает в открытый слот и возвращает педаль к нему.';
+
+  @override
   String get naoSalvo => 'НЕ СОХРАНЕНО';
 
   @override
@@ -1810,4 +1818,277 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ceAtivaDica =>
       'Ручка, значение и вкл./выкл. меняются только в активной сцене; остальные остаются как были.';
+
+  @override
+  String get mtTitulo => 'Метроном';
+
+  @override
+  String get mtAbrir => 'Метроном приложения';
+
+  @override
+  String mtTocando(int bpm) {
+    return 'Метроном играет: $bpm BPM';
+  }
+
+  @override
+  String get mtTocar => 'Старт';
+
+  @override
+  String get mtParar => 'Стоп';
+
+  @override
+  String get mtAtalhoEspaco => 'Пробел — старт и стоп';
+
+  @override
+  String get mtAndamento => 'Темп';
+
+  @override
+  String get mtBater => 'Тап';
+
+  @override
+  String mtMenosBpm(int passo) {
+    return 'На $passo BPM медленнее';
+  }
+
+  @override
+  String mtMaisBpm(int passo) {
+    return 'На $passo BPM быстрее';
+  }
+
+  @override
+  String get mtCompasso => 'Размер';
+
+  @override
+  String get mtMenosTempo => 'На одну долю меньше';
+
+  @override
+  String get mtMaisTempo => 'На одну долю больше';
+
+  @override
+  String get mtFigura => 'Длительность';
+
+  @override
+  String mtTempoDica(int numero, String tipo) {
+    return 'Доля $numero: $tipo. Нажмите, чтобы переключить акцент, обычную и тихую.';
+  }
+
+  @override
+  String get mtAcento => 'акцент';
+
+  @override
+  String get mtNormal => 'обычная';
+
+  @override
+  String get mtMudo => 'тихая';
+
+  @override
+  String get mtSubdivisao => 'Дробление';
+
+  @override
+  String get mtSoTempo => 'Только доли';
+
+  @override
+  String get mtColcheia => 'Восьмые';
+
+  @override
+  String get mtTercina => 'Триоли';
+
+  @override
+  String get mtSemicolcheia => 'Шестнадцатые';
+
+  @override
+  String get mtSom => 'Звук';
+
+  @override
+  String get mtMadeira => 'Дерево';
+
+  @override
+  String get mtVolume => 'Громкость';
+
+  @override
+  String get mtVolumeSubdivisao => 'Дробление';
+
+  @override
+  String get mtTreino => 'Тренировка';
+
+  @override
+  String get mtTocarN => 'Играть';
+
+  @override
+  String get mtCalarN => 'молчать';
+
+  @override
+  String get mtCompassosUnidade => 'тактов';
+
+  @override
+  String get mtAcelerar => 'Ускорять';
+
+  @override
+  String get mtSomar => 'Прибавлять';
+
+  @override
+  String get mtACada => 'каждые';
+
+  @override
+  String get mtAte => 'до';
+
+  @override
+  String mtStatusTreino(int compasso, int bpm) {
+    return 'Такт $compasso · $bpm BPM';
+  }
+
+  @override
+  String get mtSaida => 'Аудиовыход';
+
+  @override
+  String get mtSaidaAutomatica => 'Автоматически';
+
+  @override
+  String get mtSaidaAutomaticaDetalhe =>
+      'Anagram, если подключена, иначе системный по умолчанию';
+
+  @override
+  String get mtSaidaPadrao => 'Системный по умолчанию';
+
+  @override
+  String mtSaidaSumiu(String nome) {
+    return 'Выход «$nome» пропал. Метроном продолжает играть через системный выход по умолчанию.';
+  }
+
+  @override
+  String get mtSaidaFalhou =>
+      'Аудиовыход не открылся. Закройте программу, которая использует звуковую карту, или выберите другой выход.';
+
+  @override
+  String get mtFechar => 'Закрыть метроном';
+
+  @override
+  String get mtClique => 'Щелчок';
+
+  @override
+  String get mtPalmas => 'Хлопки';
+
+  @override
+  String get mtShaker => 'Shaker';
+
+  @override
+  String get mtBaquetas => 'Палочки';
+
+  @override
+  String get mtPausas => 'Паузы';
+
+  @override
+  String get mtPausaAgora => 'Пауза: продолжайте считать';
+
+  @override
+  String get mtFormulas => 'Готовые размеры';
+
+  @override
+  String get mtPausaDesligado => 'Без пауз';
+
+  @override
+  String get mtPausaUmPorUm => '1 такт играет, 1 молчит';
+
+  @override
+  String get mtPausaDoisPorDois => '2 играют, 2 молчат';
+
+  @override
+  String get mtPausaTresUm => '3 играют, 1 молчит';
+
+  @override
+  String get mtPausaUmTres => '1 играет, 3 молчат';
+
+  @override
+  String get mtPausaQuatroPorQuatro => '4 играют, 4 молчат';
+
+  @override
+  String get mtPausaSoTempo1 => 'Только доля 1';
+
+  @override
+  String get mtPausaTempos1e3 => 'Доли 1 и 3';
+
+  @override
+  String get mtPausaTempos2e4 => 'Доли 2 и 4';
+
+  @override
+  String mtPausaAleatoria(int porcento) {
+    return 'Случайно $porcento%';
+  }
+
+  @override
+  String get mtPausaPersonalizada => 'Своя';
+
+  @override
+  String get afTitulo => 'Тюнер';
+
+  @override
+  String get afAbrir => 'Тюнер приложения';
+
+  @override
+  String get afToqueUmaCorda => 'Сыграйте открытую струну';
+
+  @override
+  String get afAfinado => 'Настроено';
+
+  @override
+  String get afSuba => 'Выше';
+
+  @override
+  String get afDesca => 'Ниже';
+
+  @override
+  String afRumoACorda(String corda) {
+    return 'Настройка струны $corda';
+  }
+
+  @override
+  String get afAfinacao => 'Строй';
+
+  @override
+  String get afPadrao4 => 'Стандартный, 4 струны';
+
+  @override
+  String get afPadrao5 => 'Стандартный, 5 струн';
+
+  @override
+  String get afPadrao6 => 'Стандартный, 6 струн';
+
+  @override
+  String get afDropD => 'Drop D';
+
+  @override
+  String get afMeioTom => 'На полтона ниже';
+
+  @override
+  String get afCromatico => 'Хроматический (любая нота)';
+
+  @override
+  String get afReferencia => 'Эталонная A';
+
+  @override
+  String get afLaMenos => 'На 1 Гц ниже';
+
+  @override
+  String get afLaMais => 'На 1 Гц выше';
+
+  @override
+  String get afEntrada => 'Аудиовход';
+
+  @override
+  String get afEntradaAutomaticaDetalhe =>
+      'Anagram, если подключена, иначе системный по умолчанию';
+
+  @override
+  String afEntradaSumiu(String nome) {
+    return 'Вход «$nome» пропал. Тюнер слушает системный вход по умолчанию.';
+  }
+
+  @override
+  String get afEntradaFalhou =>
+      'Аудиовход не открылся. Проверьте системное разрешение на микрофон или выберите другой вход.';
+
+  @override
+  String afCentsDica(String cents) {
+    return '$cents центов';
+  }
 }
