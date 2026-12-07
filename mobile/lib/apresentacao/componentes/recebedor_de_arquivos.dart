@@ -71,6 +71,12 @@ class _RecebedorDeArquivosState extends ConsumerState<RecebedorDeArquivos> {
       }
       final String texto;
       try {
+        final bytes = await arquivo.length();
+        if (bytes > ArquivosAbertos.tamanhoMaximoBytes) {
+          registro.w('biblioteca: ${arquivo.path} tem $bytes bytes, acima do limite; não foi lido');
+          avisos.add(l.bbArquivoGrandeDemais(arquivo.name));
+          continue;
+        }
         texto = await arquivo.readAsString();
       } on Exception catch (erro) {
         registro.w('biblioteca: ${arquivo.path} não foi lido', error: erro);

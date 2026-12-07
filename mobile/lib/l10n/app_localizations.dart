@@ -1722,6 +1722,12 @@ abstract class AppLocalizations {
   /// **'“{nome}” não é uma biblioteca de presets nem um export do Anagram App.'**
   String bbArquivoRecusado(String nome);
 
+  /// Aviso quando um arquivo arrastado ou aberto com o app passa do limite de tamanho
+  ///
+  /// In pt, this message translates to:
+  /// **'“{nome}” passa de 2 MB e não foi aberto.'**
+  String bbArquivoGrandeDemais(String nome);
+
   /// Aviso quando o arquivo importado não serve
   ///
   /// In pt, this message translates to:

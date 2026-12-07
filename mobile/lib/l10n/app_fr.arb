@@ -270,6 +270,7 @@
   "bbApagarFalhou": "Le fichier de « {nome} » n’a pas pu être retiré du dossier.",
   "bbSoltarAqui": "Déposez le fichier pour l’ajouter à la bibliothèque de presets",
   "bbArquivoRecusado": "« {nome} » n’est ni une bibliothèque de presets ni un export d’Anagram App.",
+  "bbArquivoGrandeDemais": "« {nome} » dépasse 2 Mo et n’a pas été ouvert.",
   "bbImportacaoRecusada": "Ce fichier n’est ni une bibliothèque de presets ni un export d’Anagram App.",
   "bbExportada": "Bibliothèque exportée.",
   "bbCopiada": "Bibliothèque copiée dans le presse-papiers.",

@@ -270,6 +270,7 @@
   "bbApagarFalhou": "The file for “{nome}” couldn’t be removed from the folder.",
   "bbSoltarAqui": "Drop the file to add it to the preset library",
   "bbArquivoRecusado": "“{nome}” is not a preset library or an Anagram App export.",
+  "bbArquivoGrandeDemais": "“{nome}” is larger than 2 MB and was not opened.",
   "bbImportacaoRecusada": "This file is not a preset library or an Anagram App export.",
   "bbExportada": "Library exported.",
   "bbCopiada": "Library copied to the clipboard.",

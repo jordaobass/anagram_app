@@ -270,6 +270,7 @@
   "bbApagarFalhou": "El archivo de «{nome}» no salió de la carpeta.",
   "bbSoltarAqui": "Suelta el archivo para añadirlo a la biblioteca de presets",
   "bbArquivoRecusado": "«{nome}» no es una biblioteca de presets ni un export de Anagram App.",
+  "bbArquivoGrandeDemais": "«{nome}» supera los 2 MB y no se abrió.",
   "bbImportacaoRecusada": "Este archivo no es una biblioteca de presets ni un export de Anagram App.",
   "bbExportada": "Biblioteca exportada.",
   "bbCopiada": "Biblioteca copiada al portapapeles.",

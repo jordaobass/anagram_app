@@ -62,6 +62,11 @@ class ArquivosAbertos {
     if (lista.isNotEmpty && !saida.isClosed) saida.add(lista);
   }
 
+  /// Maior arquivo aceito: vem de fora do app e é lido inteiro na memória.
+  /// A biblioteca do build tem cerca de 33 kB; 2 MB dá folga de dezenas de
+  /// coleções sem deixar um arquivo qualquer travar a leitura.
+  static const tamanhoMaximoBytes = 2 * 1024 * 1024;
+
   /// Arquivo que pode ser uma coleção da biblioteca (pela extensão).
   static bool ehColecao(String caminho) => caminho.toLowerCase().endsWith('.json');
 }

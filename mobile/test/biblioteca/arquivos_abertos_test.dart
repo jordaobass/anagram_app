@@ -8,6 +8,7 @@ import 'package:anagram_app/aplicacao/estado/modo_biblioteca.dart';
 import 'package:anagram_app/aplicacao/provedores.dart';
 import 'package:anagram_app/apresentacao/componentes/recebedor_de_arquivos.dart';
 import 'package:anagram_app/plataforma/arquivos_abertos.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -77,5 +78,32 @@ void main() {
     expect(fonte.colecoes.map((c) => c.nome), contains('do amigo'));
     expect(container.read(modoBibliotecaProvider), isTrue);
     expect(find.text('Coleção “do amigo” adicionada com 1 presets.'), findsOneWidget);
+  });
+
+  testWidgets('should_refuse_a_file_above_the_size_limit_without_reading_it_into_the_library', (tester) async {
+    final pasta = Directory.systemTemp.createTempSync('grande_');
+    addTearDown(() => pasta.deleteSync(recursive: true));
+    // um export válido, mas com espaço até passar do limite em 1 byte
+    final preenchimento = ' ' * (ArquivosAbertos.tamanhoMaximoBytes + 1 - _export.length);
+    final arquivo = File('${pasta.path}/enorme.json')..writeAsStringSync(_export + preenchimento);
+
+    final container = await abrirDemonstracao(
+      tester,
+      overrides: [
+        textoBibliotecaBandasProvider.overrideWith(
+          (ref) async => File(CaminhosAssets.bibliotecaBandas).readAsStringSync(),
+        ),
+        arquivosAbertosProvider.overrideWithValue(ArquivosAbertos(argumentos: [arquivo.path])),
+      ],
+    );
+    for (var i = 0; i < 5 && find.byType(SnackBar).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+    }
+
+    final fonte = container.read(fonteBibliotecaProvider).value!;
+    expect(fonte.colecoes.map((c) => c.nome), isNot(contains('enorme')));
+    expect(container.read(modoBibliotecaProvider), isFalse);
+    expect(find.text('“enorme.json” passa de 2 MB e não foi aberto.'), findsOneWidget);
   });
 }

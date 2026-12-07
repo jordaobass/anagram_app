@@ -996,6 +996,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String bbArquivoGrandeDemais(String nome) {
+    return '« $nome » dépasse 2 Mo et n’a pas été ouvert.';
+  }
+
+  @override
   String get bbImportacaoRecusada =>
       'Ce fichier n’est ni une bibliothèque de presets ni un export d’Anagram App.';
 
