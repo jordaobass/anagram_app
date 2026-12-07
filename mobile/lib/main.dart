@@ -38,7 +38,7 @@ Future<void> main() async {
       registroEmArquivoProvider.overrideWithValue(arquivoDeRegistro),
       pastaDeCopiasProvider.overrideWithValue(pastaDeCopias),
       copiaAutomaticaSalvaProvider.overrideWithValue(backupAutomatico),
-      janelaDoAppProvider.overrideWithValue(JanelaDoApp.daPlataforma()),
+      canalJanelaProvider.overrideWithValue(canalJanelaDaPlataforma()),
     ],
     child: const AppAnagram(),
   ));

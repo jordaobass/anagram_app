@@ -5,16 +5,23 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../aplicacao/mcp/avisos_mcp.dart';
 import '../../aplicacao/mcp/controlador_mcp.dart';
+import '../../aplicacao/provedores.dart';
 import '../../l10n/app_localizations.dart';
 import '../../plataforma/janela_do_app.dart';
 import '../tema/tokens.dart';
 
-/// A janela do app; o `main` passa a da plataforma.
-final janelaDoAppProvider = Provider<JanelaDoApp>((ref) => const JanelaDoApp.nenhuma());
+/// Canal nativo da janela; o `main` passa o da plataforma (só existe no macOS).
+final canalJanelaProvider = Provider<MethodChannel?>((ref) => null);
+
+/// A janela do app, com o limite de um pedido de foco a cada 10 s (IA8).
+final janelaDoAppProvider = Provider<JanelaDoApp>(
+  (ref) => JanelaDoApp(canal: ref.watch(canalJanelaProvider), relogio: ref.watch(relogioDoToqueProvider)),
+);
 
 class OuvinteMcp extends ConsumerWidget {
   const OuvinteMcp({super.key, required this.child});

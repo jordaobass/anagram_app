@@ -27,7 +27,9 @@ class MainFlutterWindow: NSWindow {
 
 /// Traz a janela para a frente quando a IA pede para gravar (DECISOES IA8):
 /// o diálogo de confirmação só vale se a pessoa o vir, e ela está conversando
-/// com a IA noutra janela.
+/// com a IA noutra janela. Existe só aqui, no macOS: no Windows e no Linux o
+/// app não tem este canal e a janela fica onde está. Quem limita a frequência
+/// (um pedido a cada 10 s) é o lado Dart, `JanelaDoApp`.
 final class CanalJanela {
   private let canal: FlutterMethodChannel
 
