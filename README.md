@@ -8,13 +8,13 @@ One Flutter codebase for macOS, Windows, Linux, Android and the browser (Chrome/
 
 ## Download
 
-Current version: **0.2.1**. Pick the file for your computer; it's a zip, no installer.
+Current version: **1.0.0**. Pick the file for your computer; it's a zip, no installer.
 
 | Your computer | File |
 |---|---|
-| **Windows 10/11** (64-bit) | [anagram-app-windows-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-windows-0.2.1.zip) |
-| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-0.2.1.zip) |
-| **macOS · Intel** (experimental, not tested on Intel hardware yet) | [anagram-app-macos-intel-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-intel-0.2.1.zip) |
+| **Windows 10/11** (64-bit) | [anagram-app-windows-1.0.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v1.0.0/anagram-app-windows-1.0.0.zip) |
+| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-1.0.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v1.0.0/anagram-app-macos-1.0.0.zip) |
+| **macOS · Intel** (experimental, not tested on Intel hardware yet) | [anagram-app-macos-intel-1.0.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v1.0.0/anagram-app-macos-intel-1.0.0.zip) |
 
 **Which Mac do I have?** Apple menu () › **About This Mac**: "Chip Apple M…" = Apple Silicon; "Processor Intel…" =
 Intel. The Apple Silicon build doesn't open on an Intel Mac (macOS says it "is not supported on this Mac").
@@ -74,6 +74,29 @@ blocks are laid out like the pedal's own screen, with tap tempo; a TONE3000 bloc
 tone already on the pedal; menus have icons and are compact with a mouse; and live editing over USB is
 faster. Output levels, Global EQ and input gain are shown **read-only**: the Anagram accepts those values
 over USB but doesn't apply them to the sound, so adjust them on the pedal itself.
+
+### New in 1.0
+
+- **Metronome built into the app**, for when the preset has no Cognate Metro: the same five sounds as the
+  pedal's metronome (click, woodblock, clap, shaker, sticks), 30–300 BPM with tap tempo, any time signature
+  (plus 2/4 to 12/8 in one click), each beat set to accent, normal or silent, subdivisions, the twelve Gap
+  Mode patterns plus your own, and a speed trainer (+N BPM every M bars up to a target). It plays through the
+  Anagram's USB audio (or any output you pick) and keeps playing while you edit presets.
+- **Tuner**: listens to your bass through the Anagram's USB input, even with a drive on. Standard 4, 5 and
+  6 strings, Drop D, half step down or chromatic, adjustable reference A. The input is only open while the
+  tuner tab is showing; on macOS the system asks for microphone access the first time.
+- **Ready-made preset library**: collections, search, and sharing by file (drag a `.json` onto the window or
+  "Open with"); tap a preset to hear it and apply it to any slot, with confirmation on an occupied slot.
+  Contributed by [@strzempa](https://github.com/strzempa) (#42).
+- **Four editor styles** next to Dark and Light: Studio, Grid, Mono and Rack, each with its own selection
+  color. By [@strzempa](https://github.com/strzempa) (#48).
+- **Russian interface**, parameter explanations and template texts, by
+  [@fedotkot](https://github.com/fedotkot) (#51).
+- **Saving**: saving twice always writes to the open slot; a notice says when the pedal is playing the
+  temporary live copy (the pedal's own Save would create a new preset), and after the app saves, the pedal
+  moves to the saved slot.
+- On macOS the window comes forward when the AI asks you to confirm a save
+  ([@strzempa](https://github.com/strzempa), #44).
 
 ### New in 0.2.1
 
