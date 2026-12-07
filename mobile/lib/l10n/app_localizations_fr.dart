@@ -367,6 +367,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'ÉCOUTE — la pédale reste sur son propre emplacement (pas de MIDI USB).';
 
   @override
+  String get avisoCopiaTemporaria =>
+      'La pédale joue une copie temporaire. Enregistrez avec ENREGISTRER de l’app : le Save de la pédale crée un nouveau preset.';
+
+  @override
+  String get dicaCopiaTemporaria =>
+      'En direct, l’app envoie le preset modifié comme une copie temporaire, hors de tout emplacement. Le Save de l’écran de la pédale enregistre cette copie dans le prochain emplacement libre au lieu de remplacer celui qui est ouvert ; ENREGISTRER dans l’app enregistre dans l’emplacement ouvert et y ramène la pédale.';
+
+  @override
   String get naoSalvo => 'NON ENREGISTRÉ';
 
   @override

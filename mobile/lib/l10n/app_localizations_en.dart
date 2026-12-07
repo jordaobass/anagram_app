@@ -365,6 +365,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'PREVIEW — the pedal stays on its own slot (no USB MIDI).';
 
   @override
+  String get avisoCopiaTemporaria =>
+      'The pedal is playing a temporary copy. Save with the app\'s SAVE — the pedal\'s Save creates a new preset.';
+
+  @override
+  String get dicaCopiaTemporaria =>
+      'In live mode the app sends the edited preset as a temporary copy that lives in no slot. Pressing Save on the pedal\'s screen writes that copy to the next free slot instead of replacing the open one; the app\'s SAVE writes to the open slot and switches the pedal back to it.';
+
+  @override
   String get naoSalvo => 'NOT SAVED';
 
   @override

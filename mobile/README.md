@@ -98,8 +98,10 @@ ferramentas/verificar_release.sh && flutter build <plataforma> --release
 
 Os zips seguem o nome `anagram-app-<windows|macos|macos-intel>-<versão>.zip` (o `site/baixar.js` e os
 READMEs dependem dele). Ao subir a versão no `pubspec.yaml`, troque também os três links diretos da
-seção de download do `README.md` e do `README.pt-BR.md` para a tag nova:
-`test/versao/links_download_readme_test.dart` fica vermelho até os dois apontarem para ela.
+seção de download do `README.md` e do `README.pt-BR.md` para a tag nova. Em desenvolvimento,
+`test/versao/links_download_readme_test.dart` aceita a versão publicada anterior ou a atual (o zip novo
+ainda não existe); no modo release (`RELEASE_CHECK=1`), que o `ferramentas/verificar_release.sh` liga,
+só aceita a do `pubspec.yaml`, e o script falha até os dois READMEs apontarem para ela.
 
 **Atualizar a arte** (Suite ou firmware novo): os gabinetes e os blocos neurais vêm do Darkglass Suite
 instalado (`<Suite>` = …\WindowsApps\DarkglassElectronics.DarkglassSuite_<versão>\app\resources no

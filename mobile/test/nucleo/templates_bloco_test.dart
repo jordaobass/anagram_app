@@ -86,6 +86,20 @@ void main() {
     expect(faltando, isEmpty);
   });
 
+  test('should_use_french_typography_in_every_french_template_description', () {
+    // como no app_fr.arb (DECISOES I5/I6): inquebrável antes de ":", fino
+    // antes de ";", "?" e "!", apóstrofo ’ e aspas « ». Os nomes ficam como a
+    // Darkglass os escreve ("Slap 'n' Pop", "Panic!").
+    final errado = RegExp('[^\u00a0][:]|[^\u202f][;?!]|^[:;?!]|[\'"]');
+    final problemas = [
+      for (final uri in templates.uris)
+        for (final t in templates.de(uri))
+          if (t.descricao.porIdioma['fr'] case final fr? when errado.hasMatch(fr)) '${t.id}: $fr',
+    ];
+
+    expect(problemas, isEmpty);
+  });
+
   test('should_name_and_describe_every_template_in_the_three_languages', () {
     final faltando = [
       for (final uri in templates.uris)

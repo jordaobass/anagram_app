@@ -17,7 +17,7 @@
       "pt": "Padrão do Ignissor — comece a ajustar daqui!",
       "en": "Ignissor default - Start tweaking!",
       "es": "Valores por defecto del Ignissor: ¡empieza a ajustar!",
-      "fr": "Réglage par défaut de l'Ignissor : à vous de jouer !"
+      "fr": "Réglage par défaut de l’Ignissor : à vous de jouer !"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -105,7 +105,7 @@
       "pt": "Segura os picos do polegar e do pop, mas mantém o ataque",
       "en": "Catch thumb and pop spikes but keep the attack",
       "es": "Atrapa los picos del pulgar y del pop, pero conserva el ataque",
-      "fr": "Maîtrise les pics du pouce et du pop tout en gardant l'attaque"
+      "fr": "Maîtrise les pics du pouce et du pop tout en gardant l’attaque"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -491,7 +491,7 @@
       "pt": "Padrão do Entropia — clareza cristalina",
       "en": "Entropia defaults - Glass-like clarity",
       "es": "Valores por defecto del Entropia: claridad cristalina",
-      "fr": "Réglage par défaut de l'Entropia : une clarté cristalline"
+      "fr": "Réglage par défaut de l’Entropia : une clarté cristalline"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -567,7 +567,7 @@
       "pt": "Saturação leve como a de um amp valvulado, quente e encorpada!",
       "en": "Tube amp-like low gain breakup, warm and woolly!",
       "es": "Saturación suave como la de un ampli a válvulas, ¡cálida y lanosa!",
-      "fr": "Saturation légère façon ampli à lampes, chaude et cotonneuse !"
+      "fr": "Saturation légère façon ampli à lampes, chaude et cotonneuse !"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -605,7 +605,7 @@
       "pt": "Quer ser ouvido e ainda segurar os graves? Experimente este!",
       "en": "Want to be heard and still support the low end? Try here!",
       "es": "¿Quieres que te oigan y aun así sostener los graves? ¡Prueba aquí!",
-      "fr": "Envie d'être entendu tout en soutenant le grave ? Essayez celui-ci !"
+      "fr": "Envie d’être entendu tout en soutenant le grave ? Essayez celui-ci !"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -643,7 +643,7 @@
       "pt": "Uma musa inspirou este som saturado e maluco!",
       "en": "There was a muse that inspired this crazy overdriven sound!",
       "es": "¡Hubo una musa que inspiró este sonido saturado y loco!",
-      "fr": "Une muse a inspiré ce son saturé complètement fou !"
+      "fr": "Une muse a inspiré ce son saturé complètement fou !"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -681,7 +681,7 @@
       "pt": "Junta o drive de médios do Alpha com os agudos do Omega. O melhor dos dois mundos!",
       "en": "Combines middle drive from Alpha to the high end of Omega. Best of both worlds!",
       "es": "Combina el drive de medios del Alpha con los agudos del Omega. ¡Lo mejor de los dos mundos!",
-      "fr": "Associe le drive des médiums de l'Alpha aux aigus de l'Omega. Le meilleur des deux mondes !"
+      "fr": "Associe le drive des médiums de l’Alpha aux aigus de l’Omega. Le meilleur des deux mondes !"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -719,7 +719,7 @@
       "pt": "Distorção insana com o novo B3K Turbo! Experimente tocar slap nele!",
       "en": "Distortion insanity with the new B3K Turbo! Try slapping this!",
       "es": "¡Distorsión demencial con el nuevo B3K Turbo! ¡Prueba a tocar slap!",
-      "fr": "Une distorsion démente avec le nouveau B3K Turbo ! Essayez-le en slap !"
+      "fr": "Une distorsion démente avec le nouveau B3K Turbo ! Essayez-le en slap !"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -833,7 +833,7 @@
       "pt": "Rosnado de amp valvulado no talo, com muito ganho",
       "en": "High gain pushed tube amp growl",
       "es": "Gruñido de ampli a válvulas forzado, con mucha ganancia",
-      "fr": "Grondement d'ampli à lampes poussé, à fort gain"
+      "fr": "Grondement d’ampli à lampes poussé, à fort gain"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -985,7 +985,7 @@
       "pt": "Ah, eu disse levemente?",
       "en": "Oh, did I say slightly?",
       "es": "Ah, ¿dije ligeramente?",
-      "fr": "Oh, j'ai dit légèrement ?"
+      "fr": "Oh, j’ai dit légèrement ?"
      },
      "fonte": "lido da pedaleira, fw 1.19.2, 2026-11-24",
      "valores": {
@@ -1316,7 +1316,7 @@
       "pt": "Sub grave e gostoso. Experimente com o arpejador!",
       "en": "Low and nice sub. Try with arpeggiator!",
       "es": "Sub grave y agradable. ¡Pruébalo con el arpegiador!",
-      "fr": "Un sub bien grave et agréable. Essayez avec l'arpégiateur !"
+      "fr": "Un sub bien grave et agréable. Essayez avec l’arpégiateur !"
      },
      "valores": null
     },
@@ -1350,7 +1350,7 @@
       "pt": "Som de pop moderno, é mágico!",
       "en": "Modern pop sound, it's magic!",
       "es": "Sonido pop moderno, ¡es magia!",
-      "fr": "Un son pop moderne, c'est magique !"
+      "fr": "Un son pop moderne, c’est magique !"
      },
      "valores": null
     },
@@ -1418,7 +1418,7 @@
       "pt": "Hipnótico, borbulhante e funkeado!",
       "en": "Hypnotic, squelching and funky!",
       "es": "¡Hipnótico, burbujeante y funky!",
-      "fr": "Hypnotique, gargouillant et funky !"
+      "fr": "Hypnotique, gargouillant et funky !"
      },
      "valores": null
     },
@@ -1435,7 +1435,7 @@
       "pt": "Encorpado, com punch e retrofuturista!",
       "en": "Thick, punchy and retro-futuristic!",
       "es": "¡Denso, contundente y retrofuturista!",
-      "fr": "Épais, percutant et rétrofuturiste !"
+      "fr": "Épais, percutant et rétrofuturiste !"
      },
      "valores": null
     },

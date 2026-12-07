@@ -3,6 +3,7 @@
 // referência).
 import '../../dados/repositorio_pedaleira.dart';
 import '../copias/copia_automatica.dart';
+import '../registro_de_gravacao.dart';
 import '../../nucleo/modelo/conferencia_gravacao.dart';
 import '../../nucleo/modelo/documento_preset.dart';
 import '../../nucleo/modelo/slot_preset.dart';
@@ -59,6 +60,7 @@ class SalvarNoSlot {
     bool sobrescreverConfirmado = false,
     String? area,
     DocumentoPreset? aberto,
+    AcaoDeGravacao acao = AcaoDeGravacao.salvar,
   }) async {
     final (recusa, ocupante) = await _ocupante(slot, area, aberto: aberto, confirmado: sobrescreverConfirmado);
     if (recusa != null) return recusa;
@@ -67,7 +69,11 @@ class SalvarNoSlot {
     }
     final gravacao = await _repositorio.salvar(slot, preset, area: area);
     if (gravacao case Falha(:final erro)) return FalhaAoSalvar(erro);
-    return _conferir(slot, area, preset);
+    final conferido = await _conferir(slot, area, preset);
+    if (conferido case PresetSalvo(:final relido)) {
+      registrarGravacao(acao, slot.rotulo, area: area, uuid: relido.uuid, nome: relido.nome);
+    }
+    return conferido;
   }
 
   /// O que está no slot antes de gravar, lido uma vez só: a mesma leitura

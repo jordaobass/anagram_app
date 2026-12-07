@@ -72,8 +72,11 @@ More details in [`mobile/README.md`](mobile/README.md); design decisions and ope
 
 When you bump `version:` in `mobile/pubspec.yaml`, update the three direct download links at the top of
 `README.md` and `README.pt-BR.md` to the new tag (Windows, macOS Apple Silicon, macOS Intel).
-`flutter test test/versao/links_download_readme_test.dart` fails until both READMEs point to it. The
-release steps are in [`mobile/README.md`](mobile/README.md#publicar-release).
+While a version is in development the links still point to the last published release, and
+`test/versao/links_download_readme_test.dart` accepts either that one or the current one. In release
+mode (`RELEASE_CHECK=1 flutter test test/versao/links_download_readme_test.dart`, which
+`ferramentas/verificar_release.sh` runs) only the `pubspec.yaml` version passes. The release steps are
+in [`mobile/README.md`](mobile/README.md#publicar-release).
 
 ## Code of conduct
 

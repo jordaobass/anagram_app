@@ -29,6 +29,7 @@ class FaixaPreset extends ConsumerWidget {
       Expanded(child: _fitaTocavel(context, ref, estado)),
     ]);
     final avisos = _Avisos(estado: estado);
+    final copiaTemporaria = estado.pedaleiraNaCopiaTemporaria && estado.area != PresetsDeFabrica.idArea;
     return LayoutBuilder(builder: (context, restricoes) {
       // sem largura para fita e botões lado a lado, os botões descem (iPad mini em paisagem)
       final empilhar = compacta || restricoes.maxWidth < Medidas.larguraFaixaEmLinha;
@@ -37,14 +38,20 @@ class FaixaPreset extends ConsumerWidget {
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           linha,
           avisos,
+          if (copiaTemporaria) const _AvisoCopiaTemporaria(),
           const SizedBox(height: Espacos.s),
           acoes,
         ]);
       }
-      return Row(children: [
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [linha, avisos])),
-        const SizedBox(width: Espacos.l),
-        acoes,
+      // a cópia temporária ocupa a largura toda: numa linha só, a faixa cresce
+      // uma linha quando a edição começa, não duas
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [linha, avisos])),
+          const SizedBox(width: Espacos.l),
+          acoes,
+        ]),
+        if (copiaTemporaria) const _AvisoCopiaTemporaria(),
       ]);
     });
   }
@@ -123,6 +130,38 @@ class _Avisos extends StatelessWidget {
       for (final aviso in avisos)
         Padding(padding: const EdgeInsets.only(top: Espacos.xs), child: Text(aviso, style: estilo)),
     ]);
+  }
+}
+
+/// Salvar pela pedaleira duplica o preset: a frase diz o que fazer, a dica
+/// (passar o mouse ou tocar e segurar) diz por quê. É orientação, não falha:
+/// texto secundário, não a letra de alerta. Na fábrica não aparece: o aviso
+/// dela já diz que o preset só toca e como guardá-lo.
+class _AvisoCopiaTemporaria extends StatelessWidget {
+  const _AvisoCopiaTemporaria();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final cor = context.cores.textoSecundario;
+    final texto = Text(l.avisoCopiaTemporaria, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: cor));
+    return Padding(
+      padding: const EdgeInsets.only(top: Espacos.xs),
+      child: Tooltip(
+        message: l.dicaCopiaTemporaria,
+        // quebrado em várias linhas (celular), o ícone fica na primeira
+        child: Row(
+          key: const ValueKey('aviso-copia-temporaria'),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.info_outline, size: Medidas.iconeMenu, color: cor),
+            const SizedBox(width: Espacos.xs),
+            Flexible(child: texto),
+          ],
+        ),
+      ),
+    );
   }
 }
 

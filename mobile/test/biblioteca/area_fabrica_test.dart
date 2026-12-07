@@ -15,17 +15,10 @@ import 'package:anagram_app/nucleo/protocolo/api_anagram.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../apoio/esperar_lista.dart';
 import '../apoio/fixtures.dart';
 
 const _fabrica = PresetsDeFabrica.idArea;
-
-Future<void> _esperarLista(ProviderContainer container) async {
-  for (var i = 0; i < 500; i++) {
-    final estado = container.read(bibliotecaProvider);
-    if (!estado.carregando && estado.ocupados.isNotEmpty) return;
-    await Future<void>.delayed(const Duration(milliseconds: 2));
-  }
-}
 
 Future<(ProviderContainer, TransporteDemonstracao, SaidaMidiDemonstracao)> _conectar() async {
   final midi = SaidaMidiDemonstracao();
@@ -39,14 +32,14 @@ Future<(ProviderContainer, TransporteDemonstracao, SaidaMidiDemonstracao)> _cone
   addTearDown(container.dispose);
   container.read(bibliotecaProvider);
   await container.read(conexaoProvider.notifier).conectarDemonstracao();
-  await _esperarLista(container);
+  await esperarLista(container);
   final pedaleira = container.read(conexaoProvider.notifier).transporte! as TransporteDemonstracao;
   return (container, pedaleira, midi);
 }
 
 Future<void> _irPara(ProviderContainer container, String area) async {
   await container.read(bibliotecaProvider.notifier).selecionarArea(area);
-  await _esperarLista(container);
+  await esperarLista(container);
 }
 
 Iterable<String?> _areasPedidas(TransporteDemonstracao pedaleira) =>

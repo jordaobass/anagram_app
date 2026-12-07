@@ -12,16 +12,8 @@ import 'package:anagram_app/nucleo/protocolo/api_anagram.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../apoio/esperar_lista.dart';
 import '../apoio/fixtures.dart';
-
-Future<void> _esperarLista(ProviderContainer container) async {
-  // a primeira lista só vem depois dos ajustes: espera ela de fato chegar
-  for (var i = 0; i < 500; i++) {
-    final estado = container.read(bibliotecaProvider);
-    if (!estado.carregando && estado.ocupados.isNotEmpty) return;
-    await Future<void>.delayed(const Duration(milliseconds: 2));
-  }
-}
 
 Future<(ProviderContainer, TransporteDemonstracao, SaidaMidiDemonstracao)> _conectar({bool semAjustes = false}) async {
   final midi = SaidaMidiDemonstracao();
@@ -32,14 +24,14 @@ Future<(ProviderContainer, TransporteDemonstracao, SaidaMidiDemonstracao)> _cone
   ]);
   container.read(bibliotecaProvider);
   await container.read(conexaoProvider.notifier).conectarDemonstracao();
-  await _esperarLista(container);
+  await esperarLista(container);
   final pedaleira = container.read(conexaoProvider.notifier).transporte! as TransporteDemonstracao;
   return (container, pedaleira, midi);
 }
 
 Future<void> _irPara(ProviderContainer container, String area) async {
   await container.read(bibliotecaProvider.notifier).selecionarArea(area);
-  await _esperarLista(container);
+  await esperarLista(container);
 }
 
 Set<String> _nomesNaLista(ProviderContainer container) =>
