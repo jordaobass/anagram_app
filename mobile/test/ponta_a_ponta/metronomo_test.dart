@@ -50,7 +50,7 @@ void main() {
     expect(saida.pedacos[1].every((amostra) => amostra == 0), isTrue, reason: 'o tempo calado não soa');
     expect(saida.pedacosComSom, greaterThan(1));
 
-    await tester.tap(find.byKey(const ValueKey('metronomo-fechar')));
+    await tester.tap(find.byKey(const ValueKey('treino-fechar')));
     await _tocarPor(tester, const Duration(milliseconds: 600));
     expect(find.byKey(const ValueKey('painel-metronomo')), findsNothing);
     expect(container.read(controladorMetronomoProvider).tocando, isTrue, reason: 'fechar o painel não para o som');

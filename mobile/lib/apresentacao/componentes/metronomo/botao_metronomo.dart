@@ -8,6 +8,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../aplicacao/aba_do_treino.dart';
 import '../../../aplicacao/metronomo/controlador_metronomo.dart';
 import '../../../aplicacao/metronomo/tocador_metronomo.dart';
 import '../../../l10n/app_localizations.dart';
@@ -28,7 +29,10 @@ class BotaoMetronomo extends ConsumerWidget {
       key: const ValueKey('botao-metronomo'),
       tooltip: estado.tocando ? l.mtTocando(estado.configuracao.bpm) : l.mtAbrir,
       isSelected: estado.tocando,
-      onPressed: () => Scaffold.of(context).openEndDrawer(),
+      onPressed: () {
+        ref.read(abaDoTreinoProvider.notifier).mostrar(AbaDoTreino.metronomo);
+        Scaffold.of(context).openEndDrawer();
+      },
       icon: ValueListenableBuilder<PosicaoMetronomo?>(
         valueListenable: ref.read(controladorMetronomoProvider.notifier).posicao,
         builder: (context, posicao, _) => _IconeMetronomo(posicao: estado.tocando ? posicao : null),

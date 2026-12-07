@@ -2018,4 +2018,78 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mtPausaPersonalizada => 'Personnalisé';
+
+  @override
+  String get afTitulo => 'Accordeur';
+
+  @override
+  String get afAbrir => 'Accordeur de l\'app';
+
+  @override
+  String get afToqueUmaCorda => 'Jouez une corde à vide';
+
+  @override
+  String get afAfinado => 'Accordé';
+
+  @override
+  String get afSuba => 'Montez';
+
+  @override
+  String get afDesca => 'Descendez';
+
+  @override
+  String afRumoACorda(String corda) {
+    return 'Accordage de la corde $corda';
+  }
+
+  @override
+  String get afAfinacao => 'Accordage';
+
+  @override
+  String get afPadrao4 => 'Standard, 4 cordes';
+
+  @override
+  String get afPadrao5 => 'Standard, 5 cordes';
+
+  @override
+  String get afPadrao6 => 'Standard, 6 cordes';
+
+  @override
+  String get afDropD => 'Drop D';
+
+  @override
+  String get afMeioTom => 'Un demi-ton plus bas';
+
+  @override
+  String get afCromatico => 'Chromatique (toute note)';
+
+  @override
+  String get afReferencia => 'La de référence';
+
+  @override
+  String get afLaMenos => '1 Hz de moins';
+
+  @override
+  String get afLaMais => '1 Hz de plus';
+
+  @override
+  String get afEntrada => 'Entrée audio';
+
+  @override
+  String get afEntradaAutomaticaDetalhe =>
+      'Anagram si connectée, sinon celle par défaut';
+
+  @override
+  String afEntradaSumiu(String nome) {
+    return 'L\'entrée « $nome » a disparu. L\'accordeur écoute celle par défaut du système.';
+  }
+
+  @override
+  String get afEntradaFalhou =>
+      'L\'entrée audio ne s\'est pas ouverte. Vérifiez l\'autorisation du micro ou choisissez une autre entrée.';
+
+  @override
+  String afCentsDica(String cents) {
+    return '$cents cents';
+  }
 }

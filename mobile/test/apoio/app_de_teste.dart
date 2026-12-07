@@ -1,6 +1,8 @@
 // O app inteiro com assets lidos do disco de forma síncrona: o carregamento
 // em isolate do rootBundle (arquivo > 50 KB) não anda no relógio falso.
+import 'package:anagram_app/aplicacao/afinador/controlador_afinador.dart';
 import 'package:anagram_app/aplicacao/metronomo/controlador_metronomo.dart';
+import 'package:anagram_app/nucleo/afinador/entrada_de_audio.dart';
 import 'package:anagram_app/nucleo/metronomo/saida_de_audio.dart';
 import 'package:anagram_app/apresentacao/app_anagram.dart';
 import 'package:anagram_app/aplicacao/provedores.dart';
@@ -10,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import 'fixtures.dart';
+import 'entrada_audio_falsa.dart';
 import 'saida_audio_falsa.dart';
 import 'package:anagram_app/aplicacao/arte/indice_miniaturas.dart';
 import 'package:anagram_app/aplicacao/idioma.dart';
@@ -82,6 +85,7 @@ Widget appDeTeste(
         ConsultaAcessoEntrada? acessoEntradaMac,
         ConsultaAcessoEntrada? pedidoAcessoEntradaMac,
         SaidaDeAudio? saidaDeAudio,
+        EntradaDeAudio? entradaDeAudio,
         Duration latencia = latenciaNasCapturas}) =>
     ProviderScope(
       overrides: [
@@ -104,6 +108,9 @@ Widget appDeTeste(
         // o metrônomo nunca abre a placa de som nem o disco nos testes de tela
         saidaDeAudioProvider.overrideWithValue(saidaDeAudio ?? SaidaDeAudioFalsa()),
         preferenciasMetronomoProvider.overrideWithValue(PreferenciasMetronomoEmMemoria()),
+        // nem o afinador abre o microfone
+        entradaDeAudioProvider.overrideWithValue(entradaDeAudio ?? EntradaDeAudioFalsa()),
+        preferenciasAfinadorProvider.overrideWithValue(PreferenciasAfinadorEmMemoria()),
         // nenhum teste chama o canal nativo do Mac
         acessoEntradaMacProvider.overrideWithValue(acessoEntradaMac ?? () async => AcessoEntrada.desconhecido),
         pedidoAcessoEntradaMacProvider

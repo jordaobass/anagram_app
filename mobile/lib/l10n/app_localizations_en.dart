@@ -2004,4 +2004,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mtPausaPersonalizada => 'Custom';
+
+  @override
+  String get afTitulo => 'Tuner';
+
+  @override
+  String get afAbrir => 'App tuner';
+
+  @override
+  String get afToqueUmaCorda => 'Play an open string';
+
+  @override
+  String get afAfinado => 'In tune';
+
+  @override
+  String get afSuba => 'Tune up';
+
+  @override
+  String get afDesca => 'Tune down';
+
+  @override
+  String afRumoACorda(String corda) {
+    return 'Tuning the $corda string';
+  }
+
+  @override
+  String get afAfinacao => 'Tuning';
+
+  @override
+  String get afPadrao4 => 'Standard, 4 strings';
+
+  @override
+  String get afPadrao5 => 'Standard, 5 strings';
+
+  @override
+  String get afPadrao6 => 'Standard, 6 strings';
+
+  @override
+  String get afDropD => 'Drop D';
+
+  @override
+  String get afMeioTom => 'Half step down';
+
+  @override
+  String get afCromatico => 'Chromatic (any note)';
+
+  @override
+  String get afReferencia => 'Reference A';
+
+  @override
+  String get afLaMenos => '1 Hz lower';
+
+  @override
+  String get afLaMais => '1 Hz higher';
+
+  @override
+  String get afEntrada => 'Audio input';
+
+  @override
+  String get afEntradaAutomaticaDetalhe =>
+      'Anagram if connected, else the default';
+
+  @override
+  String afEntradaSumiu(String nome) {
+    return 'The input “$nome” disappeared. The tuner listens on the system default.';
+  }
+
+  @override
+  String get afEntradaFalhou =>
+      'The audio input did not open. Check the system microphone permission or choose another input.';
+
+  @override
+  String afCentsDica(String cents) {
+    return '$cents cents';
+  }
 }

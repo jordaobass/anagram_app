@@ -10,7 +10,7 @@ import '../componentes/atalhos_editor.dart';
 import '../componentes/barra_conexao.dart';
 import '../componentes/editor_principal.dart';
 import '../componentes/lista_presets.dart';
-import '../componentes/metronomo/painel_metronomo.dart';
+import '../componentes/treino/painel_treino.dart';
 import '../componentes/ouvinte_mcp.dart';
 import '../componentes/painel_conectar.dart';
 import '../rotas.dart';
@@ -26,8 +26,8 @@ class TelaEditor extends ConsumerWidget {
     final conectada = ref.watch(conexaoProvider) is Conectada;
     return OuvinteMcp(
         child: Scaffold(
-      // o metrônomo do app abre de lado; fechar o painel não para o som
-      endDrawer: const PainelMetronomo(),
+      // metrônomo e afinador abrem de lado; fechar o painel não para o metrônomo
+      endDrawer: const PainelTreino(),
       body: SafeArea(
         child: LayoutBuilder(builder: (context, restricoes) {
           final amplo = restricoes.maxWidth >= Quebras.amplo && restricoes.maxHeight >= Quebras.alturaAmpla;

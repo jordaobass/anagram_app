@@ -3449,6 +3449,138 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Personalizado'**
   String get mtPausaPersonalizada;
+
+  /// No description provided for @afTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinador'**
+  String get afTitulo;
+
+  /// No description provided for @afAbrir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinador do app'**
+  String get afAbrir;
+
+  /// No description provided for @afToqueUmaCorda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque uma corda solta'**
+  String get afToqueUmaCorda;
+
+  /// No description provided for @afAfinado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinado'**
+  String get afAfinado;
+
+  /// No description provided for @afSuba.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suba'**
+  String get afSuba;
+
+  /// No description provided for @afDesca.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desça'**
+  String get afDesca;
+
+  /// No description provided for @afRumoACorda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinando a corda {corda}'**
+  String afRumoACorda(String corda);
+
+  /// No description provided for @afAfinacao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinação'**
+  String get afAfinacao;
+
+  /// No description provided for @afPadrao4.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 4 cordas'**
+  String get afPadrao4;
+
+  /// No description provided for @afPadrao5.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 5 cordas'**
+  String get afPadrao5;
+
+  /// No description provided for @afPadrao6.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 6 cordas'**
+  String get afPadrao6;
+
+  /// No description provided for @afDropD.
+  ///
+  /// In pt, this message translates to:
+  /// **'Drop D'**
+  String get afDropD;
+
+  /// No description provided for @afMeioTom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meio tom abaixo'**
+  String get afMeioTom;
+
+  /// No description provided for @afCromatico.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cromático (qualquer nota)'**
+  String get afCromatico;
+
+  /// No description provided for @afReferencia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lá de referência'**
+  String get afReferencia;
+
+  /// No description provided for @afLaMenos.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 Hz a menos'**
+  String get afLaMenos;
+
+  /// No description provided for @afLaMais.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 Hz a mais'**
+  String get afLaMais;
+
+  /// No description provided for @afEntrada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrada de áudio'**
+  String get afEntrada;
+
+  /// No description provided for @afEntradaAutomaticaDetalhe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anagram se conectada, senão a padrão'**
+  String get afEntradaAutomaticaDetalhe;
+
+  /// No description provided for @afEntradaSumiu.
+  ///
+  /// In pt, this message translates to:
+  /// **'A entrada “{nome}” sumiu. O afinador ouve pela padrão do sistema.'**
+  String afEntradaSumiu(String nome);
+
+  /// No description provided for @afEntradaFalhou.
+  ///
+  /// In pt, this message translates to:
+  /// **'A entrada de áudio não abriu. Confira a permissão de microfone do sistema ou escolha outra entrada.'**
+  String get afEntradaFalhou;
+
+  /// No description provided for @afCentsDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'{cents} cents'**
+  String afCentsDica(String cents);
 }
 
 class _AppLocalizationsDelegate

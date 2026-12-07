@@ -2,6 +2,7 @@
 // e, quando preciso, já conectado à pedaleira de demonstração.
 import 'dart:async';
 
+import 'package:anagram_app/nucleo/afinador/entrada_de_audio.dart';
 import 'package:anagram_app/nucleo/metronomo/saida_de_audio.dart';
 import 'package:anagram_app/aplicacao/arte/indice_miniaturas.dart';
 import 'package:anagram_app/aplicacao/idioma.dart';
@@ -55,6 +56,7 @@ Future<void> montarApp(WidgetTester tester,
     ConsultaAcessoEntrada? acessoEntradaMac,
     ConsultaAcessoEntrada? pedidoAcessoEntradaMac,
     SaidaDeAudio? saidaDeAudio,
+    EntradaDeAudio? entradaDeAudio,
     Duration latencia = latenciaNasCapturas}) async {
   tester.view.physicalSize = tamanho * densidade;
   tester.view.devicePixelRatio = densidade;
@@ -62,6 +64,7 @@ Future<void> montarApp(WidgetTester tester,
   await tester.pumpWidget(appDeTeste(
       overrides: overrides,
       saidaDeAudio: saidaDeAudio,
+      entradaDeAudio: entradaDeAudio,
       idioma: idioma,
       tema: tema,
       indice: indice,
@@ -89,6 +92,7 @@ Future<ProviderContainer> abrirDemonstracao(WidgetTester tester,
     IndiceMiniaturas? indice,
     PresetsDeFabrica? fabrica,
     SaidaDeAudio? saidaDeAudio,
+    EntradaDeAudio? entradaDeAudio,
     EscolhaTema tema = EscolhaTema.escuro}) async {
   await montarApp(tester,
       tamanho: tamanho,
@@ -97,6 +101,7 @@ Future<ProviderContainer> abrirDemonstracao(WidgetTester tester,
       indice: indice,
       fabrica: fabrica,
       saidaDeAudio: saidaDeAudio,
+      entradaDeAudio: entradaDeAudio,
       tema: tema);
   return entrarNaDemonstracao(tester);
 }

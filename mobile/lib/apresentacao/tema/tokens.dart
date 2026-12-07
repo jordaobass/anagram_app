@@ -245,6 +245,10 @@ abstract final class Medidas {
   static const double tracoTempo = 2;
   static const double tracoAcento = 4;
 
+  /// Afinador: altura do medidor de cents e a faixa de "afinado" (±3 cents).
+  static const double alturaMedidorAfinador = 72;
+  static const double ponteiroAfinador = 4;
+
   /// Ícone desenhado na barra de cima, do tamanho dos ícones do Material.
   static const double iconeBarra = 24;
 
@@ -416,6 +420,10 @@ abstract final class Tipos {
   /// O que fica à direita do item (o que o controle já move), como um atalho
   /// de teclado: menor e em `textoSecundario` (a cor vem do tema, onde se usa).
   static const detalheMenu = TextStyle(fontFamily: Fontes.ui, fontSize: 13, fontWeight: FontWeight.w400);
+
+  /// A nota no afinador: lida a um metro, com o baixo no colo. Barlow e não o
+  /// estêncil: o estêncil é só para número (slot, cena), e nota é letra.
+  static const notaAfinador = TextStyle(fontFamily: Fontes.ui, fontSize: 88, fontWeight: FontWeight.w600, height: 1);
 }
 
 abstract final class Opacidades {

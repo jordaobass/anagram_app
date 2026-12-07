@@ -2008,4 +2008,78 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mtPausaPersonalizada => 'Personalizado';
+
+  @override
+  String get afTitulo => 'Afinador';
+
+  @override
+  String get afAbrir => 'Afinador do app';
+
+  @override
+  String get afToqueUmaCorda => 'Toque uma corda solta';
+
+  @override
+  String get afAfinado => 'Afinado';
+
+  @override
+  String get afSuba => 'Suba';
+
+  @override
+  String get afDesca => 'Desça';
+
+  @override
+  String afRumoACorda(String corda) {
+    return 'Afinando a corda $corda';
+  }
+
+  @override
+  String get afAfinacao => 'Afinação';
+
+  @override
+  String get afPadrao4 => 'Padrão, 4 cordas';
+
+  @override
+  String get afPadrao5 => 'Padrão, 5 cordas';
+
+  @override
+  String get afPadrao6 => 'Padrão, 6 cordas';
+
+  @override
+  String get afDropD => 'Drop D';
+
+  @override
+  String get afMeioTom => 'Meio tom abaixo';
+
+  @override
+  String get afCromatico => 'Cromático (qualquer nota)';
+
+  @override
+  String get afReferencia => 'Lá de referência';
+
+  @override
+  String get afLaMenos => '1 Hz a menos';
+
+  @override
+  String get afLaMais => '1 Hz a mais';
+
+  @override
+  String get afEntrada => 'Entrada de áudio';
+
+  @override
+  String get afEntradaAutomaticaDetalhe =>
+      'Anagram se conectada, senão a padrão';
+
+  @override
+  String afEntradaSumiu(String nome) {
+    return 'A entrada “$nome” sumiu. O afinador ouve pela padrão do sistema.';
+  }
+
+  @override
+  String get afEntradaFalhou =>
+      'A entrada de áudio não abriu. Confira a permissão de microfone do sistema ou escolha outra entrada.';
+
+  @override
+  String afCentsDica(String cents) {
+    return '$cents cents';
+  }
 }

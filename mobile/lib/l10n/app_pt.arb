@@ -1846,5 +1846,48 @@
         "type": "int"
       }
     }
+  },
+  "afTitulo": "Afinador",
+  "afAbrir": "Afinador do app",
+  "afToqueUmaCorda": "Toque uma corda solta",
+  "afAfinado": "Afinado",
+  "afSuba": "Suba",
+  "afDesca": "Desça",
+  "afRumoACorda": "Afinando a corda {corda}",
+  "@afRumoACorda": {
+    "placeholders": {
+      "corda": {
+        "type": "String"
+      }
+    }
+  },
+  "afAfinacao": "Afinação",
+  "afPadrao4": "Padrão, 4 cordas",
+  "afPadrao5": "Padrão, 5 cordas",
+  "afPadrao6": "Padrão, 6 cordas",
+  "afDropD": "Drop D",
+  "afMeioTom": "Meio tom abaixo",
+  "afCromatico": "Cromático (qualquer nota)",
+  "afReferencia": "Lá de referência",
+  "afLaMenos": "1 Hz a menos",
+  "afLaMais": "1 Hz a mais",
+  "afEntrada": "Entrada de áudio",
+  "afEntradaAutomaticaDetalhe": "Anagram se conectada, senão a padrão",
+  "afEntradaSumiu": "A entrada “{nome}” sumiu. O afinador ouve pela padrão do sistema.",
+  "@afEntradaSumiu": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "afEntradaFalhou": "A entrada de áudio não abriu. Confira a permissão de microfone do sistema ou escolha outra entrada.",
+  "afCentsDica": "{cents} cents",
+  "@afCentsDica": {
+    "placeholders": {
+      "cents": {
+        "type": "String"
+      }
+    }
   }
 }
