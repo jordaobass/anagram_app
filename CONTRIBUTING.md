@@ -64,7 +64,7 @@ More details in [`mobile/README.md`](mobile/README.md); design decisions and ope
    If you change a screen, regenerate its screenshots with `flutter test test/capturas --update-goldens`
    and check them.
 4. UI colors and sizes come from `mobile/lib/apresentacao/tema/tokens.dart`; user-facing text goes in
-   the three ARB files (`mobile/lib/l10n/app_pt.arb`, `app_en.arb`, `app_es.arb`).
+   the ARB files (`mobile/lib/l10n/app_pt.arb`, `app_en.arb`, `app_es.arb`, `app_fr.arb`, `app_ru.arb`).
 5. Anything about the pedal's behavior that you **tested on real hardware** is gold: say the firmware
    version and what you observed in the PR.
 
