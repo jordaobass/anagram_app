@@ -39,16 +39,23 @@ class BarraConexao extends ConsumerWidget {
       decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.cores.filete))),
       child: Row(children: [
         Expanded(
-          child: Row(children: [
-            Flexible(child: ChipConexao(compacta: compacta)),
-            if (conectada) ...[
-              const SizedBox(width: Espacos.l),
-              AoVivoDaBarra(compacta: compacta),
-              // presets prontos por banda (DECISOES BB1); no celular a barra
-              // não tem espaço: o interruptor fica no topo da lista de presets
-              if (!compacta) ...[const SizedBox(width: Espacos.m), const InterruptorBiblioteca(compacta: false)],
-            ],
-          ]),
+          child: LayoutBuilder(
+            builder: (context, espaco) => Row(children: [
+              Flexible(child: ChipConexao(compacta: compacta)),
+              if (conectada) ...[
+                const SizedBox(width: Espacos.l),
+                AoVivoDaBarra(compacta: compacta),
+                // presets prontos por banda (DECISOES BB1, BB8); no celular a
+                // barra não tem espaço: o interruptor fica no topo da lista
+                if (!compacta) ...[
+                  const SizedBox(width: Espacos.m),
+                  InterruptorBiblioteca(
+                    compacta: espaco.maxWidth < Medidas.grupoPedaleiraComRotuloBiblioteca,
+                  ),
+                ],
+              ],
+            ]),
+          ),
         ),
         const SizedBox(width: Espacos.s),
         const IndicadorIa(),

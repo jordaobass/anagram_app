@@ -280,6 +280,11 @@ abstract final class Medidas {
   /// em espanhol estoura; 480 deixa folga (DECISOES K6).
   static const double larguraMinimaJanela = 480;
   static const double alturaMinimaJanela = 480;
+
+  /// Grupo da pedaleira na barra larga (chip, Ao vivo e modo Biblioteca):
+  /// abaixo disto o "BIBLIOTECA" escrito não cabe ao lado do afinador e do
+  /// metrônomo (francês e espanhol, os mais longos) e vira só o ícone.
+  static const double grupoPedaleiraComRotuloBiblioteca = 760;
 }
 
 /// A parte de cima do editor (barra de conexão, fita do preset, SALVAR/
