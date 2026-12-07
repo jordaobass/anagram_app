@@ -1,7 +1,10 @@
 // Tema da interface: Sistema (padrão), Escuro ou Claro, escolhido nas
 // Configurações e guardado. "Sistema" segue o brilho do aparelho, também
 // quando ele muda com o app aberto (o modo automático do macOS ao anoitecer).
+// Os estilos do editor (Studio, Grid, Mono, Rack) são sempre escuros, com o
+// jogo de cores próprio (DECISOES TC7).
 import 'package:anagram_app/aplicacao/tema.dart';
+import 'package:anagram_app/apresentacao/tema/estilos_editor.dart';
 import 'package:anagram_app/apresentacao/tema/paleta.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,5 +58,41 @@ void main() {
     expect(EscolhaTema.doCodigo('escuro'), EscolhaTema.escuro);
     expect(EscolhaTema.doCodigo('roxo'), isNull);
     expect(EscolhaTema.doCodigo(null), isNull);
+  });
+
+  testWidgets('should_switch_to_an_editor_style_and_keep_it_dark_even_when_the_system_is_light', (tester) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    final preferencias = PreferenciasTemaEmMemoria();
+    await montarApp(tester, tema: EscolhaTema.sistema, overrides: [preferenciasTemaProvider.overrideWithValue(preferencias)]);
+
+    await tester.tap(find.byKey(const ValueKey('botao-configuracoes')));
+    await tester.pumpAndSettle();
+    final grade = find.byKey(const ValueKey('tema-grade'));
+    await tester.scrollUntilVisible(grade, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(grade);
+    await tester.pumpAndSettle();
+
+    expect(preferencias.salvo, 'grade');
+    expect(_fundoDaTela(tester), EstilosEditor.grade.fundoCase);
+    expect(find.text('Grid'), findsOneWidget, reason: 'nome próprio, sem tradução');
+  });
+
+  for (final estilo in EstilosEditor.nomes.keys) {
+    testWidgets('should_open_the_editor_in_the_${estilo.codigo}_style', (tester) async {
+      await abrirDemonstracao(tester, tema: estilo);
+
+      final paleta = EstilosEditor.paleta(estilo)!;
+      expect(_fundoDaTela(tester), paleta.fundoCase);
+      expect(Theme.of(tester.element(find.byType(Scaffold).first)).extension<Paleta>(), paleta);
+    });
+  }
+
+  test('should_read_the_saved_editor_styles', () {
+    for (final estilo in EstilosEditor.nomes.keys) {
+      expect(EscolhaTema.doCodigo(estilo.codigo), estilo);
+      expect(estilo.ehEstilo, isTrue);
+    }
+    expect(EscolhaTema.claro.ehEstilo, isFalse);
   });
 }
