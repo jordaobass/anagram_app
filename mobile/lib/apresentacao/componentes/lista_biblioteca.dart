@@ -118,7 +118,9 @@ class ListaBiblioteca extends ConsumerWidget {
   }
 
   /// A escolha de destino desliga o modo Biblioteca: a lista volta a ser a da
-  /// pedaleira, com a faixa "escolha o destino" por cima.
+  /// pedaleira, com a faixa "escolha o destino" por cima. Sem
+  /// `listaEmOutraTela` de propósito: esta lista já é a tela de presets no
+  /// celular, e empurrar outra deixaria duas empilhadas.
   Future<void> _aplicar(
     BuildContext context,
     WidgetRef ref,

@@ -34,9 +34,10 @@ const _export =
     '{"exported": "2026-12-01", "presets": [{"slot": "20A", "name": "MEU LIMPO", "blocks": ['
     '{"row": 1, "col": 1, "type": "urn:darkglass:FETComp", "enabled": true, "params": {"Input": 6}}]}]}';
 
-Future<ProviderContainer> _naBiblioteca(WidgetTester tester) async {
+Future<ProviderContainer> _naBiblioteca(WidgetTester tester, {Size tamanho = telaDesktop}) async {
   final container = await abrirDemonstracao(
     tester,
+    tamanho: tamanho,
     overrides: [
       arquivosBibliotecaProvider.overrideWithValue(const _ArquivoEscolhido(_export)),
       // lido do disco: o rootBundle não anda no relógio falso
@@ -45,6 +46,11 @@ Future<ProviderContainer> _naBiblioteca(WidgetTester tester) async {
       ),
     ],
   );
+  if (tamanho == telaCelular) {
+    // no celular a lista é outra tela, e o interruptor mora na barra dela
+    await tester.tap(find.text('VER PRESETS'));
+    await tester.pumpAndSettle();
+  }
   await tester.tap(find.byKey(const ValueKey('interruptor-biblioteca')));
   await tester.pumpAndSettle();
   return container;
@@ -89,6 +95,22 @@ void main() {
     final pedaleira = container.read(conexaoProvider.notifier).transporte! as TransporteDemonstracao;
     expect(pedaleira.conteudoDoSlot(1)!['preset']['name'], 'FUZZ CLASSICO');
     expect(container.read(editorProvider).slot?.rotulo, '01A');
+  });
+
+  testWidgets('should_choose_the_slot_on_the_same_presets_screen_when_apply_is_used_on_a_phone', (tester) async {
+    final container = await _naBiblioteca(tester, tamanho: telaCelular);
+
+    await tester.tap(find.byKey(const ValueKey('aplicar-$nomeColecaoEmbutida-FUZZ CLASSICO')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('faixa-escolher-destino')), findsOneWidget);
+
+    await tocarNoSlot(tester, '01A');
+    await tester.tap(find.byKey(const ValueKey('confirmar-substituicao')));
+    await tester.pumpAndSettle();
+
+    final pedaleira = container.read(conexaoProvider.notifier).transporte! as TransporteDemonstracao;
+    expect(pedaleira.conteudoDoSlot(1)!['preset']['name'], 'FUZZ CLASSICO');
+    expect(find.byKey(const ValueKey('lista-presets')), findsNothing, reason: 'gravou e voltou ao editor, sem tela de lista empilhada');
   });
 
   testWidgets('should_add_the_imported_file_as_a_new_collection_when_imported_from_the_library_menu', (tester) async {
