@@ -1,7 +1,8 @@
-// O que cada parâmetro faz com o som, em pt/en/es/ru. O texto do próprio pedal
-// vence (o Threshold do Ignissor fala da banda; o do Suppressor, de porta de
-// ruído); sem ele, vale a regra pelo tipo do parâmetro. Sem nenhum dos dois,
-// não há explicação — melhor nada que um balão vazio ou um palpite.
+// O que cada parâmetro faz com o som, em pt/en/es/ru; o francês ainda não tem
+// texto próprio e cai no inglês. O texto do próprio pedal vence (o Threshold
+// do Ignissor fala da banda; o do Suppressor, de porta de ruído); sem ele, vale
+// a regra pelo tipo do parâmetro. Sem nenhum dos dois, não há explicação —
+// melhor nada que um balão vazio ou um palpite.
 // Os textos ficam em assets/explicacoes/parametros.json (DECISOES TT1).
 import 'dart:convert';
 
