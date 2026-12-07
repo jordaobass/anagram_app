@@ -1547,7 +1547,7 @@ abstract class AppLocalizations {
   /// Dica do interruptor do modo Biblioteca
   ///
   /// In pt, this message translates to:
-  /// **'Presets prontos por banda: toque para ouvir e aplique no slot que quiser.'**
+  /// **'Presets prontos por estilo: toque para ouvir e aplique no slot que quiser.'**
   String get bbModoDica;
 
   /// Título da lista do modo Biblioteca
@@ -1601,7 +1601,7 @@ abstract class AppLocalizations {
   /// Dica do campo de busca da biblioteca
   ///
   /// In pt, this message translates to:
-  /// **'Buscar preset, banda ou coleção'**
+  /// **'Buscar preset, estilo ou coleção'**
   String get bbBuscar;
 
   /// Botão que esvazia a busca da biblioteca

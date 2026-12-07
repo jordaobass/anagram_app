@@ -879,6 +879,134 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fbCopiarPara => 'Копировать к себе…';
 
   @override
+  String get bbModo => 'БИБЛИОТЕКА';
+
+  @override
+  String get bbModoDica =>
+      'Готовые пресеты по стилям: нажмите, чтобы послушать, и запишите в любой слот.';
+
+  @override
+  String get bbTitulo => 'ГОТОВЫЕ ПРЕСЕТЫ';
+
+  @override
+  String get bbTexto =>
+      'Нажатие на пресет только включает его звучание. «Записать» сохраняет его в слот, выбранный в списке педали; занятый слот сначала спросит.';
+
+  @override
+  String get bbAplicar => 'Записать в слот…';
+
+  @override
+  String get bbVazia => 'В этой сборке нет библиотеки пресетов.';
+
+  @override
+  String get bbMenu => 'Файл библиотеки';
+
+  @override
+  String bbIgnorados(int n) {
+    return 'Пропущено (блоки, которых приложение не знает): $n.';
+  }
+
+  @override
+  String get bbExportar => 'Экспортировать всю библиотеку…';
+
+  @override
+  String get bbImportar => 'Импортировать коллекцию…';
+
+  @override
+  String get bbBuscar => 'Поиск пресета, стиля или коллекции';
+
+  @override
+  String get bbLimparBusca => 'Очистить поиск';
+
+  @override
+  String get bbOrdem => 'Сортировка';
+
+  @override
+  String get bbOrdemArquivo => 'Порядок в файле';
+
+  @override
+  String get bbOrdemAZ => 'Название А–Я';
+
+  @override
+  String get bbOrdemZA => 'Название Я–А';
+
+  @override
+  String bbSemResultados(String busca) {
+    return 'По запросу «$busca» ничего не найдено.';
+  }
+
+  @override
+  String get bbColecaoEmbutida => 'Пресеты приложения';
+
+  @override
+  String get bbAcoesColecao => 'Действия с коллекцией';
+
+  @override
+  String get bbExportarColecao => 'Экспортировать коллекцию…';
+
+  @override
+  String get bbApagarColecao => 'Удалить коллекцию';
+
+  @override
+  String bbApagarTitulo(String nome) {
+    return 'Удалить «$nome»?';
+  }
+
+  @override
+  String get bbApagarTexto =>
+      'Коллекция уйдёт из библиотеки. Пресеты, уже сохранённые на педали, останутся как есть.';
+
+  @override
+  String get bbApagarConfirmar => 'Удалить';
+
+  @override
+  String bbApagada(String nome) {
+    return 'Коллекция «$nome» удалена.';
+  }
+
+  @override
+  String bbColecaoImportada(String nome, int n) {
+    return 'Добавлена коллекция «$nome», пресетов: $n.';
+  }
+
+  @override
+  String get bbMostrarPasta => 'Показать папку библиотеки';
+
+  @override
+  String bbPastaNaoAbriu(String caminho) {
+    return 'Папка не открылась: $caminho';
+  }
+
+  @override
+  String bbApagarFalhou(String nome) {
+    return 'Не удалось убрать файл «$nome» из папки.';
+  }
+
+  @override
+  String get bbSoltarAqui =>
+      'Отпустите файл, чтобы добавить его в библиотеку пресетов';
+
+  @override
+  String bbArquivoRecusado(String nome) {
+    return '«$nome» — не библиотека пресетов и не экспорт Anagram App.';
+  }
+
+  @override
+  String bbArquivoGrandeDemais(String nome) {
+    return '«$nome» больше 2 МБ и не был открыт.';
+  }
+
+  @override
+  String get bbImportacaoRecusada =>
+      'Этот файл — не библиотека пресетов и не экспорт Anagram App.';
+
+  @override
+  String get bbExportada => 'Библиотека экспортирована.';
+
+  @override
+  String get bbCopiada => 'Библиотека скопирована в буфер обмена.';
+
+  @override
   String get eqBandaGeral => 'Общее';
 
   @override

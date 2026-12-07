@@ -886,7 +886,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bbModoDica =>
-      'Presets prêts par groupe : touchez-en un pour l’écouter, puis appliquez-le à l’emplacement voulu.';
+      'Presets prêts par style : touchez-en un pour l’écouter, puis appliquez-le au slot de votre choix.';
 
   @override
   String get bbTitulo => 'PRESETS PRÊTS';
@@ -917,7 +917,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bbImportar => 'Importer une collection…';
 
   @override
-  String get bbBuscar => 'Chercher preset, groupe ou collection';
+  String get bbBuscar => 'Rechercher un preset, un style ou une collection';
 
   @override
   String get bbLimparBusca => 'Effacer la recherche';

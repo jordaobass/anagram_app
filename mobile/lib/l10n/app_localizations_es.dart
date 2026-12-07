@@ -884,7 +884,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bbModoDica =>
-      'Presets listos por banda: toca uno para oírlo y aplícalo en el slot que quieras.';
+      'Presets listos por estilo: toca uno para oírlo y aplícalo al slot que quieras.';
 
   @override
   String get bbTitulo => 'PRESETS LISTOS';
@@ -914,7 +914,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bbImportar => 'Importar colección…';
 
   @override
-  String get bbBuscar => 'Buscar preset, banda o colección';
+  String get bbBuscar => 'Buscar preset, estilo o colección';
 
   @override
   String get bbLimparBusca => 'Borrar la búsqueda';

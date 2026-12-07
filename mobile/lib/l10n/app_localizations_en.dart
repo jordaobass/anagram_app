@@ -878,7 +878,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bbModoDica =>
-      'Ready-made presets by band: tap one to hear it, then apply it to any slot.';
+      'Ready-made presets by style: tap one to hear it, then apply it to any slot.';
 
   @override
   String get bbTitulo => 'READY PRESETS';
@@ -908,7 +908,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bbImportar => 'Import collection…';
 
   @override
-  String get bbBuscar => 'Search presets, bands, collections';
+  String get bbBuscar => 'Search presets, styles, collections';
 
   @override
   String get bbLimparBusca => 'Clear search';

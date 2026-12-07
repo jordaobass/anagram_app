@@ -753,7 +753,7 @@
   "@bbModo": {
     "description": "Rótulo do interruptor do modo Biblioteca na barra de cima, ao lado do Ao vivo"
   },
-  "bbModoDica": "Presets prontos por banda: toque para ouvir e aplique no slot que quiser.",
+  "bbModoDica": "Presets prontos por estilo: toque para ouvir e aplique no slot que quiser.",
   "@bbModoDica": {
     "description": "Dica do interruptor do modo Biblioteca"
   },
@@ -794,7 +794,7 @@
   },
   "bbExportar": "Exportar a biblioteca inteira…",
   "bbImportar": "Importar coleção…",
-  "bbBuscar": "Buscar preset, banda ou coleção",
+  "bbBuscar": "Buscar preset, estilo ou coleção",
   "@bbBuscar": {
     "description": "Dica do campo de busca da biblioteca"
   },
