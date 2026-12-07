@@ -20,16 +20,16 @@ void main() {
   });
 
   test('should_create_files_with_free_names_and_list_them_in_the_order_they_came_in', () async {
-    final primeiro = await pasta.criar('Muse', '{"a": 1}');
+    final primeiro = await pasta.criar('Fuzz', '{"a": 1}');
     // a ordem vem da data do arquivo: o segundo tem de ser mais novo
     File('${pasta.caminho}/$primeiro.json').setLastModifiedSync(DateTime(2020));
-    final segundo = await pasta.criar('Muse', '{"b": 2}');
+    final segundo = await pasta.criar('Fuzz', '{"b": 2}');
     File('${pasta.caminho}/ignorado.txt').writeAsStringSync('x');
 
     final lidos = await pasta.listar();
 
-    expect([primeiro, segundo], ['Muse', 'Muse (2)']);
-    expect(lidos.map((a) => a.nome), ['Muse', 'Muse (2)']);
+    expect([primeiro, segundo], ['Fuzz', 'Fuzz (2)']);
+    expect(lidos.map((a) => a.nome), ['Fuzz', 'Fuzz (2)']);
     expect(lidos.last.texto, '{"b": 2}');
   });
 

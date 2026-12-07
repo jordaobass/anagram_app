@@ -23,21 +23,21 @@ DocumentoPreset _preset(BibliotecaBandas biblioteca, String nome) =>
     biblioteca.presets.firstWhere((p) => p.nome == nome).documento;
 
 void main() {
-  test('should_build_every_preset_of_muse_and_the_four_other_bands_when_reading_the_bundled_file', () {
+  test('should_build_every_preset_of_the_five_groups_when_reading_the_bundled_file', () {
     final biblioteca = _doBuild();
 
     expect(biblioteca.colecoes.single.bandas.map((b) => b.nome), [
-      'Muse',
-      'Queens of the Stone Age',
-      'System of a Down',
-      'Limp Bizkit',
-      'Tool',
+      'Paralelo e fuzz',
+      'Rock alternativo',
+      'Metal',
+      'Groove',
+      'Progressivo',
     ]);
     expect(biblioteca.presets, hasLength(9), reason: 'nenhum preset pode ficar de fora');
   });
 
   test('should_keep_the_values_that_differ_per_scene_when_building_a_preset', () {
-    final fuzz = _preset(_doBuild(), 'QOTSA FUZZ');
+    final fuzz = _preset(_doBuild(), 'FUZZ ALTERNATIVO');
     final atomic = fuzz.bloco(const PosicaoBloco(1, 2))!;
 
     expect(fuzz.cenaAtiva, 1);
@@ -48,23 +48,23 @@ void main() {
   });
 
   test('should_keep_disabled_blocks_off_in_every_scene_when_building_a_preset', () {
-    final fuzz = _preset(_doBuild(), 'QOTSA FUZZ');
+    final fuzz = _preset(_doBuild(), 'FUZZ ALTERNATIVO');
     final shifter = fuzz.bloco(const PosicaoBloco(1, 3))!;
 
     expect([for (final cena in fuzz.cenas) shifter.habilitadoNaCena(cena)], [false, false, false]);
     expect(fuzz.bloco(const PosicaoBloco(1, 4))!.habilitadoNaCena(2), isTrue);
   });
 
-  test('should_put_the_parallel_row_and_the_guitar_cabinet_when_building_muse_hysteria', () {
-    final hysteria = _preset(_doBuild(), 'MUSE HYSTERIA');
+  test('should_put_the_parallel_row_and_the_guitar_cabinet_when_building_the_parallel_fuzz', () {
+    final paralelo = _preset(_doBuild(), 'FUZZ PARALELO');
 
-    expect(hysteria.blocosDaLinha(2).map((b) => b.uri), contains('urn:darkglass-anagram:cabinet-guitar'));
-    expect(hysteria.bloco(const PosicaoBloco(1, 2))!.uri, 'urn:darkglass-anagram:split');
+    expect(paralelo.blocosDaLinha(2).map((b) => b.uri), contains('urn:darkglass-anagram:cabinet-guitar'));
+    expect(paralelo.bloco(const PosicaoBloco(1, 2))!.uri, 'urn:darkglass-anagram:split');
   });
 
   test('should_assign_shifter_fuzz_and_octaver_to_the_footswitches_when_the_preset_follows_the_template', () {
-    final fuzz = _preset(_doBuild(), 'MUSE FUZZ');
-    final limpo = _preset(_doBuild(), 'SOAD CLEAN');
+    final fuzz = _preset(_doBuild(), 'FUZZ CLASSICO');
+    final limpo = _preset(_doBuild(), 'LIMPO ENCORPADO');
 
     expect(fuzz.controles.keys, containsAll([IdControle.foot1, IdControle.foot2, IdControle.foot3]));
     expect(limpo.controles, isEmpty, reason: 'fora do template não há footswitch atribuído');
@@ -76,7 +76,7 @@ void main() {
         ['Peggy 8x10', 'Condenser 103', 'Cap On Axis', 'PEGGY810_103_1'],
       ],
     });
-    final fuzz = _preset(_doBuild(gabinetes: gabinetes), 'QOTSA FUZZ');
+    final fuzz = _preset(_doBuild(gabinetes: gabinetes), 'FUZZ ALTERNATIVO');
 
     expect(fuzz.bloco(const PosicaoBloco(1, 11))!.arquivoDeIr, contains('PEGGY810_103_1'));
   });

@@ -129,24 +129,24 @@ void main() {
     BibliotecaBandas doBuild() => BibliotecaBandas.doTexto(_doBuild(), lerCatalogo());
 
     test('should_keep_every_preset_of_a_band_when_the_search_matches_the_band_name', () {
-      final achados = doBuild().filtrada(busca: 'queens');
+      final achados = doBuild().filtrada(busca: 'rock');
 
-      expect(achados.presets.map((p) => p.nome), ['QOTSA FUZZ', 'QOTSA DIST']);
+      expect(achados.presets.map((p) => p.nome), ['FUZZ ALTERNATIVO', 'DIST ALTERNATIVA']);
     });
 
     test('should_keep_only_matching_presets_ignoring_case_when_the_search_matches_preset_names', () {
       final achados = doBuild().filtrada(busca: 'dist');
 
-      expect(achados.presets.map((p) => p.nome), ['QOTSA DIST', 'SOAD DIST', 'LB DIST SAM RIVERS']);
+      expect(achados.presets.map((p) => p.nome), ['DIST ALTERNATIVA', 'DIST METAL', 'DIST GROOVE']);
     });
 
     test('should_sort_bands_and_presets_by_name_when_asked', () {
       final az = doBuild().filtrada(ordem: OrdemBiblioteca.nomeAZ).colecoes.single;
       final za = doBuild().filtrada(ordem: OrdemBiblioteca.nomeZA).colecoes.single;
 
-      expect(az.bandas.map((b) => b.nome).first, 'Limp Bizkit');
-      expect(az.bandas.first.presets.map((p) => p.nome), ['LB CLEAN SAM RIVERS', 'LB DIST SAM RIVERS']);
-      expect(za.bandas.map((b) => b.nome).first, 'Tool');
+      expect(az.bandas.map((b) => b.nome).first, 'Groove');
+      expect(az.bandas.first.presets.map((p) => p.nome), ['DIST GROOVE', 'LIMPO GROOVE']);
+      expect(za.bandas.map((b) => b.nome).first, 'Rock alternativo');
     });
   });
 
@@ -294,7 +294,7 @@ void main() {
   });
 
   test('should_pick_a_free_safe_file_name_when_the_name_is_taken_or_unsafe', () {
-    expect(nomeLivre('Muse', {'muse'}), 'Muse (2)');
+    expect(nomeLivre('Fuzz', {'fuzz'}), 'Fuzz (2)');
     expect(nomeLivre('a/b:c', {}), 'abc');
     expect(nomeLivre('..', {}), 'colecao');
   });

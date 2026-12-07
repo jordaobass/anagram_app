@@ -56,18 +56,18 @@ void main() {
 
     expect(find.byKey(const ValueKey('lista-biblioteca')), findsOneWidget);
     expect(find.byKey(const ValueKey('lista-presets')), findsNothing);
-    expect(find.byKey(const ValueKey('banda-$nomeColecaoEmbutida-Muse')), findsOneWidget);
-    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-MUSE FUZZ')), findsOneWidget);
+    expect(find.byKey(const ValueKey('banda-$nomeColecaoEmbutida-Paralelo e fuzz')), findsOneWidget);
+    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-FUZZ CLASSICO')), findsOneWidget);
   });
 
   testWidgets('should_open_the_preset_without_a_slot_when_a_library_preset_is_tapped', (tester) async {
     final container = await _naBiblioteca(tester);
 
-    await tester.tap(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-QOTSA FUZZ')));
+    await tester.tap(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-FUZZ ALTERNATIVO')));
     await tester.pumpAndSettle();
 
     final editor = container.read(editorProvider);
-    expect(editor.atual?.nome, 'QOTSA FUZZ');
+    expect(editor.atual?.nome, 'FUZZ ALTERNATIVO');
     expect(editor.slot, isNull, reason: 'só toca: nenhum slot da pedaleira muda');
     expect(container.read(modoBibliotecaProvider), isTrue);
   });
@@ -77,7 +77,7 @@ void main() {
   ) async {
     final container = await _naBiblioteca(tester);
 
-    await tester.tap(find.byKey(const ValueKey('aplicar-$nomeColecaoEmbutida-MUSE FUZZ')));
+    await tester.tap(find.byKey(const ValueKey('aplicar-$nomeColecaoEmbutida-FUZZ CLASSICO')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('faixa-escolher-destino')), findsOneWidget);
     expect(container.read(modoBibliotecaProvider), isFalse, reason: 'o destino é escolhido na lista da pedaleira');
@@ -87,7 +87,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final pedaleira = container.read(conexaoProvider.notifier).transporte! as TransporteDemonstracao;
-    expect(pedaleira.conteudoDoSlot(1)!['preset']['name'], 'MUSE FUZZ');
+    expect(pedaleira.conteudoDoSlot(1)!['preset']['name'], 'FUZZ CLASSICO');
     expect(container.read(editorProvider).slot?.rotulo, '01A');
   });
 
@@ -107,10 +107,10 @@ void main() {
   testWidgets('should_filter_the_list_as_the_search_is_typed_and_say_when_nothing_matches', (tester) async {
     await _naBiblioteca(tester);
 
-    await tester.enterText(find.byKey(const ValueKey('busca-biblioteca')), 'soad');
+    await tester.enterText(find.byKey(const ValueKey('busca-biblioteca')), 'metal');
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-SOAD CLEAN')), findsOneWidget);
-    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-MUSE FUZZ')), findsNothing);
+    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-LIMPO ENCORPADO')), findsOneWidget);
+    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-FUZZ CLASSICO')), findsNothing);
 
     await tester.enterText(find.byKey(const ValueKey('busca-biblioteca')), 'xyz');
     await tester.pumpAndSettle();
@@ -118,7 +118,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('limpar-busca-biblioteca')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-MUSE FUZZ')), findsOneWidget);
+    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-FUZZ CLASSICO')), findsOneWidget);
   });
 
   testWidgets('should_put_the_bands_in_name_order_when_sorting_a_to_z', (tester) async {
@@ -129,9 +129,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('ordem-nomeAZ')));
     await tester.pumpAndSettle();
 
-    final limp = tester.getTopLeft(find.byKey(const ValueKey('banda-$nomeColecaoEmbutida-Limp Bizkit'))).dy;
-    final muse = tester.getTopLeft(find.byKey(const ValueKey('banda-$nomeColecaoEmbutida-Muse'))).dy;
-    expect(limp, lessThan(muse));
+    final groove = tester.getTopLeft(find.byKey(const ValueKey('banda-$nomeColecaoEmbutida-Groove'))).dy;
+    final paralelo = tester.getTopLeft(find.byKey(const ValueKey('banda-$nomeColecaoEmbutida-Paralelo e fuzz'))).dy;
+    expect(groove, lessThan(paralelo));
   });
 
   testWidgets('should_hide_and_show_a_collection_when_its_title_is_tapped', (tester) async {
@@ -139,11 +139,11 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('colecao-$nomeColecaoEmbutida')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-MUSE FUZZ')), findsNothing);
+    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-FUZZ CLASSICO')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('colecao-$nomeColecaoEmbutida')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-MUSE FUZZ')), findsOneWidget);
+    expect(find.byKey(const ValueKey('biblioteca-$nomeColecaoEmbutida-FUZZ CLASSICO')), findsOneWidget);
   });
 
   testWidgets('should_delete_an_imported_collection_after_confirming_and_never_offer_it_for_the_built_in_one', (

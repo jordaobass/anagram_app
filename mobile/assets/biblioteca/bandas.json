@@ -2,10 +2,10 @@
  "fonte": "Anagram App export 2026-11-26 (firmware 1.19.0.16)",
  "bandas": [
   {
-   "nome": "Muse",
+   "nome": "Paralelo e fuzz",
    "presets": [
     {
-     "name": "MUSE HYSTERIA",
+     "name": "FUZZ PARALELO",
      "blocks": [
       {
        "row": 1,
@@ -142,7 +142,7 @@
      "footswitches": {}
     },
     {
-     "name": "MUSE FUZZ",
+     "name": "FUZZ CLASSICO",
      "blocks": [
       {
        "row": 1,
@@ -346,10 +346,10 @@
    ]
   },
   {
-   "nome": "Queens of the Stone Age",
+   "nome": "Rock alternativo",
    "presets": [
     {
-     "name": "QOTSA FUZZ",
+     "name": "FUZZ ALTERNATIVO",
      "blocks": [
       {
        "row": 1,
@@ -631,7 +631,7 @@
      }
     },
     {
-     "name": "QOTSA DIST",
+     "name": "DIST ALTERNATIVA",
      "blocks": [
       {
        "row": 1,
@@ -837,10 +837,10 @@
    ]
   },
   {
-   "nome": "System of a Down",
+   "nome": "Metal",
    "presets": [
     {
-     "name": "SOAD CLEAN",
+     "name": "LIMPO ENCORPADO",
      "blocks": [
       {
        "row": 1,
@@ -971,7 +971,7 @@
      "footswitches": {}
     },
     {
-     "name": "SOAD DIST",
+     "name": "DIST METAL",
      "blocks": [
       {
        "row": 1,
@@ -1177,10 +1177,10 @@
    ]
   },
   {
-   "nome": "Limp Bizkit",
+   "nome": "Groove",
    "presets": [
     {
-     "name": "LB CLEAN SAM RIVERS",
+     "name": "LIMPO GROOVE",
      "blocks": [
       {
        "row": 1,
@@ -1271,7 +1271,7 @@
      "footswitches": {}
     },
     {
-     "name": "LB DIST SAM RIVERS",
+     "name": "DIST GROOVE",
      "blocks": [
       {
        "row": 1,
@@ -1481,10 +1481,10 @@
    ]
   },
   {
-   "nome": "Tool",
+   "nome": "Progressivo",
    "presets": [
     {
-     "name": "TOOL DRIVE",
+     "name": "DRIVE PROGRESSIVO",
      "blocks": [
       {
        "row": 1,

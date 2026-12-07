@@ -37,7 +37,7 @@ abstract interface class PastaBiblioteca {
 /// A pasta da plataforma; a de memória se o sistema não der uma.
 Future<PastaBiblioteca> ligarPastaBiblioteca() => plataforma.ligarPastaBiblioteca();
 
-/// Nome de arquivo seguro e livre: "Muse", "Muse (2)"…
+/// Nome de arquivo seguro e livre: "Fuzz", "Fuzz (2)"…
 String nomeLivre(String sugerido, Set<String> usados) {
   final base = sugerido.replaceAll(RegExp(r'[^\p{L}\p{N}_\- .()]', unicode: true), '').trim();
   final limpo = base.isEmpty || base.startsWith('.') ? 'colecao' : base;
