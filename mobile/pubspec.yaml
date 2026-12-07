@@ -24,6 +24,7 @@ dependencies:
   path_provider: ^2.1.6
   flutter_soloud: 4.1.7
   flutter_recorder: 1.2.2
+  desktop_drop: ^0.8.4
 
 dev_dependencies:
   build_runner: ^2.4.13
@@ -47,6 +48,7 @@ flutter:
     - assets/demonstracao/
     - assets/explicacoes/
     - assets/templates/
+    - assets/biblioteca/
     - assets/conhecimento/
   fonts:
     - family: Barlow

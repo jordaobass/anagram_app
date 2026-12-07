@@ -13,6 +13,7 @@ import '../componentes/lista_presets.dart';
 import '../componentes/treino/painel_treino.dart';
 import '../componentes/ouvinte_mcp.dart';
 import '../componentes/painel_conectar.dart';
+import '../componentes/recebedor_de_arquivos.dart';
 import '../rotas.dart';
 import '../tema/tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -24,7 +25,9 @@ class TelaEditor extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final conectada = ref.watch(conexaoProvider) is Conectada;
-    return OuvinteMcp(
+    // coleções arrastadas para a janela ou abertas com o app (BB5)
+    return RecebedorDeArquivos(
+        child: OuvinteMcp(
         child: Scaffold(
       // metrônomo e afinador abrem de lado; fechar o painel não para o metrônomo
       endDrawer: const PainelTreino(),
@@ -42,7 +45,7 @@ class TelaEditor extends ConsumerWidget {
           ]);
         }),
       ),
-    ));
+    )));
   }
 
   Widget _conteudo(BuildContext context, bool amplo, double larguraLista) {
