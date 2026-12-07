@@ -1812,4 +1812,203 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ceAtivaDica =>
       'Knob, valor y encendido cambian solo la escena activa; las demás quedan como estaban.';
+
+  @override
+  String get mtTitulo => 'Metrónomo';
+
+  @override
+  String get mtAbrir => 'Metrónomo de la app';
+
+  @override
+  String mtTocando(int bpm) {
+    return 'Metrónomo sonando a $bpm BPM';
+  }
+
+  @override
+  String get mtTocar => 'Tocar';
+
+  @override
+  String get mtParar => 'Parar';
+
+  @override
+  String get mtAtalhoEspaco => 'Espacio toca y para';
+
+  @override
+  String get mtAndamento => 'Tempo';
+
+  @override
+  String get mtBater => 'Marcar';
+
+  @override
+  String mtMenosBpm(int passo) {
+    return '$passo BPM menos';
+  }
+
+  @override
+  String mtMaisBpm(int passo) {
+    return '$passo BPM más';
+  }
+
+  @override
+  String get mtCompasso => 'Compás';
+
+  @override
+  String get mtMenosTempo => 'Un tiempo menos';
+
+  @override
+  String get mtMaisTempo => 'Un tiempo más';
+
+  @override
+  String get mtFigura => 'Figura';
+
+  @override
+  String mtTempoDica(int numero, String tipo) {
+    return 'Tiempo $numero: $tipo. Haz clic para alternar acento, normal y mudo.';
+  }
+
+  @override
+  String get mtAcento => 'acento';
+
+  @override
+  String get mtNormal => 'normal';
+
+  @override
+  String get mtMudo => 'mudo';
+
+  @override
+  String get mtSubdivisao => 'Subdivisión';
+
+  @override
+  String get mtSoTempo => 'Solo el tiempo';
+
+  @override
+  String get mtColcheia => 'Corcheas';
+
+  @override
+  String get mtTercina => 'Tresillos';
+
+  @override
+  String get mtSemicolcheia => 'Semicorcheas';
+
+  @override
+  String get mtSom => 'Sonido';
+
+  @override
+  String get mtMadeira => 'Madera';
+
+  @override
+  String get mtVolume => 'Volumen';
+
+  @override
+  String get mtVolumeSubdivisao => 'Subdivisión';
+
+  @override
+  String get mtTreino => 'Práctica';
+
+  @override
+  String get mtTocarN => 'Tocar';
+
+  @override
+  String get mtCalarN => 'callar';
+
+  @override
+  String get mtCompassosUnidade => 'compases';
+
+  @override
+  String get mtAcelerar => 'Acelerar';
+
+  @override
+  String get mtSomar => 'Sumar';
+
+  @override
+  String get mtACada => 'cada';
+
+  @override
+  String get mtAte => 'hasta';
+
+  @override
+  String mtStatusTreino(int compasso, int bpm) {
+    return 'Compás $compasso · $bpm BPM';
+  }
+
+  @override
+  String get mtSaida => 'Salida de audio';
+
+  @override
+  String get mtSaidaAutomatica => 'Automática';
+
+  @override
+  String get mtSaidaAutomaticaDetalhe =>
+      'Anagram si está conectada, si no la predeterminada';
+
+  @override
+  String get mtSaidaPadrao => 'Predeterminada del sistema';
+
+  @override
+  String mtSaidaSumiu(String nome) {
+    return 'La salida “$nome” desapareció. El metrónomo sigue por la predeterminada del sistema.';
+  }
+
+  @override
+  String get mtSaidaFalhou =>
+      'La salida de audio no se abrió. Cierra el programa que esté usando la tarjeta de sonido o elige otra salida.';
+
+  @override
+  String get mtFechar => 'Cerrar metrónomo';
+
+  @override
+  String get mtClique => 'Clic';
+
+  @override
+  String get mtPalmas => 'Palmas';
+
+  @override
+  String get mtShaker => 'Shaker';
+
+  @override
+  String get mtBaquetas => 'Baquetas';
+
+  @override
+  String get mtPausas => 'Pausas';
+
+  @override
+  String get mtPausaAgora => 'Pausa: sigue contando';
+
+  @override
+  String get mtFormulas => 'Compases comunes';
+
+  @override
+  String get mtPausaDesligado => 'Sin pausas';
+
+  @override
+  String get mtPausaUmPorUm => '1 compás suena, 1 calla';
+
+  @override
+  String get mtPausaDoisPorDois => '2 suenan, 2 callan';
+
+  @override
+  String get mtPausaTresUm => '3 suenan, 1 calla';
+
+  @override
+  String get mtPausaUmTres => '1 suena, 3 callan';
+
+  @override
+  String get mtPausaQuatroPorQuatro => '4 suenan, 4 callan';
+
+  @override
+  String get mtPausaSoTempo1 => 'Solo el tiempo 1';
+
+  @override
+  String get mtPausaTempos1e3 => 'Tiempos 1 y 3';
+
+  @override
+  String get mtPausaTempos2e4 => 'Tiempos 2 y 4';
+
+  @override
+  String mtPausaAleatoria(int porcento) {
+    return 'Aleatorio $porcento%';
+  }
+
+  @override
+  String get mtPausaPersonalizada => 'Personalizado';
 }

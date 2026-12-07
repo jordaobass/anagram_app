@@ -1805,4 +1805,203 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ceAtivaDica =>
       'Knob, value and on/off change only the active scene; the others stay as they were.';
+
+  @override
+  String get mtTitulo => 'Metronome';
+
+  @override
+  String get mtAbrir => 'App metronome';
+
+  @override
+  String mtTocando(int bpm) {
+    return 'Metronome playing at $bpm BPM';
+  }
+
+  @override
+  String get mtTocar => 'Play';
+
+  @override
+  String get mtParar => 'Stop';
+
+  @override
+  String get mtAtalhoEspaco => 'Space plays and stops';
+
+  @override
+  String get mtAndamento => 'Tempo';
+
+  @override
+  String get mtBater => 'Tap';
+
+  @override
+  String mtMenosBpm(int passo) {
+    return '$passo BPM slower';
+  }
+
+  @override
+  String mtMaisBpm(int passo) {
+    return '$passo BPM faster';
+  }
+
+  @override
+  String get mtCompasso => 'Time signature';
+
+  @override
+  String get mtMenosTempo => 'One beat fewer';
+
+  @override
+  String get mtMaisTempo => 'One beat more';
+
+  @override
+  String get mtFigura => 'Note value';
+
+  @override
+  String mtTempoDica(int numero, String tipo) {
+    return 'Beat $numero: $tipo. Click to cycle accent, normal and silent.';
+  }
+
+  @override
+  String get mtAcento => 'accent';
+
+  @override
+  String get mtNormal => 'normal';
+
+  @override
+  String get mtMudo => 'silent';
+
+  @override
+  String get mtSubdivisao => 'Subdivision';
+
+  @override
+  String get mtSoTempo => 'Beat only';
+
+  @override
+  String get mtColcheia => 'Eighths';
+
+  @override
+  String get mtTercina => 'Triplets';
+
+  @override
+  String get mtSemicolcheia => 'Sixteenths';
+
+  @override
+  String get mtSom => 'Sound';
+
+  @override
+  String get mtMadeira => 'Wood';
+
+  @override
+  String get mtVolume => 'Volume';
+
+  @override
+  String get mtVolumeSubdivisao => 'Subdivision';
+
+  @override
+  String get mtTreino => 'Practice';
+
+  @override
+  String get mtTocarN => 'Play';
+
+  @override
+  String get mtCalarN => 'mute';
+
+  @override
+  String get mtCompassosUnidade => 'bars';
+
+  @override
+  String get mtAcelerar => 'Speed up';
+
+  @override
+  String get mtSomar => 'Add';
+
+  @override
+  String get mtACada => 'every';
+
+  @override
+  String get mtAte => 'up to';
+
+  @override
+  String mtStatusTreino(int compasso, int bpm) {
+    return 'Bar $compasso · $bpm BPM';
+  }
+
+  @override
+  String get mtSaida => 'Audio output';
+
+  @override
+  String get mtSaidaAutomatica => 'Automatic';
+
+  @override
+  String get mtSaidaAutomaticaDetalhe =>
+      'Anagram if connected, else the default';
+
+  @override
+  String get mtSaidaPadrao => 'System default';
+
+  @override
+  String mtSaidaSumiu(String nome) {
+    return 'The output “$nome” disappeared. The metronome continues on the system default.';
+  }
+
+  @override
+  String get mtSaidaFalhou =>
+      'The audio output did not open. Close the program using the sound card or choose another output.';
+
+  @override
+  String get mtFechar => 'Close metronome';
+
+  @override
+  String get mtClique => 'Click';
+
+  @override
+  String get mtPalmas => 'Clap';
+
+  @override
+  String get mtShaker => 'Shaker';
+
+  @override
+  String get mtBaquetas => 'Sticks';
+
+  @override
+  String get mtPausas => 'Gaps';
+
+  @override
+  String get mtPausaAgora => 'Gap: keep counting';
+
+  @override
+  String get mtFormulas => 'Common time signatures';
+
+  @override
+  String get mtPausaDesligado => 'No gaps';
+
+  @override
+  String get mtPausaUmPorUm => '1 bar on, 1 off';
+
+  @override
+  String get mtPausaDoisPorDois => '2 bars on, 2 off';
+
+  @override
+  String get mtPausaTresUm => '3 bars on, 1 off';
+
+  @override
+  String get mtPausaUmTres => '1 bar on, 3 off';
+
+  @override
+  String get mtPausaQuatroPorQuatro => '4 bars on, 4 off';
+
+  @override
+  String get mtPausaSoTempo1 => 'Beat 1 only';
+
+  @override
+  String get mtPausaTempos1e3 => 'Beats 1 & 3';
+
+  @override
+  String get mtPausaTempos2e4 => 'Beats 2 & 4';
+
+  @override
+  String mtPausaAleatoria(int porcento) {
+    return 'Random $porcento%';
+  }
+
+  @override
+  String get mtPausaPersonalizada => 'Custom';
 }

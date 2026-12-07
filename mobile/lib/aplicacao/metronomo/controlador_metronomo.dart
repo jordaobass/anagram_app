@@ -104,6 +104,11 @@ class ControladorMetronomo extends Notifier<EstadoMetronomo> {
     state = state.copyWith(configuracao: salvo.configuracao, nomeSaida: () => salvo.nomeSaida);
   }
 
+  /// Muda a partir da configuração de AGORA, não da que a tela desenhou:
+  /// dois cliques antes de a tela redesenhar não se apagam um ao outro.
+  void atualizar(ConfiguracaoMetronomo Function(ConfiguracaoMetronomo atual) mudanca) =>
+      alterar(mudanca(state.configuracao));
+
   /// Andamento, compasso, som, treino: vale no próximo tempo e fica salvo.
   void alterar(ConfiguracaoMetronomo configuracao) {
     _tocador?.alterar(configuracao);

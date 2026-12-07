@@ -237,6 +237,17 @@ abstract final class Medidas {
   static const double alturaRoloUtilitario = 104;
   static const double larguraBotaoBater = 64;
 
+  /// Metrônomo do app: painel lateral (no celular, a largura toda), o número
+  /// do contador −/+ sem dançar e o ponto de cada tempo do compasso.
+  static const double larguraPainelMetronomo = 440;
+  static const double valorContadorMetronomo = 44;
+  static const double pontoTempo = 30;
+  static const double tracoTempo = 2;
+  static const double tracoAcento = 4;
+
+  /// Ícone desenhado na barra de cima, do tamanho dos ícones do Material.
+  static const double iconeBarra = 24;
+
   /// Ícone à esquerda de cada item de menu: um passo acima da letra de 15px,
   /// como o ícone de 16px ao lado do texto de 14px no menu do Windows 11.
   static const double iconeMenu = 18;
