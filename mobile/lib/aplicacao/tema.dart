@@ -1,6 +1,7 @@
 // Tema da interface: o do sistema por padrão (claro de dia, escuro à noite,
 // como o aparelho estiver), ou escuro ou claro fixos, escolhidos nas
-// Configurações e guardados (DECISOES TC1).
+// Configurações e guardados (DECISOES TC1). Além do case, quatro estilos de
+// editor, todos escuros, cada um na linha de uma escola de aparelho (TC7).
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,7 +11,11 @@ import '../dados/preferencias_tema.dart';
 enum EscolhaTema {
   sistema('sistema'),
   escuro('escuro'),
-  claro('claro');
+  claro('claro'),
+  estudio('estudio'),
+  grade('grade'),
+  mono('mono'),
+  rack('rack');
 
   const EscolhaTema(this.codigo);
   final String codigo;
