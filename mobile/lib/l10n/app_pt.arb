@@ -1730,5 +1730,164 @@
   "ceAtivaDica": "Knob, valor e liga/desliga mudam só a cena ativa; as outras ficam como estavam.",
   "@ceAtivaDica": {
     "description": "Tooltip da opção Só a cena ativa"
+  },
+  "mtTitulo": "Metrônomo",
+  "mtAbrir": "Metrônomo do app",
+  "mtTocando": "Metrônomo tocando a {bpm} BPM",
+  "@mtTocando": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "mtTocar": "Tocar",
+  "mtParar": "Parar",
+  "mtAtalhoEspaco": "Espaço toca e para",
+  "mtAndamento": "Andamento",
+  "mtBater": "Bater",
+  "mtMenosBpm": "{passo} BPM a menos",
+  "@mtMenosBpm": {
+    "placeholders": {
+      "passo": {
+        "type": "int"
+      }
+    }
+  },
+  "mtMaisBpm": "{passo} BPM a mais",
+  "@mtMaisBpm": {
+    "placeholders": {
+      "passo": {
+        "type": "int"
+      }
+    }
+  },
+  "mtCompasso": "Compasso",
+  "mtMenosTempo": "Um tempo a menos",
+  "mtMaisTempo": "Um tempo a mais",
+  "mtFigura": "Figura",
+  "mtTempoDica": "Tempo {numero}: {tipo}. Clique para trocar entre acento, normal e mudo.",
+  "@mtTempoDica": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      },
+      "tipo": {
+        "type": "String"
+      }
+    }
+  },
+  "mtAcento": "acento",
+  "mtNormal": "normal",
+  "mtMudo": "mudo",
+  "mtSubdivisao": "Subdivisão",
+  "mtSoTempo": "Só o tempo",
+  "mtColcheia": "Colcheia",
+  "mtTercina": "Tercina",
+  "mtSemicolcheia": "Semicolcheia",
+  "mtSom": "Som",
+  "mtMadeira": "Madeira",
+  "mtVolume": "Volume",
+  "mtVolumeSubdivisao": "Subdivisão",
+  "mtTreino": "Treino",
+  "mtTocarN": "Tocar",
+  "mtCalarN": "calar",
+  "mtCompassosUnidade": "compassos",
+  "mtAcelerar": "Acelerar",
+  "mtSomar": "Somar",
+  "mtACada": "a cada",
+  "mtAte": "até",
+  "mtStatusTreino": "Compasso {compasso} · {bpm} BPM",
+  "@mtStatusTreino": {
+    "placeholders": {
+      "compasso": {
+        "type": "int"
+      },
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "mtSaida": "Saída de áudio",
+  "mtSaidaAutomatica": "Automática",
+  "mtSaidaAutomaticaDetalhe": "Anagram se conectada, senão a padrão",
+  "mtSaidaPadrao": "Padrão do sistema",
+  "mtSaidaSumiu": "A saída “{nome}” sumiu. O metrônomo segue pela padrão do sistema.",
+  "@mtSaidaSumiu": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "mtSaidaFalhou": "A saída de áudio não abriu. Feche o programa que estiver usando a placa de som ou escolha outra saída.",
+  "mtFechar": "Fechar metrônomo",
+  "mtClique": "Clique",
+  "mtPalmas": "Palmas",
+  "mtShaker": "Shaker",
+  "mtBaquetas": "Baquetas",
+  "mtPausas": "Pausas",
+  "mtPausaAgora": "Pausa: continue contando",
+  "mtFormulas": "Fórmulas prontas",
+  "mtPausaDesligado": "Sem pausas",
+  "mtPausaUmPorUm": "1 compasso toca, 1 cala",
+  "mtPausaDoisPorDois": "2 tocam, 2 calam",
+  "mtPausaTresUm": "3 tocam, 1 cala",
+  "mtPausaUmTres": "1 toca, 3 calam",
+  "mtPausaQuatroPorQuatro": "4 tocam, 4 calam",
+  "mtPausaSoTempo1": "Só o tempo 1",
+  "mtPausaTempos1e3": "Tempos 1 e 3",
+  "mtPausaTempos2e4": "Tempos 2 e 4",
+  "mtPausaAleatoria": "Aleatório {porcento}%",
+  "mtPausaPersonalizada": "Personalizado",
+  "@mtPausaAleatoria": {
+    "placeholders": {
+      "porcento": {
+        "type": "int"
+      }
+    }
+  },
+  "afTitulo": "Afinador",
+  "afAbrir": "Afinador do app",
+  "afToqueUmaCorda": "Toque uma corda solta",
+  "afAfinado": "Afinado",
+  "afSuba": "Suba",
+  "afDesca": "Desça",
+  "afRumoACorda": "Afinando a corda {corda}",
+  "@afRumoACorda": {
+    "placeholders": {
+      "corda": {
+        "type": "String"
+      }
+    }
+  },
+  "afAfinacao": "Afinação",
+  "afPadrao4": "Padrão, 4 cordas",
+  "afPadrao5": "Padrão, 5 cordas",
+  "afPadrao6": "Padrão, 6 cordas",
+  "afDropD": "Drop D",
+  "afMeioTom": "Meio tom abaixo",
+  "afCromatico": "Cromático (qualquer nota)",
+  "afReferencia": "Lá de referência",
+  "afLaMenos": "1 Hz a menos",
+  "afLaMais": "1 Hz a mais",
+  "afEntrada": "Entrada de áudio",
+  "afEntradaAutomaticaDetalhe": "Anagram se conectada, senão a padrão",
+  "afEntradaSumiu": "A entrada “{nome}” sumiu. O afinador ouve pela padrão do sistema.",
+  "@afEntradaSumiu": {
+    "placeholders": {
+      "nome": {
+        "type": "String"
+      }
+    }
+  },
+  "afEntradaFalhou": "A entrada de áudio não abriu. Confira a permissão de microfone do sistema ou escolha outra entrada.",
+  "afCentsDica": "{cents} cents",
+  "@afCentsDica": {
+    "placeholders": {
+      "cents": {
+        "type": "String"
+      }
+    }
   }
 }

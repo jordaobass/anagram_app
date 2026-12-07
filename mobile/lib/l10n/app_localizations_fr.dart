@@ -1819,4 +1819,277 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ceAtivaDica =>
       'Potard, valeur et on/off ne changent que la scène active ; les autres restent comme elles étaient.';
+
+  @override
+  String get mtTitulo => 'Métronome';
+
+  @override
+  String get mtAbrir => 'Métronome de l\'app';
+
+  @override
+  String mtTocando(int bpm) {
+    return 'Métronome en marche à $bpm BPM';
+  }
+
+  @override
+  String get mtTocar => 'Lancer';
+
+  @override
+  String get mtParar => 'Arrêter';
+
+  @override
+  String get mtAtalhoEspaco => 'Espace lance et arrête';
+
+  @override
+  String get mtAndamento => 'Tempo';
+
+  @override
+  String get mtBater => 'Taper';
+
+  @override
+  String mtMenosBpm(int passo) {
+    return '$passo BPM de moins';
+  }
+
+  @override
+  String mtMaisBpm(int passo) {
+    return '$passo BPM de plus';
+  }
+
+  @override
+  String get mtCompasso => 'Mesure';
+
+  @override
+  String get mtMenosTempo => 'Un temps de moins';
+
+  @override
+  String get mtMaisTempo => 'Un temps de plus';
+
+  @override
+  String get mtFigura => 'Unité';
+
+  @override
+  String mtTempoDica(int numero, String tipo) {
+    return 'Temps $numero : $tipo. Cliquez pour alterner accent, normal et muet.';
+  }
+
+  @override
+  String get mtAcento => 'accent';
+
+  @override
+  String get mtNormal => 'normal';
+
+  @override
+  String get mtMudo => 'muet';
+
+  @override
+  String get mtSubdivisao => 'Subdivision';
+
+  @override
+  String get mtSoTempo => 'Temps seul';
+
+  @override
+  String get mtColcheia => 'Croches';
+
+  @override
+  String get mtTercina => 'Triolets';
+
+  @override
+  String get mtSemicolcheia => 'Doubles';
+
+  @override
+  String get mtSom => 'Son';
+
+  @override
+  String get mtMadeira => 'Bois';
+
+  @override
+  String get mtVolume => 'Volume';
+
+  @override
+  String get mtVolumeSubdivisao => 'Subdivision';
+
+  @override
+  String get mtTreino => 'Entraînement';
+
+  @override
+  String get mtTocarN => 'Jouer';
+
+  @override
+  String get mtCalarN => 'couper';
+
+  @override
+  String get mtCompassosUnidade => 'mesures';
+
+  @override
+  String get mtAcelerar => 'Accélérer';
+
+  @override
+  String get mtSomar => 'Ajouter';
+
+  @override
+  String get mtACada => 'toutes les';
+
+  @override
+  String get mtAte => 'jusqu\'à';
+
+  @override
+  String mtStatusTreino(int compasso, int bpm) {
+    return 'Mesure $compasso · $bpm BPM';
+  }
+
+  @override
+  String get mtSaida => 'Sortie audio';
+
+  @override
+  String get mtSaidaAutomatica => 'Automatique';
+
+  @override
+  String get mtSaidaAutomaticaDetalhe =>
+      'Anagram si connectée, sinon celle par défaut';
+
+  @override
+  String get mtSaidaPadrao => 'Par défaut du système';
+
+  @override
+  String mtSaidaSumiu(String nome) {
+    return 'La sortie « $nome » a disparu. Le métronome continue sur celle par défaut du système.';
+  }
+
+  @override
+  String get mtSaidaFalhou =>
+      'La sortie audio ne s\'est pas ouverte. Fermez le programme qui utilise la carte son ou choisissez une autre sortie.';
+
+  @override
+  String get mtFechar => 'Fermer le métronome';
+
+  @override
+  String get mtClique => 'Clic';
+
+  @override
+  String get mtPalmas => 'Claps';
+
+  @override
+  String get mtShaker => 'Shaker';
+
+  @override
+  String get mtBaquetas => 'Baguettes';
+
+  @override
+  String get mtPausas => 'Pauses';
+
+  @override
+  String get mtPausaAgora => 'Pause : continuez à compter';
+
+  @override
+  String get mtFormulas => 'Mesures courantes';
+
+  @override
+  String get mtPausaDesligado => 'Sans pauses';
+
+  @override
+  String get mtPausaUmPorUm => '1 mesure jouée, 1 muette';
+
+  @override
+  String get mtPausaDoisPorDois => '2 jouées, 2 muettes';
+
+  @override
+  String get mtPausaTresUm => '3 jouées, 1 muette';
+
+  @override
+  String get mtPausaUmTres => '1 jouée, 3 muettes';
+
+  @override
+  String get mtPausaQuatroPorQuatro => '4 jouées, 4 muettes';
+
+  @override
+  String get mtPausaSoTempo1 => 'Temps 1 seulement';
+
+  @override
+  String get mtPausaTempos1e3 => 'Temps 1 et 3';
+
+  @override
+  String get mtPausaTempos2e4 => 'Temps 2 et 4';
+
+  @override
+  String mtPausaAleatoria(int porcento) {
+    return 'Aléatoire $porcento %';
+  }
+
+  @override
+  String get mtPausaPersonalizada => 'Personnalisé';
+
+  @override
+  String get afTitulo => 'Accordeur';
+
+  @override
+  String get afAbrir => 'Accordeur de l\'app';
+
+  @override
+  String get afToqueUmaCorda => 'Jouez une corde à vide';
+
+  @override
+  String get afAfinado => 'Accordé';
+
+  @override
+  String get afSuba => 'Montez';
+
+  @override
+  String get afDesca => 'Descendez';
+
+  @override
+  String afRumoACorda(String corda) {
+    return 'Accordage de la corde $corda';
+  }
+
+  @override
+  String get afAfinacao => 'Accordage';
+
+  @override
+  String get afPadrao4 => 'Standard, 4 cordes';
+
+  @override
+  String get afPadrao5 => 'Standard, 5 cordes';
+
+  @override
+  String get afPadrao6 => 'Standard, 6 cordes';
+
+  @override
+  String get afDropD => 'Drop D';
+
+  @override
+  String get afMeioTom => 'Un demi-ton plus bas';
+
+  @override
+  String get afCromatico => 'Chromatique (toute note)';
+
+  @override
+  String get afReferencia => 'La de référence';
+
+  @override
+  String get afLaMenos => '1 Hz de moins';
+
+  @override
+  String get afLaMais => '1 Hz de plus';
+
+  @override
+  String get afEntrada => 'Entrée audio';
+
+  @override
+  String get afEntradaAutomaticaDetalhe =>
+      'Anagram si connectée, sinon celle par défaut';
+
+  @override
+  String afEntradaSumiu(String nome) {
+    return 'L\'entrée « $nome » a disparu. L\'accordeur écoute celle par défaut du système.';
+  }
+
+  @override
+  String get afEntradaFalhou =>
+      'L\'entrée audio ne s\'est pas ouverte. Vérifiez l\'autorisation du micro ou choisissez une autre entrée.';
+
+  @override
+  String afCentsDica(String cents) {
+    return '$cents cents';
+  }
 }

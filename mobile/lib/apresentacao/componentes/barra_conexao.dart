@@ -1,8 +1,8 @@
 // Barra de cima em dois grupos (DECISOES BS1). À esquerda, o que diz respeito
 // à pedaleira: o chip da conexão (que abre o menu com Desconectar) e o "Ao
 // vivo" com a latência. À direita, o que é do app: o indicador "IA" quando o
-// MCP escuta e a engrenagem das Configurações, com um ponto quando há versão
-// nova. O Sobre, a versão do app e o aviso de versão nova moram nas
+// MCP escuta, o afinador e o metrônomo do app e a engrenagem das Configurações, com um
+// ponto quando há versão nova. O Sobre, a versão do app e o aviso de versão nova moram nas
 // Configurações: a barra fica só com o que muda enquanto se toca.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +13,8 @@ import '../tema/tokens.dart';
 import 'acoes_da_barra.dart';
 import 'ao_vivo_da_barra.dart';
 import 'chip_conexao.dart';
+import 'afinador/botao_afinador.dart';
+import 'metronomo/botao_metronomo.dart';
 
 class BarraConexao extends ConsumerWidget {
   const BarraConexao({super.key, required this.compacta});
@@ -42,6 +44,8 @@ class BarraConexao extends ConsumerWidget {
         ),
         const SizedBox(width: Espacos.s),
         const IndicadorIa(),
+        // no layout compacto o chip da conexão não caberia (DECISOES ME7)
+        if (!compacta) ...[const BotaoAfinador(), const BotaoMetronomo()],
         const BotaoConfiguracoes(),
       ]),
     )));

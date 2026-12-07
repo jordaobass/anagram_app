@@ -3083,6 +3083,504 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Knob, valor e liga/desliga mudam só a cena ativa; as outras ficam como estavam.'**
   String get ceAtivaDica;
+
+  /// No description provided for @mtTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Metrônomo'**
+  String get mtTitulo;
+
+  /// No description provided for @mtAbrir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Metrônomo do app'**
+  String get mtAbrir;
+
+  /// No description provided for @mtTocando.
+  ///
+  /// In pt, this message translates to:
+  /// **'Metrônomo tocando a {bpm} BPM'**
+  String mtTocando(int bpm);
+
+  /// No description provided for @mtTocar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar'**
+  String get mtTocar;
+
+  /// No description provided for @mtParar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get mtParar;
+
+  /// No description provided for @mtAtalhoEspaco.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço toca e para'**
+  String get mtAtalhoEspaco;
+
+  /// No description provided for @mtAndamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Andamento'**
+  String get mtAndamento;
+
+  /// No description provided for @mtBater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bater'**
+  String get mtBater;
+
+  /// No description provided for @mtMenosBpm.
+  ///
+  /// In pt, this message translates to:
+  /// **'{passo} BPM a menos'**
+  String mtMenosBpm(int passo);
+
+  /// No description provided for @mtMaisBpm.
+  ///
+  /// In pt, this message translates to:
+  /// **'{passo} BPM a mais'**
+  String mtMaisBpm(int passo);
+
+  /// No description provided for @mtCompasso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compasso'**
+  String get mtCompasso;
+
+  /// No description provided for @mtMenosTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um tempo a menos'**
+  String get mtMenosTempo;
+
+  /// No description provided for @mtMaisTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um tempo a mais'**
+  String get mtMaisTempo;
+
+  /// No description provided for @mtFigura.
+  ///
+  /// In pt, this message translates to:
+  /// **'Figura'**
+  String get mtFigura;
+
+  /// No description provided for @mtTempoDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo {numero}: {tipo}. Clique para trocar entre acento, normal e mudo.'**
+  String mtTempoDica(int numero, String tipo);
+
+  /// No description provided for @mtAcento.
+  ///
+  /// In pt, this message translates to:
+  /// **'acento'**
+  String get mtAcento;
+
+  /// No description provided for @mtNormal.
+  ///
+  /// In pt, this message translates to:
+  /// **'normal'**
+  String get mtNormal;
+
+  /// No description provided for @mtMudo.
+  ///
+  /// In pt, this message translates to:
+  /// **'mudo'**
+  String get mtMudo;
+
+  /// No description provided for @mtSubdivisao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subdivisão'**
+  String get mtSubdivisao;
+
+  /// No description provided for @mtSoTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só o tempo'**
+  String get mtSoTempo;
+
+  /// No description provided for @mtColcheia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colcheia'**
+  String get mtColcheia;
+
+  /// No description provided for @mtTercina.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tercina'**
+  String get mtTercina;
+
+  /// No description provided for @mtSemicolcheia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Semicolcheia'**
+  String get mtSemicolcheia;
+
+  /// No description provided for @mtSom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som'**
+  String get mtSom;
+
+  /// No description provided for @mtMadeira.
+  ///
+  /// In pt, this message translates to:
+  /// **'Madeira'**
+  String get mtMadeira;
+
+  /// No description provided for @mtVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume'**
+  String get mtVolume;
+
+  /// No description provided for @mtVolumeSubdivisao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subdivisão'**
+  String get mtVolumeSubdivisao;
+
+  /// No description provided for @mtTreino.
+  ///
+  /// In pt, this message translates to:
+  /// **'Treino'**
+  String get mtTreino;
+
+  /// No description provided for @mtTocarN.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar'**
+  String get mtTocarN;
+
+  /// No description provided for @mtCalarN.
+  ///
+  /// In pt, this message translates to:
+  /// **'calar'**
+  String get mtCalarN;
+
+  /// No description provided for @mtCompassosUnidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'compassos'**
+  String get mtCompassosUnidade;
+
+  /// No description provided for @mtAcelerar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acelerar'**
+  String get mtAcelerar;
+
+  /// No description provided for @mtSomar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Somar'**
+  String get mtSomar;
+
+  /// No description provided for @mtACada.
+  ///
+  /// In pt, this message translates to:
+  /// **'a cada'**
+  String get mtACada;
+
+  /// No description provided for @mtAte.
+  ///
+  /// In pt, this message translates to:
+  /// **'até'**
+  String get mtAte;
+
+  /// No description provided for @mtStatusTreino.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compasso {compasso} · {bpm} BPM'**
+  String mtStatusTreino(int compasso, int bpm);
+
+  /// No description provided for @mtSaida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saída de áudio'**
+  String get mtSaida;
+
+  /// No description provided for @mtSaidaAutomatica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automática'**
+  String get mtSaidaAutomatica;
+
+  /// No description provided for @mtSaidaAutomaticaDetalhe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anagram se conectada, senão a padrão'**
+  String get mtSaidaAutomaticaDetalhe;
+
+  /// No description provided for @mtSaidaPadrao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão do sistema'**
+  String get mtSaidaPadrao;
+
+  /// No description provided for @mtSaidaSumiu.
+  ///
+  /// In pt, this message translates to:
+  /// **'A saída “{nome}” sumiu. O metrônomo segue pela padrão do sistema.'**
+  String mtSaidaSumiu(String nome);
+
+  /// No description provided for @mtSaidaFalhou.
+  ///
+  /// In pt, this message translates to:
+  /// **'A saída de áudio não abriu. Feche o programa que estiver usando a placa de som ou escolha outra saída.'**
+  String get mtSaidaFalhou;
+
+  /// No description provided for @mtFechar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar metrônomo'**
+  String get mtFechar;
+
+  /// No description provided for @mtClique.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clique'**
+  String get mtClique;
+
+  /// No description provided for @mtPalmas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palmas'**
+  String get mtPalmas;
+
+  /// No description provided for @mtShaker.
+  ///
+  /// In pt, this message translates to:
+  /// **'Shaker'**
+  String get mtShaker;
+
+  /// No description provided for @mtBaquetas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baquetas'**
+  String get mtBaquetas;
+
+  /// No description provided for @mtPausas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausas'**
+  String get mtPausas;
+
+  /// No description provided for @mtPausaAgora.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausa: continue contando'**
+  String get mtPausaAgora;
+
+  /// No description provided for @mtFormulas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fórmulas prontas'**
+  String get mtFormulas;
+
+  /// No description provided for @mtPausaDesligado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem pausas'**
+  String get mtPausaDesligado;
+
+  /// No description provided for @mtPausaUmPorUm.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 compasso toca, 1 cala'**
+  String get mtPausaUmPorUm;
+
+  /// No description provided for @mtPausaDoisPorDois.
+  ///
+  /// In pt, this message translates to:
+  /// **'2 tocam, 2 calam'**
+  String get mtPausaDoisPorDois;
+
+  /// No description provided for @mtPausaTresUm.
+  ///
+  /// In pt, this message translates to:
+  /// **'3 tocam, 1 cala'**
+  String get mtPausaTresUm;
+
+  /// No description provided for @mtPausaUmTres.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 toca, 3 calam'**
+  String get mtPausaUmTres;
+
+  /// No description provided for @mtPausaQuatroPorQuatro.
+  ///
+  /// In pt, this message translates to:
+  /// **'4 tocam, 4 calam'**
+  String get mtPausaQuatroPorQuatro;
+
+  /// No description provided for @mtPausaSoTempo1.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só o tempo 1'**
+  String get mtPausaSoTempo1;
+
+  /// No description provided for @mtPausaTempos1e3.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempos 1 e 3'**
+  String get mtPausaTempos1e3;
+
+  /// No description provided for @mtPausaTempos2e4.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempos 2 e 4'**
+  String get mtPausaTempos2e4;
+
+  /// No description provided for @mtPausaAleatoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aleatório {porcento}%'**
+  String mtPausaAleatoria(int porcento);
+
+  /// No description provided for @mtPausaPersonalizada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personalizado'**
+  String get mtPausaPersonalizada;
+
+  /// No description provided for @afTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinador'**
+  String get afTitulo;
+
+  /// No description provided for @afAbrir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinador do app'**
+  String get afAbrir;
+
+  /// No description provided for @afToqueUmaCorda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque uma corda solta'**
+  String get afToqueUmaCorda;
+
+  /// No description provided for @afAfinado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinado'**
+  String get afAfinado;
+
+  /// No description provided for @afSuba.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suba'**
+  String get afSuba;
+
+  /// No description provided for @afDesca.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desça'**
+  String get afDesca;
+
+  /// No description provided for @afRumoACorda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinando a corda {corda}'**
+  String afRumoACorda(String corda);
+
+  /// No description provided for @afAfinacao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinação'**
+  String get afAfinacao;
+
+  /// No description provided for @afPadrao4.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 4 cordas'**
+  String get afPadrao4;
+
+  /// No description provided for @afPadrao5.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 5 cordas'**
+  String get afPadrao5;
+
+  /// No description provided for @afPadrao6.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 6 cordas'**
+  String get afPadrao6;
+
+  /// No description provided for @afDropD.
+  ///
+  /// In pt, this message translates to:
+  /// **'Drop D'**
+  String get afDropD;
+
+  /// No description provided for @afMeioTom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meio tom abaixo'**
+  String get afMeioTom;
+
+  /// No description provided for @afCromatico.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cromático (qualquer nota)'**
+  String get afCromatico;
+
+  /// No description provided for @afReferencia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lá de referência'**
+  String get afReferencia;
+
+  /// No description provided for @afLaMenos.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 Hz a menos'**
+  String get afLaMenos;
+
+  /// No description provided for @afLaMais.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 Hz a mais'**
+  String get afLaMais;
+
+  /// No description provided for @afEntrada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrada de áudio'**
+  String get afEntrada;
+
+  /// No description provided for @afEntradaAutomaticaDetalhe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anagram se conectada, senão a padrão'**
+  String get afEntradaAutomaticaDetalhe;
+
+  /// No description provided for @afEntradaSumiu.
+  ///
+  /// In pt, this message translates to:
+  /// **'A entrada “{nome}” sumiu. O afinador ouve pela padrão do sistema.'**
+  String afEntradaSumiu(String nome);
+
+  /// No description provided for @afEntradaFalhou.
+  ///
+  /// In pt, this message translates to:
+  /// **'A entrada de áudio não abriu. Confira a permissão de microfone do sistema ou escolha outra entrada.'**
+  String get afEntradaFalhou;
+
+  /// No description provided for @afCentsDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'{cents} cents'**
+  String afCentsDica(String cents);
 }
 
 class _AppLocalizationsDelegate
