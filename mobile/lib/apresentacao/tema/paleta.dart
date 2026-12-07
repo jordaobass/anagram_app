@@ -296,6 +296,118 @@ class Paleta extends ThemeExtension<Paleta> {
     },
   );
 
+  // Estilos do editor (DECISOES TC7, DESIGN.md "Estilos de editor"): quatro
+  // jogos escuros derivados do case escuro, cada um na linha de uma escola de
+  // aparelho de efeitos, sem logo, nome ou desenho de outra marca. Trocam
+  // superfícies, tintas e a cor de ação/seleção (o "tally" de cada estilo);
+  // LEDs, modos, alerta e erro continuam os do case. A cor de ação de cada
+  // um fica longe do erro, da fita gaffer e das famílias
+  // (test/tema/contraste_tema_test.dart).
+
+  /// Estúdio: grafite em degraus suaves, texto quase branco e um acento
+  /// menta, como os modeladores de mesa de hoje. A menta é clara (#A8F5C8):
+  /// a primeira (#4FD1C5) ficava a ΔE 15 da família modulação (#34C3A0).
+  static final estudio = escura.copyWith(
+    fundoCase: const Color(0xFF16181B),
+    painel: const Color(0xFF1E2125),
+    painelElevado: const Color(0xFF282C31),
+    filete: const Color(0xFF3A3F46),
+    aluminio: const Color(0xFF8C939C),
+    aluminioClaro: const Color(0xFFCDD2D8),
+    texto: const Color(0xFFF2F4F6),
+    textoSecundario: const Color(0xFFA9B0B8),
+    fitaGaffer: const Color(0xFFE4E7EA),
+    fitaGafferSombra: const Color(0xFFC9CED3),
+    tintaMarcador: const Color(0xFF16181B),
+    tally: const Color(0xFFA8F5C8),
+    sobreTally: const Color(0xFF06201D),
+    tallyTinta: const Color(0xFFA8F5C8),
+    corpoKnob: const Color(0xFF282C31),
+    alcaGrafico: const Color(0xFFE4E7EA),
+    mioloAlca: const Color(0xFF16181B),
+  );
+
+  /// Grade: preto puro, filetes finos e as famílias de bloco bem saturadas,
+  /// para a cadeia ler como uma grade colorida no escuro. A ação é magenta
+  /// (#E83CF0): o laranja-vermelho da primeira versão (#FF6A3D) ficava a
+  /// ΔE 7 do amplificador e a ΔE 10 do erro.
+  static final grade = escura.copyWith(
+    fundoCase: const Color(0xFF000000),
+    painel: const Color(0xFF0C0C0C),
+    painelElevado: const Color(0xFF181818),
+    filete: const Color(0xFF2E2E2E),
+    aluminio: const Color(0xFF8A8A8A),
+    aluminioClaro: const Color(0xFFD0D0D0),
+    texto: const Color(0xFFFFFFFF),
+    textoSecundario: const Color(0xFFABABAB),
+    fitaGaffer: const Color(0xFFF2F2F2),
+    fitaGafferSombra: const Color(0xFFD6D6D6),
+    tintaMarcador: const Color(0xFF0C0C0C),
+    tally: const Color(0xFFE83CF0),
+    sobreTally: const Color(0xFF1A0700),
+    tallyTinta: const Color(0xFFE83CF0),
+    corpoKnob: const Color(0xFF181818),
+    alcaGrafico: const Color(0xFFF2F2F2),
+    mioloAlca: const Color(0xFF0C0C0C),
+    familias: const {
+      FamiliaBloco.drive: Color(0xFFFF8A1F),
+      FamiliaBloco.compressor: Color(0xFFC8F02E),
+      FamiliaBloco.equalizador: Color(0xFF2ECDF5),
+      FamiliaBloco.filtro: Color(0xFFA884FF),
+      FamiliaBloco.modulacao: Color(0xFF2EE6B4),
+      FamiliaBloco.delay: Color(0xFF5C93FF),
+      FamiliaBloco.reverb: Color(0xFFFF72D2),
+      FamiliaBloco.amplificador: Color(0xFFFF5E40),
+      FamiliaBloco.gabinete: Color(0xFFDCC28C),
+      FamiliaBloco.utilitario: Color(0xFF9EA4AC),
+    },
+  );
+
+  /// Mono: preto e branco, com UMA cor de sinal, o verde-limão (#7CF03C),
+  /// para ação e seleção. O branco cheio da primeira versão era o mesmo do
+  /// texto e da fita gaffer, e a fita nunca marca seleção (DESIGN.md).
+  static final mono = escura.copyWith(
+    fundoCase: const Color(0xFF0B0B0B),
+    painel: const Color(0xFF141414),
+    painelElevado: const Color(0xFF1F1F1F),
+    filete: const Color(0xFF363636),
+    aluminio: const Color(0xFF8F8F8F),
+    aluminioClaro: const Color(0xFFCFCFCF),
+    texto: const Color(0xFFF4F4F2),
+    textoSecundario: const Color(0xFFADADAB),
+    fitaGaffer: const Color(0xFFF4F4F2),
+    fitaGafferSombra: const Color(0xFFD8D8D6),
+    tintaMarcador: const Color(0xFF141414),
+    tally: const Color(0xFF7CF03C),
+    sobreTally: const Color(0xFF141414),
+    tallyTinta: const Color(0xFF7CF03C),
+    corpoKnob: const Color(0xFF1F1F1F),
+    alcaGrafico: const Color(0xFFF4F4F2),
+    mioloAlca: const Color(0xFF141414),
+  );
+
+  /// Rack: azul-marinho de painel de rack e a fita do preset como uma tela de
+  /// LCD azulada, com o acento no mesmo azul.
+  static final rack = escura.copyWith(
+    fundoCase: const Color(0xFF0C121C),
+    painel: const Color(0xFF121A26),
+    painelElevado: const Color(0xFF1A2433),
+    filete: const Color(0xFF2A3A4F),
+    aluminio: const Color(0xFF7F93AD),
+    aluminioClaro: const Color(0xFFC3D2E4),
+    texto: const Color(0xFFE8F0FA),
+    textoSecundario: const Color(0xFF9DB0C8),
+    fitaGaffer: const Color(0xFFBFE3FF),
+    fitaGafferSombra: const Color(0xFF9FCBEE),
+    tintaMarcador: const Color(0xFF07111C),
+    tally: const Color(0xFF4DB6FF),
+    sobreTally: const Color(0xFF04121F),
+    tallyTinta: const Color(0xFF5CBDFF),
+    corpoKnob: const Color(0xFF1A2433),
+    alcaGrafico: const Color(0xFFBFE3FF),
+    mioloAlca: const Color(0xFF07111C),
+  );
+
   /// Um jogo derivado deste, papel a papel: o tema do painel de um bloco
   /// (tema_painel.dart) troca as superfícies e os destaques e herda o resto.
   @override

@@ -143,16 +143,32 @@ class ControladorEditor extends Notifier<EstadoEditor>
   /// (ou sem saber qual está ativa), ele levaria a pedaleira ao mesmo número
   /// na área errada, então não sai. A ativa é relida antes, porque a pessoa
   /// pode ter trocado de área na própria pedaleira.
+  /// Depois de salvar, sem a troca a pedaleira continua tocando a cópia
+  /// temporária: não é falha (a gravação valeu), mas fica no registro, e a
+  /// faixa do preset continua avisando ([EstadoEditor.pedaleiraNaCopiaTemporaria]).
   @override
-  Future<bool> trocarSlotNaPedaleira(SlotPreset slot) async {
+  Future<bool> trocarSlotNaPedaleira(SlotPreset slot, {bool depoisDeSalvar = false}) async {
+    void semTroca(String motivo) {
+      if (!depoisDeSalvar) return;
+      registro.w('editor: ${slot.rotulo} salvo, mas a pedaleira continua na cópia temporária ($motivo); '
+          'o Save da tela dela criaria um preset novo');
+    }
+
     final midi = ref.read(conexaoProvider.notifier).midi;
-    if (midi == null) return false;
-    if (!await ref.read(bibliotecaProvider.notifier).areaDaTelaEstaAtiva()) return false;
+    if (midi == null) {
+      semTroca('sem USB MIDI');
+      return false;
+    }
+    if (!await ref.read(bibliotecaProvider.notifier).areaDaTelaEstaAtiva()) {
+      semTroca('a área da tela não é a ativa na pedaleira');
+      return false;
+    }
     try {
       await midi.enviar(MensagensMidi.trocaDePrograma(slot));
       return true;
     } on Exception catch (erro) {
       registro.w('editor: Program Change para ${slot.rotulo} falhou', error: erro);
+      semTroca('o Program Change falhou');
       return false;
     }
   }

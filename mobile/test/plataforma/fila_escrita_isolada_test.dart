@@ -25,14 +25,21 @@ void main() {
   test('should_write_in_arrival_order_without_blocking_the_caller_isolate', () async {
     final fila = await FilaEscritaIsolada.iniciar(_escritaLenta);
     addTearDown(fila.encerrar);
-    var tiques = 0;
-    final relogio = Timer.periodic(const Duration(milliseconds: 10), (_) => tiques++);
+    final escritas = [for (var n = 0; n < 5; n++) fila.escrever(_relatorio(n))];
+    var concluidas = 0;
+    for (final escrita in escritas) {
+      unawaited(escrita.then((_) => concluidas++));
+    }
 
-    final ordens = await Future.wait([for (var n = 0; n < 5; n++) fila.escrever(_relatorio(n))]);
-    relogio.cancel();
+    // um evento agendado agora roda no isolate de quem chama enquanto a fila
+    // ainda escreve (200 ms de sleep no outro isolate); escrita bloqueante
+    // aqui já teria concluído as cinco antes dele. Contar tiques de relógio
+    // durante a escrita falhava com a máquina carregada (CI de 2 CPUs).
+    final concluidasQuandoRodou = await Future<int>(() => concluidas);
+    final ordens = await Future.wait(escritas);
 
     expect(ordens, [0, 1, 2, 3, 4]);
-    expect(tiques, greaterThan(10), reason: '200 ms de escrita não podem parar o isolate de quem chama');
+    expect(concluidasQuandoRodou, lessThan(5), reason: 'a escrita não pode parar o isolate de quem chama');
   });
 
   test('should_finish_queued_writes_before_closing', () async {

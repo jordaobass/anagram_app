@@ -15,6 +15,7 @@ const _nomes = {
   IdiomaApp.ingles: 'English',
   IdiomaApp.espanhol: 'Español',
   IdiomaApp.frances: 'Français',
+  IdiomaApp.russo: 'Русский',
 };
 
 class SeletorIdioma extends ConsumerWidget {

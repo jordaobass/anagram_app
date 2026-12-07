@@ -41,6 +41,8 @@ class _SuiteFalso implements FotosDoSuite {
   }
 }
 
+String _caminho(List<String> partes) => partes.join(Platform.pathSeparator);
+
 void main() {
   final indice = IndiceMiniaturas.doTexto(_indice);
   ArteBloco arte(String uri, String valor, {FotosDoSuite? suite}) =>
@@ -78,7 +80,8 @@ void main() {
   testWidgets('should_paint_the_photo_the_suite_downloaded_for_the_user_tone', (tester) async {
     final pasta = Directory.systemTemp.createTempSync('suite');
     addTearDown(() => pasta.deleteSync(recursive: true));
-    final foto = File('${pasta.path}/t3k/neural-models-t3k/4242/tone.jpg')..createSync(recursive: true);
+    // o caminho com o separador do sistema: no Windows o app junta com "\\"
+    final foto = File(_caminho([pasta.path, 't3k', 'neural-models-t3k', '4242', 'tone.jpg']))..createSync(recursive: true);
     final suite = FotosNaPasta(pasta.path);
 
     await tester.pumpWidget(ProviderScope(
@@ -99,6 +102,20 @@ void main() {
 
     final imagem = tester.widget<Image>(find.byType(Image));
     expect((imagem.image as FileImage).file.path, foto.path);
+  });
+
+  test('should_find_the_microsoft_store_suite_folder_inside_its_package_on_windows', () {
+    // o Suite da Microsoft Store é MSIX: o "appData" dele é virtualizado dentro
+    // do pacote, e o %APPDATA% que outro app enxerga não tem a pasta
+    final local = Directory.systemTemp.createTempSync('localappdata');
+    addTearDown(() => local.deleteSync(recursive: true));
+    final daLoja = Directory(_caminho([local.path, 'Packages', 'DarkglassElectronics.DarkglassSuite_qz71bgfwymxbc',
+        'LocalCache', 'Roaming', 'Darkglass Suite']))..createSync(recursive: true);
+    final foto = File(_caminho([daLoja.path, 't3k', 'irs-t3k', '4242', 'tone.png']))..createSync(recursive: true);
+    final ambiente = {'APPDATA': _caminho([local.path, 'Roaming']), 'LOCALAPPDATA': local.path};
+
+    expect(fotosDoSuiteDe('windows', ambiente)?.fotoDoTom(4242, ehIr: true), foto.path);
+    expect(fotosDoSuiteDe('linux', ambiente), isNull, reason: 'pacote da loja só existe no Windows');
   });
 
   test('should_have_a_photo_on_disk_for_every_factory_tone_in_the_real_index', () {

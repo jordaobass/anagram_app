@@ -12,6 +12,7 @@ import 'package:anagram_app/nucleo/protocolo/quadros_hid.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../apoio/esperar_lista.dart';
 import '../apoio/fixtures.dart';
 
 final slot01a = SlotPreset.doRotulo('01A');
@@ -30,16 +31,8 @@ Future<(ProviderContainer, TransporteDemonstracao)> _conectarComLista() async {
   ]);
   container.read(bibliotecaProvider);
   await container.read(conexaoProvider.notifier).conectarDemonstracao();
-  await _esperarLista(container);
+  await esperarLista(container);
   return (container, container.read(conexaoProvider.notifier).transporte! as TransporteDemonstracao);
-}
-
-Future<void> _esperarLista(ProviderContainer container) async {
-  for (var i = 0; i < 500; i++) {
-    final estado = container.read(bibliotecaProvider);
-    if (!estado.carregando && estado.ocupados.isNotEmpty) return;
-    await Future<void>.delayed(const Duration(milliseconds: 2));
-  }
 }
 
 Future<ResultadoOrganizar> _fazer(ProviderContainer c, OperacaoPreset operacao, SlotPreset origem, SlotPreset destino,
@@ -115,7 +108,7 @@ void main() {
   test('should_organize_in_the_area_on_screen_when_another_area_is_selected', () async {
     final (container, pedaleira) = await _conectarComLista();
     await container.read(bibliotecaProvider.notifier).selecionarArea('user-2');
-    await _esperarLista(container);
+    await esperarLista(container);
 
     await _fazer(container, OperacaoPreset.mover, slot01a, slot15b);
 

@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:anagram_app/nucleo/afinador/entrada_de_audio.dart';
 import 'package:anagram_app/aplicacao/arte/indice_miniaturas.dart';
 import 'package:anagram_app/aplicacao/estado/controlador_editor.dart';
 import 'package:anagram_app/aplicacao/idioma.dart';
@@ -91,7 +92,8 @@ Future<void> preparar(WidgetTester tester, Tamanho t,
     IdiomaApp? idioma,
     EscolhaTema tema = EscolhaTema.escuro,
     IndiceMiniaturas? indice,
-    PresetsDeFabrica? fabrica}) {
+    PresetsDeFabrica? fabrica,
+    EntradaDeAudio? entradaDeAudio}) {
   debugDefaultTargetPlatformOverride = t.plataforma;
   return montarApp(tester,
       tamanho: Size(t.largura, t.altura),
@@ -100,7 +102,8 @@ Future<void> preparar(WidgetTester tester, Tamanho t,
       idioma: idioma ?? IdiomaApp.doCodigo(Platform.environment['CAPTURAS_IDIOMA']) ?? IdiomaApp.portugues,
       tema: tema,
       indice: indice ?? lerIndiceDasCapturas(),
-      fabrica: fabrica);
+      fabrica: fabrica,
+      entradaDeAudio: entradaDeAudio);
 }
 
 /// Assenta as imagens (a arte dos pedais carrega fora do relógio falso e, sem

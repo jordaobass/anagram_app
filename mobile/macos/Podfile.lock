@@ -1,0 +1,22 @@
+PODS:
+  - flutter_recorder (0.0.1):
+    - FlutterMacOS
+  - FlutterMacOS (1.0.0)
+
+DEPENDENCIES:
+  - flutter_recorder (from `Flutter/ephemeral/.symlinks/plugins/flutter_recorder/macos`)
+  - FlutterMacOS (from `Flutter/ephemeral`)
+
+EXTERNAL SOURCES:
+  flutter_recorder:
+    :path: Flutter/ephemeral/.symlinks/plugins/flutter_recorder/macos
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+
+SPEC CHECKSUMS:
+  flutter_recorder: e85180ea58cc3f84ca924626751129b331477b2e
+  FlutterMacOS: d0db08ddef1a9af05a5ec4b724367152bb0500b1
+
+PODFILE CHECKSUM: f3d58f8a25bf494b949e9b570d83e813837f0b4b
+
+COCOAPODS: 1.16.2

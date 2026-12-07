@@ -368,6 +368,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'AUDICIÓN — la pedalera sigue en su slot (sin USB MIDI).';
 
   @override
+  String get avisoCopiaTemporaria =>
+      'La pedalera está sonando una copia temporal. Guarda con el GUARDAR de la app: el Save de la pedalera crea un preset nuevo.';
+
+  @override
+  String get dicaCopiaTemporaria =>
+      'En vivo, la app envía el preset editado como una copia temporal, fuera de cualquier slot. El Save de la pantalla de la pedalera graba esa copia en el siguiente slot libre en lugar de reemplazar el slot abierto; el GUARDAR de la app graba en el slot abierto y devuelve la pedalera a él.';
+
+  @override
   String get naoSalvo => 'SIN GUARDAR';
 
   @override
@@ -870,6 +878,134 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fbCopiarPara => 'Copiar a mi área…';
+
+  @override
+  String get bbModo => 'BIBLIOTECA';
+
+  @override
+  String get bbModoDica =>
+      'Presets listos por estilo: toca uno para oírlo y aplícalo al slot que quieras.';
+
+  @override
+  String get bbTitulo => 'PRESETS LISTOS';
+
+  @override
+  String get bbTexto =>
+      'Tocar un preset solo lo hace sonar. Aplicar lo guarda en un slot que eliges en la lista de la pedalera; un slot ocupado pregunta antes.';
+
+  @override
+  String get bbAplicar => 'Aplicar en un slot…';
+
+  @override
+  String get bbVazia => 'Esta versión no trae la biblioteca de presets.';
+
+  @override
+  String get bbMenu => 'Archivo de la biblioteca';
+
+  @override
+  String bbIgnorados(int n) {
+    return 'Ignorados (bloques que la app no conoce): $n.';
+  }
+
+  @override
+  String get bbExportar => 'Exportar toda la biblioteca…';
+
+  @override
+  String get bbImportar => 'Importar colección…';
+
+  @override
+  String get bbBuscar => 'Buscar preset, estilo o colección';
+
+  @override
+  String get bbLimparBusca => 'Borrar la búsqueda';
+
+  @override
+  String get bbOrdem => 'Ordenar';
+
+  @override
+  String get bbOrdemArquivo => 'Orden del archivo';
+
+  @override
+  String get bbOrdemAZ => 'Nombre A–Z';
+
+  @override
+  String get bbOrdemZA => 'Nombre Z–A';
+
+  @override
+  String bbSemResultados(String busca) {
+    return 'Nada coincide con «$busca».';
+  }
+
+  @override
+  String get bbColecaoEmbutida => 'Presets de la app';
+
+  @override
+  String get bbAcoesColecao => 'Acciones de la colección';
+
+  @override
+  String get bbExportarColecao => 'Exportar colección…';
+
+  @override
+  String get bbApagarColecao => 'Borrar colección';
+
+  @override
+  String bbApagarTitulo(String nome) {
+    return '¿Borrar «$nome»?';
+  }
+
+  @override
+  String get bbApagarTexto =>
+      'La colección sale de la biblioteca. Los presets ya guardados en la pedalera siguen como están.';
+
+  @override
+  String get bbApagarConfirmar => 'Borrar';
+
+  @override
+  String bbApagada(String nome) {
+    return 'Colección «$nome» borrada.';
+  }
+
+  @override
+  String bbColecaoImportada(String nome, int n) {
+    return 'Colección «$nome» añadida con $n presets.';
+  }
+
+  @override
+  String get bbMostrarPasta => 'Mostrar la carpeta de la biblioteca';
+
+  @override
+  String bbPastaNaoAbriu(String caminho) {
+    return 'La carpeta no se abrió: $caminho';
+  }
+
+  @override
+  String bbApagarFalhou(String nome) {
+    return 'El archivo de «$nome» no salió de la carpeta.';
+  }
+
+  @override
+  String get bbSoltarAqui =>
+      'Suelta el archivo para añadirlo a la biblioteca de presets';
+
+  @override
+  String bbArquivoRecusado(String nome) {
+    return '«$nome» no es una biblioteca de presets ni un export de Anagram App.';
+  }
+
+  @override
+  String bbArquivoGrandeDemais(String nome) {
+    return '«$nome» supera los 2 MB y no se abrió.';
+  }
+
+  @override
+  String get bbImportacaoRecusada =>
+      'Este archivo no es una biblioteca de presets ni un export de Anagram App.';
+
+  @override
+  String get bbExportada => 'Biblioteca exportada.';
+
+  @override
+  String get bbCopiada => 'Biblioteca copiada al portapapeles.';
 
   @override
   String get eqBandaGeral => 'General';
@@ -1812,4 +1948,277 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get ceAtivaDica =>
       'Knob, valor y encendido cambian solo la escena activa; las demás quedan como estaban.';
+
+  @override
+  String get mtTitulo => 'Metrónomo';
+
+  @override
+  String get mtAbrir => 'Metrónomo de la app';
+
+  @override
+  String mtTocando(int bpm) {
+    return 'Metrónomo sonando a $bpm BPM';
+  }
+
+  @override
+  String get mtTocar => 'Tocar';
+
+  @override
+  String get mtParar => 'Parar';
+
+  @override
+  String get mtAtalhoEspaco => 'Espacio toca y para';
+
+  @override
+  String get mtAndamento => 'Tempo';
+
+  @override
+  String get mtBater => 'Marcar';
+
+  @override
+  String mtMenosBpm(int passo) {
+    return '$passo BPM menos';
+  }
+
+  @override
+  String mtMaisBpm(int passo) {
+    return '$passo BPM más';
+  }
+
+  @override
+  String get mtCompasso => 'Compás';
+
+  @override
+  String get mtMenosTempo => 'Un tiempo menos';
+
+  @override
+  String get mtMaisTempo => 'Un tiempo más';
+
+  @override
+  String get mtFigura => 'Figura';
+
+  @override
+  String mtTempoDica(int numero, String tipo) {
+    return 'Tiempo $numero: $tipo. Haz clic para alternar acento, normal y mudo.';
+  }
+
+  @override
+  String get mtAcento => 'acento';
+
+  @override
+  String get mtNormal => 'normal';
+
+  @override
+  String get mtMudo => 'mudo';
+
+  @override
+  String get mtSubdivisao => 'Subdivisión';
+
+  @override
+  String get mtSoTempo => 'Solo el tiempo';
+
+  @override
+  String get mtColcheia => 'Corcheas';
+
+  @override
+  String get mtTercina => 'Tresillos';
+
+  @override
+  String get mtSemicolcheia => 'Semicorcheas';
+
+  @override
+  String get mtSom => 'Sonido';
+
+  @override
+  String get mtMadeira => 'Madera';
+
+  @override
+  String get mtVolume => 'Volumen';
+
+  @override
+  String get mtVolumeSubdivisao => 'Subdivisión';
+
+  @override
+  String get mtTreino => 'Práctica';
+
+  @override
+  String get mtTocarN => 'Tocar';
+
+  @override
+  String get mtCalarN => 'callar';
+
+  @override
+  String get mtCompassosUnidade => 'compases';
+
+  @override
+  String get mtAcelerar => 'Acelerar';
+
+  @override
+  String get mtSomar => 'Sumar';
+
+  @override
+  String get mtACada => 'cada';
+
+  @override
+  String get mtAte => 'hasta';
+
+  @override
+  String mtStatusTreino(int compasso, int bpm) {
+    return 'Compás $compasso · $bpm BPM';
+  }
+
+  @override
+  String get mtSaida => 'Salida de audio';
+
+  @override
+  String get mtSaidaAutomatica => 'Automática';
+
+  @override
+  String get mtSaidaAutomaticaDetalhe =>
+      'Anagram si está conectada, si no la predeterminada';
+
+  @override
+  String get mtSaidaPadrao => 'Predeterminada del sistema';
+
+  @override
+  String mtSaidaSumiu(String nome) {
+    return 'La salida “$nome” desapareció. El metrónomo sigue por la predeterminada del sistema.';
+  }
+
+  @override
+  String get mtSaidaFalhou =>
+      'La salida de audio no se abrió. Cierra el programa que esté usando la tarjeta de sonido o elige otra salida.';
+
+  @override
+  String get mtFechar => 'Cerrar metrónomo';
+
+  @override
+  String get mtClique => 'Clic';
+
+  @override
+  String get mtPalmas => 'Palmas';
+
+  @override
+  String get mtShaker => 'Shaker';
+
+  @override
+  String get mtBaquetas => 'Baquetas';
+
+  @override
+  String get mtPausas => 'Pausas';
+
+  @override
+  String get mtPausaAgora => 'Pausa: sigue contando';
+
+  @override
+  String get mtFormulas => 'Compases comunes';
+
+  @override
+  String get mtPausaDesligado => 'Sin pausas';
+
+  @override
+  String get mtPausaUmPorUm => '1 compás suena, 1 calla';
+
+  @override
+  String get mtPausaDoisPorDois => '2 suenan, 2 callan';
+
+  @override
+  String get mtPausaTresUm => '3 suenan, 1 calla';
+
+  @override
+  String get mtPausaUmTres => '1 suena, 3 callan';
+
+  @override
+  String get mtPausaQuatroPorQuatro => '4 suenan, 4 callan';
+
+  @override
+  String get mtPausaSoTempo1 => 'Solo el tiempo 1';
+
+  @override
+  String get mtPausaTempos1e3 => 'Tiempos 1 y 3';
+
+  @override
+  String get mtPausaTempos2e4 => 'Tiempos 2 y 4';
+
+  @override
+  String mtPausaAleatoria(int porcento) {
+    return 'Aleatorio $porcento%';
+  }
+
+  @override
+  String get mtPausaPersonalizada => 'Personalizado';
+
+  @override
+  String get afTitulo => 'Afinador';
+
+  @override
+  String get afAbrir => 'Afinador de la app';
+
+  @override
+  String get afToqueUmaCorda => 'Toca una cuerda al aire';
+
+  @override
+  String get afAfinado => 'Afinado';
+
+  @override
+  String get afSuba => 'Sube';
+
+  @override
+  String get afDesca => 'Baja';
+
+  @override
+  String afRumoACorda(String corda) {
+    return 'Afinando la cuerda $corda';
+  }
+
+  @override
+  String get afAfinacao => 'Afinación';
+
+  @override
+  String get afPadrao4 => 'Estándar, 4 cuerdas';
+
+  @override
+  String get afPadrao5 => 'Estándar, 5 cuerdas';
+
+  @override
+  String get afPadrao6 => 'Estándar, 6 cuerdas';
+
+  @override
+  String get afDropD => 'Drop D';
+
+  @override
+  String get afMeioTom => 'Medio tono abajo';
+
+  @override
+  String get afCromatico => 'Cromático (cualquier nota)';
+
+  @override
+  String get afReferencia => 'La de referencia';
+
+  @override
+  String get afLaMenos => '1 Hz menos';
+
+  @override
+  String get afLaMais => '1 Hz más';
+
+  @override
+  String get afEntrada => 'Entrada de audio';
+
+  @override
+  String get afEntradaAutomaticaDetalhe =>
+      'Anagram si está conectada, si no la predeterminada';
+
+  @override
+  String afEntradaSumiu(String nome) {
+    return 'La entrada “$nome” desapareció. El afinador escucha por la predeterminada del sistema.';
+  }
+
+  @override
+  String get afEntradaFalhou =>
+      'La entrada de audio no se abrió. Revisa el permiso de micrófono del sistema o elige otra entrada.';
+
+  @override
+  String afCentsDica(String cents) {
+    return '$cents cents';
+  }
 }

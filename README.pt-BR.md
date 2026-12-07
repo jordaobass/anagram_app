@@ -8,13 +8,13 @@ lista de presets por banco, cadeia de blocos com a arte da pedaleira, knobs gran
 
 ## Baixar
 
-Versão atual: **0.2.1**. Escolha o arquivo do seu computador; é um zip, sem instalador.
+Versão atual: **1.0.0**. Escolha o arquivo do seu computador; é um zip, sem instalador.
 
 | Seu computador | Arquivo |
 |---|---|
-| **Windows 10/11** (64 bits) | [anagram-app-windows-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-windows-0.2.1.zip) |
-| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-0.2.1.zip) |
-| **macOS · Intel** (experimental, ainda não testado em Mac Intel) | [anagram-app-macos-intel-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-intel-0.2.1.zip) |
+| **Windows 10/11** (64 bits) | [anagram-app-windows-1.0.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v1.0.0/anagram-app-windows-1.0.0.zip) |
+| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-1.0.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v1.0.0/anagram-app-macos-1.0.0.zip) |
+| **macOS · Intel** (experimental, ainda não testado em Mac Intel) | [anagram-app-macos-intel-1.0.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v1.0.0/anagram-app-macos-intel-1.0.0.zip) |
 
 **Qual Mac eu tenho?** Menu Apple () › **Sobre Este Mac**: "Chip Apple M…" = Apple Silicon; "Processador Intel…" =
 Intel. A versão Apple Silicon não abre em Mac Intel (o macOS diz que "não é suportada neste Mac").
@@ -50,7 +50,7 @@ uma verificação opcional ao abrir (Windows, macOS e Linux) que pergunta ao Git
 versão. Essa consulta envia apenas a versão do app (no cabeçalho User-Agent); como em toda conexão,
 o GitHub vê o seu endereço IP. Ela pode ser desligada em **Configurações › Atualizações**.
 
-Interface em **português, inglês, espanhol e francês** (segue o idioma do sistema; dá para trocar em
+Interface em **português, inglês, espanhol, francês e russo** (segue o idioma do sistema; dá para trocar em
 **Configurações**, na engrenagem).
 
 ## O que dá para fazer
@@ -75,6 +75,29 @@ para outro tom que já está na pedaleira; os menus têm ícones e ficam compact
 vivo pelo USB ficou mais rápida. Volume das saídas, Global EQ e ganho de entrada aparecem **só para
 leitura**: a Anagram aceita esses valores pelo USB, mas não os aplica ao som, então ajuste na própria
 pedaleira.
+
+### Novidades da 1.0
+
+- **Metrônomo no próprio app**, para quando o preset não tem o Cognate Metro: os mesmos cinco sons do
+  metrônomo da pedaleira (clique, madeira, palmas, shaker, baquetas), 30–300 BPM com tap tempo, qualquer
+  compasso (e de 2/4 a 12/8 num clique), cada tempo como acento, normal ou mudo, subdivisão, as doze pausas
+  do Gap Mode e a sua própria, e treino de velocidade (+N BPM a cada M compassos até um alvo). Toca pelo
+  áudio USB da Anagram (ou pela saída que você escolher) e continua tocando enquanto você edita presets.
+- **Afinador**: ouve o baixo pela entrada USB da Anagram, mesmo com drive ligado. Padrão de 4, 5 e 6 cordas,
+  Drop D, meio tom abaixo ou cromático, Lá de referência ajustável. A entrada só fica aberta com a aba do
+  afinador à vista; no macOS o sistema pede acesso ao microfone na primeira vez.
+- **Biblioteca de presets prontos**: coleções, busca e compartilhamento por arquivo (arraste um `.json` para
+  a janela ou use "Abrir com"); toque num preset para ouvir e aplique no slot que quiser, com confirmação em
+  slot ocupado. Contribuição de [@strzempa](https://github.com/strzempa) (#42).
+- **Quatro estilos de editor** além do Escuro e do Claro: Studio, Grid, Mono e Rack, cada um com a sua cor
+  de seleção. Por [@strzempa](https://github.com/strzempa) (#48).
+- **Interface em russo**, com as explicações dos parâmetros e os textos dos templates, por
+  [@fedotkot](https://github.com/fedotkot) (#51).
+- **Salvar**: salvar duas vezes grava sempre no slot aberto; um aviso diz quando a pedaleira está tocando a
+  cópia temporária da edição ao vivo (o Save da própria pedaleira criaria um preset novo), e depois que o
+  app salva a pedaleira vai para o slot salvo.
+- No macOS a janela vem para a frente quando a IA pede para você confirmar um salvamento
+  ([@strzempa](https://github.com/strzempa), #44).
 
 ### Novidades da 0.2.1
 

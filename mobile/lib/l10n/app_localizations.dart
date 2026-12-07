@@ -9,6 +9,7 @@ import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
 
 // ignore_for_file: type=lint
 
@@ -100,6 +101,7 @@ abstract class AppLocalizations {
     Locale('es'),
     Locale('fr'),
     Locale('pt'),
+    Locale('ru'),
   ];
 
   /// No description provided for @desconectar.
@@ -683,6 +685,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'AUDIÇÃO — a pedaleira continua no slot dela (sem USB MIDI).'**
   String get avisoAudicao;
+
+  /// Faixa do preset, Ao vivo ligado com edição não salva (ou sem o Program Change): o Save da tela da pedaleira grava a cópia temporária no próximo slot livre.
+  ///
+  /// In pt, this message translates to:
+  /// **'A pedaleira está tocando uma cópia temporária. Salve pelo SALVAR do app — o Save da pedaleira cria um preset novo.'**
+  String get avisoCopiaTemporaria;
+
+  /// No description provided for @dicaCopiaTemporaria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao vivo, o app manda o preset editado como uma cópia temporária, fora de qualquer slot. O Save da tela da pedaleira grava essa cópia no próximo slot livre, em vez de substituir o slot aberto; o SALVAR do app grava no slot aberto e volta a pedaleira para ele.'**
+  String get dicaCopiaTemporaria;
 
   /// No description provided for @naoSalvo.
   ///
@@ -1523,6 +1537,216 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Copiar para a minha área…'**
   String get fbCopiarPara;
+
+  /// Rótulo do interruptor do modo Biblioteca na barra de cima, ao lado do Ao vivo
+  ///
+  /// In pt, this message translates to:
+  /// **'BIBLIOTECA'**
+  String get bbModo;
+
+  /// Dica do interruptor do modo Biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'Presets prontos por estilo: toque para ouvir e aplique no slot que quiser.'**
+  String get bbModoDica;
+
+  /// Título da lista do modo Biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'PRESETS PRONTOS'**
+  String get bbTitulo;
+
+  /// Explicação no topo da lista do modo Biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar um preset só o faz soar. Aplicar grava num slot escolhido na lista da pedaleira; slot ocupado pergunta antes.'**
+  String get bbTexto;
+
+  /// Botão de um preset da biblioteca que escolhe o slot de destino
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar num slot…'**
+  String get bbAplicar;
+
+  /// Lista do modo Biblioteca sem o arquivo no build
+  ///
+  /// In pt, this message translates to:
+  /// **'Este build não traz a biblioteca de presets.'**
+  String get bbVazia;
+
+  /// Dica do menu de importar/exportar a biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo da biblioteca'**
+  String get bbMenu;
+
+  /// Complemento do aviso de importar quando algum preset não monta
+  ///
+  /// In pt, this message translates to:
+  /// **'Ignorados (blocos que o app não conhece): {n}.'**
+  String bbIgnorados(int n);
+
+  /// Item: grava todas as coleções num arquivo
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar a biblioteca inteira…'**
+  String get bbExportar;
+
+  /// Item: acrescenta um arquivo de biblioteca ou um export do Anagram App como coleção nova
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar coleção…'**
+  String get bbImportar;
+
+  /// Dica do campo de busca da biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar preset, estilo ou coleção'**
+  String get bbBuscar;
+
+  /// Botão que esvazia a busca da biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar a busca'**
+  String get bbLimparBusca;
+
+  /// Dica do menu de ordem da biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordenar'**
+  String get bbOrdem;
+
+  /// Ordem da biblioteca: a do arquivo
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordem do arquivo'**
+  String get bbOrdemArquivo;
+
+  /// Ordem da biblioteca: pelo nome, crescente
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome A–Z'**
+  String get bbOrdemAZ;
+
+  /// Ordem da biblioteca: pelo nome, decrescente
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome Z–A'**
+  String get bbOrdemZA;
+
+  /// Lista da biblioteca quando a busca não acha nada
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada encontrado para “{busca}”.'**
+  String bbSemResultados(String busca);
+
+  /// Nome na tela da coleção que vem no build
+  ///
+  /// In pt, this message translates to:
+  /// **'Presets do app'**
+  String get bbColecaoEmbutida;
+
+  /// Dica do menu de uma coleção
+  ///
+  /// In pt, this message translates to:
+  /// **'Ações da coleção'**
+  String get bbAcoesColecao;
+
+  /// Item: grava só esta coleção num arquivo
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar coleção…'**
+  String get bbExportarColecao;
+
+  /// Item: tira a coleção importada da biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar coleção'**
+  String get bbApagarColecao;
+
+  /// Título da confirmação de apagar uma coleção
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar “{nome}”?'**
+  String bbApagarTitulo(String nome);
+
+  /// Texto da confirmação de apagar uma coleção
+  ///
+  /// In pt, this message translates to:
+  /// **'A coleção sai da biblioteca. Os presets já gravados na pedaleira continuam como estão.'**
+  String get bbApagarTexto;
+
+  /// Botão que confirma apagar a coleção
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get bbApagarConfirmar;
+
+  /// Aviso depois de apagar uma coleção
+  ///
+  /// In pt, this message translates to:
+  /// **'Coleção “{nome}” apagada.'**
+  String bbApagada(String nome);
+
+  /// Aviso depois de importar
+  ///
+  /// In pt, this message translates to:
+  /// **'Coleção “{nome}” adicionada com {n} presets.'**
+  String bbColecaoImportada(String nome, int n);
+
+  /// Item: abre a pasta das coleções no gerenciador de arquivos
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar a pasta da biblioteca'**
+  String get bbMostrarPasta;
+
+  /// Aviso quando o sistema não abre a pasta da biblioteca
+  ///
+  /// In pt, this message translates to:
+  /// **'A pasta não abriu: {caminho}'**
+  String bbPastaNaoAbriu(String caminho);
+
+  /// Aviso quando apagar a coleção falha no disco
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo de “{nome}” não saiu da pasta.'**
+  String bbApagarFalhou(String nome);
+
+  /// Moldura enquanto um arquivo é arrastado sobre a janela
+  ///
+  /// In pt, this message translates to:
+  /// **'Solte o arquivo para acrescentá-lo à biblioteca de presets'**
+  String get bbSoltarAqui;
+
+  /// Aviso quando um arquivo arrastado ou aberto com o app não serve
+  ///
+  /// In pt, this message translates to:
+  /// **'“{nome}” não é uma biblioteca de presets nem um export do Anagram App.'**
+  String bbArquivoRecusado(String nome);
+
+  /// Aviso quando um arquivo arrastado ou aberto com o app passa do limite de tamanho
+  ///
+  /// In pt, this message translates to:
+  /// **'“{nome}” passa de 2 MB e não foi aberto.'**
+  String bbArquivoGrandeDemais(String nome);
+
+  /// Aviso quando o arquivo importado não serve
+  ///
+  /// In pt, this message translates to:
+  /// **'Este arquivo não é uma biblioteca de presets nem um export do Anagram App.'**
+  String get bbImportacaoRecusada;
+
+  /// Aviso depois de exportar para arquivo
+  ///
+  /// In pt, this message translates to:
+  /// **'Biblioteca exportada.'**
+  String get bbExportada;
+
+  /// Aviso depois de exportar onde não há salvar como
+  ///
+  /// In pt, this message translates to:
+  /// **'Biblioteca copiada para a área de transferência.'**
+  String get bbCopiada;
 
   /// Título do grupo com o ganho geral do equalizador paramétrico
   ///
@@ -3083,6 +3307,504 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Knob, valor e liga/desliga mudam só a cena ativa; as outras ficam como estavam.'**
   String get ceAtivaDica;
+
+  /// No description provided for @mtTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Metrônomo'**
+  String get mtTitulo;
+
+  /// No description provided for @mtAbrir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Metrônomo do app'**
+  String get mtAbrir;
+
+  /// No description provided for @mtTocando.
+  ///
+  /// In pt, this message translates to:
+  /// **'Metrônomo tocando a {bpm} BPM'**
+  String mtTocando(int bpm);
+
+  /// No description provided for @mtTocar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar'**
+  String get mtTocar;
+
+  /// No description provided for @mtParar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get mtParar;
+
+  /// No description provided for @mtAtalhoEspaco.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço toca e para'**
+  String get mtAtalhoEspaco;
+
+  /// No description provided for @mtAndamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Andamento'**
+  String get mtAndamento;
+
+  /// No description provided for @mtBater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bater'**
+  String get mtBater;
+
+  /// No description provided for @mtMenosBpm.
+  ///
+  /// In pt, this message translates to:
+  /// **'{passo} BPM a menos'**
+  String mtMenosBpm(int passo);
+
+  /// No description provided for @mtMaisBpm.
+  ///
+  /// In pt, this message translates to:
+  /// **'{passo} BPM a mais'**
+  String mtMaisBpm(int passo);
+
+  /// No description provided for @mtCompasso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compasso'**
+  String get mtCompasso;
+
+  /// No description provided for @mtMenosTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um tempo a menos'**
+  String get mtMenosTempo;
+
+  /// No description provided for @mtMaisTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Um tempo a mais'**
+  String get mtMaisTempo;
+
+  /// No description provided for @mtFigura.
+  ///
+  /// In pt, this message translates to:
+  /// **'Figura'**
+  String get mtFigura;
+
+  /// No description provided for @mtTempoDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo {numero}: {tipo}. Clique para trocar entre acento, normal e mudo.'**
+  String mtTempoDica(int numero, String tipo);
+
+  /// No description provided for @mtAcento.
+  ///
+  /// In pt, this message translates to:
+  /// **'acento'**
+  String get mtAcento;
+
+  /// No description provided for @mtNormal.
+  ///
+  /// In pt, this message translates to:
+  /// **'normal'**
+  String get mtNormal;
+
+  /// No description provided for @mtMudo.
+  ///
+  /// In pt, this message translates to:
+  /// **'mudo'**
+  String get mtMudo;
+
+  /// No description provided for @mtSubdivisao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subdivisão'**
+  String get mtSubdivisao;
+
+  /// No description provided for @mtSoTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só o tempo'**
+  String get mtSoTempo;
+
+  /// No description provided for @mtColcheia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colcheia'**
+  String get mtColcheia;
+
+  /// No description provided for @mtTercina.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tercina'**
+  String get mtTercina;
+
+  /// No description provided for @mtSemicolcheia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Semicolcheia'**
+  String get mtSemicolcheia;
+
+  /// No description provided for @mtSom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som'**
+  String get mtSom;
+
+  /// No description provided for @mtMadeira.
+  ///
+  /// In pt, this message translates to:
+  /// **'Madeira'**
+  String get mtMadeira;
+
+  /// No description provided for @mtVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume'**
+  String get mtVolume;
+
+  /// No description provided for @mtVolumeSubdivisao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Subdivisão'**
+  String get mtVolumeSubdivisao;
+
+  /// No description provided for @mtTreino.
+  ///
+  /// In pt, this message translates to:
+  /// **'Treino'**
+  String get mtTreino;
+
+  /// No description provided for @mtTocarN.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocar'**
+  String get mtTocarN;
+
+  /// No description provided for @mtCalarN.
+  ///
+  /// In pt, this message translates to:
+  /// **'calar'**
+  String get mtCalarN;
+
+  /// No description provided for @mtCompassosUnidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'compassos'**
+  String get mtCompassosUnidade;
+
+  /// No description provided for @mtAcelerar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acelerar'**
+  String get mtAcelerar;
+
+  /// No description provided for @mtSomar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Somar'**
+  String get mtSomar;
+
+  /// No description provided for @mtACada.
+  ///
+  /// In pt, this message translates to:
+  /// **'a cada'**
+  String get mtACada;
+
+  /// No description provided for @mtAte.
+  ///
+  /// In pt, this message translates to:
+  /// **'até'**
+  String get mtAte;
+
+  /// No description provided for @mtStatusTreino.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compasso {compasso} · {bpm} BPM'**
+  String mtStatusTreino(int compasso, int bpm);
+
+  /// No description provided for @mtSaida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saída de áudio'**
+  String get mtSaida;
+
+  /// No description provided for @mtSaidaAutomatica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automática'**
+  String get mtSaidaAutomatica;
+
+  /// No description provided for @mtSaidaAutomaticaDetalhe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anagram se conectada, senão a padrão'**
+  String get mtSaidaAutomaticaDetalhe;
+
+  /// No description provided for @mtSaidaPadrao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão do sistema'**
+  String get mtSaidaPadrao;
+
+  /// No description provided for @mtSaidaSumiu.
+  ///
+  /// In pt, this message translates to:
+  /// **'A saída “{nome}” sumiu. O metrônomo segue pela padrão do sistema.'**
+  String mtSaidaSumiu(String nome);
+
+  /// No description provided for @mtSaidaFalhou.
+  ///
+  /// In pt, this message translates to:
+  /// **'A saída de áudio não abriu. Feche o programa que estiver usando a placa de som ou escolha outra saída.'**
+  String get mtSaidaFalhou;
+
+  /// No description provided for @mtFechar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar metrônomo'**
+  String get mtFechar;
+
+  /// No description provided for @mtClique.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clique'**
+  String get mtClique;
+
+  /// No description provided for @mtPalmas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palmas'**
+  String get mtPalmas;
+
+  /// No description provided for @mtShaker.
+  ///
+  /// In pt, this message translates to:
+  /// **'Shaker'**
+  String get mtShaker;
+
+  /// No description provided for @mtBaquetas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baquetas'**
+  String get mtBaquetas;
+
+  /// No description provided for @mtPausas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausas'**
+  String get mtPausas;
+
+  /// No description provided for @mtPausaAgora.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausa: continue contando'**
+  String get mtPausaAgora;
+
+  /// No description provided for @mtFormulas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fórmulas prontas'**
+  String get mtFormulas;
+
+  /// No description provided for @mtPausaDesligado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem pausas'**
+  String get mtPausaDesligado;
+
+  /// No description provided for @mtPausaUmPorUm.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 compasso toca, 1 cala'**
+  String get mtPausaUmPorUm;
+
+  /// No description provided for @mtPausaDoisPorDois.
+  ///
+  /// In pt, this message translates to:
+  /// **'2 tocam, 2 calam'**
+  String get mtPausaDoisPorDois;
+
+  /// No description provided for @mtPausaTresUm.
+  ///
+  /// In pt, this message translates to:
+  /// **'3 tocam, 1 cala'**
+  String get mtPausaTresUm;
+
+  /// No description provided for @mtPausaUmTres.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 toca, 3 calam'**
+  String get mtPausaUmTres;
+
+  /// No description provided for @mtPausaQuatroPorQuatro.
+  ///
+  /// In pt, this message translates to:
+  /// **'4 tocam, 4 calam'**
+  String get mtPausaQuatroPorQuatro;
+
+  /// No description provided for @mtPausaSoTempo1.
+  ///
+  /// In pt, this message translates to:
+  /// **'Só o tempo 1'**
+  String get mtPausaSoTempo1;
+
+  /// No description provided for @mtPausaTempos1e3.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempos 1 e 3'**
+  String get mtPausaTempos1e3;
+
+  /// No description provided for @mtPausaTempos2e4.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempos 2 e 4'**
+  String get mtPausaTempos2e4;
+
+  /// No description provided for @mtPausaAleatoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aleatório {porcento}%'**
+  String mtPausaAleatoria(int porcento);
+
+  /// No description provided for @mtPausaPersonalizada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personalizado'**
+  String get mtPausaPersonalizada;
+
+  /// No description provided for @afTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinador'**
+  String get afTitulo;
+
+  /// No description provided for @afAbrir.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinador do app'**
+  String get afAbrir;
+
+  /// No description provided for @afToqueUmaCorda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque uma corda solta'**
+  String get afToqueUmaCorda;
+
+  /// No description provided for @afAfinado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinado'**
+  String get afAfinado;
+
+  /// No description provided for @afSuba.
+  ///
+  /// In pt, this message translates to:
+  /// **'Suba'**
+  String get afSuba;
+
+  /// No description provided for @afDesca.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desça'**
+  String get afDesca;
+
+  /// No description provided for @afRumoACorda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinando a corda {corda}'**
+  String afRumoACorda(String corda);
+
+  /// No description provided for @afAfinacao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Afinação'**
+  String get afAfinacao;
+
+  /// No description provided for @afPadrao4.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 4 cordas'**
+  String get afPadrao4;
+
+  /// No description provided for @afPadrao5.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 5 cordas'**
+  String get afPadrao5;
+
+  /// No description provided for @afPadrao6.
+  ///
+  /// In pt, this message translates to:
+  /// **'Padrão, 6 cordas'**
+  String get afPadrao6;
+
+  /// No description provided for @afDropD.
+  ///
+  /// In pt, this message translates to:
+  /// **'Drop D'**
+  String get afDropD;
+
+  /// No description provided for @afMeioTom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meio tom abaixo'**
+  String get afMeioTom;
+
+  /// No description provided for @afCromatico.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cromático (qualquer nota)'**
+  String get afCromatico;
+
+  /// No description provided for @afReferencia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lá de referência'**
+  String get afReferencia;
+
+  /// No description provided for @afLaMenos.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 Hz a menos'**
+  String get afLaMenos;
+
+  /// No description provided for @afLaMais.
+  ///
+  /// In pt, this message translates to:
+  /// **'1 Hz a mais'**
+  String get afLaMais;
+
+  /// No description provided for @afEntrada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrada de áudio'**
+  String get afEntrada;
+
+  /// No description provided for @afEntradaAutomaticaDetalhe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anagram se conectada, senão a padrão'**
+  String get afEntradaAutomaticaDetalhe;
+
+  /// No description provided for @afEntradaSumiu.
+  ///
+  /// In pt, this message translates to:
+  /// **'A entrada “{nome}” sumiu. O afinador ouve pela padrão do sistema.'**
+  String afEntradaSumiu(String nome);
+
+  /// No description provided for @afEntradaFalhou.
+  ///
+  /// In pt, this message translates to:
+  /// **'A entrada de áudio não abriu. Confira a permissão de microfone do sistema ou escolha outra entrada.'**
+  String get afEntradaFalhou;
+
+  /// No description provided for @afCentsDica.
+  ///
+  /// In pt, this message translates to:
+  /// **'{cents} cents'**
+  String afCentsDica(String cents);
 }
 
 class _AppLocalizationsDelegate
@@ -3096,7 +3818,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'fr', 'pt'].contains(locale.languageCode);
+      <String>['en', 'es', 'fr', 'pt', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3113,6 +3835,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsFr();
     case 'pt':
       return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
   }
 
   throw FlutterError(
