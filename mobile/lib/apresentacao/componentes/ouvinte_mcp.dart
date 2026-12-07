@@ -2,13 +2,26 @@
 // pessoa deixou ligado), avisa cada mudança feita pela IA — o som mudou sem
 // ninguém tocar no app — e mostra o pedido de gravação, que só a pessoa
 // confirma. Se a IA desistir (prazo), o diálogo fecha sozinho.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../aplicacao/mcp/avisos_mcp.dart';
 import '../../aplicacao/mcp/controlador_mcp.dart';
+import '../../aplicacao/provedores.dart';
 import '../../l10n/app_localizations.dart';
+import '../../plataforma/janela_do_app.dart';
 import '../tema/tokens.dart';
+
+/// Canal nativo da janela; o `main` passa o da plataforma (só existe no macOS).
+final canalJanelaProvider = Provider<MethodChannel?>((ref) => null);
+
+/// A janela do app, com o limite de um pedido de foco a cada 10 s (IA8).
+final janelaDoAppProvider = Provider<JanelaDoApp>(
+  (ref) => JanelaDoApp(canal: ref.watch(canalJanelaProvider), relogio: ref.watch(relogioDoToqueProvider)),
+);
 
 class OuvinteMcp extends ConsumerWidget {
   const OuvinteMcp({super.key, required this.child});
@@ -27,7 +40,10 @@ class OuvinteMcp extends ConsumerWidget {
       ));
     });
     ref.listen(pedidoSalvarProvider, (_, pedido) {
-      if (pedido != null) _perguntar(context, pedido);
+      if (pedido == null) return;
+      // quem pediu está noutra janela: sem isto o diálogo espera escondido (IA8)
+      unawaited(ref.read(janelaDoAppProvider).pedirAtencao());
+      _perguntar(context, pedido);
     });
     return child;
   }
