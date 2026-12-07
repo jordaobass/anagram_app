@@ -20,6 +20,7 @@ class MainFlutterWindow: NSWindow {
     canalHid = CanalHidAnagram(mensageiro: flutterViewController.engine.binaryMessenger)
     canalMidi = CanalMidiAnagram(mensageiro: flutterViewController.engine.binaryMessenger)
     canalJanela = CanalJanela(mensageiro: flutterViewController.engine.binaryMessenger, janela: self)
+    CanalArquivosAbertos.ligar(mensageiro: flutterViewController.engine.binaryMessenger)
 
     super.awakeFromNib()
   }
