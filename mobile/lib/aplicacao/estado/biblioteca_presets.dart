@@ -12,7 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../dados/arquivos_biblioteca.dart';
 import '../../dados/arquivos_preset.dart';
-import '../../dados/preferencias_biblioteca.dart';
 import '../../nucleo/modelo/biblioteca_bandas.dart';
 import '../../nucleo/registro.dart';
 import '../../plataforma/pasta_biblioteca.dart';
@@ -20,8 +19,6 @@ import '../provedores.dart';
 
 /// A pasta de verdade vem do `main` (path_provider); sem ela, só em memória.
 final pastaBibliotecaProvider = Provider<PastaBiblioteca>((ref) => PastaBibliotecaEmMemoria());
-
-final preferenciasBibliotecaProvider = Provider<PreferenciasBiblioteca>((ref) => PreferenciasBibliotecaLocais());
 
 final arquivosBibliotecaProvider = Provider<ArquivosBiblioteca>((ref) => const ArquivosBiblioteca());
 
@@ -78,7 +75,6 @@ class ControladorFonteBiblioteca extends AsyncNotifier<FonteBiblioteca> {
   @override
   Future<FonteBiblioteca> build() async {
     final embutida = await _doBuild();
-    await _migrarDasPreferencias(embutida);
     _origens.clear();
     var fonte = FonteBiblioteca([?embutida]);
     for (final arquivo in await _pasta.listar()) {
@@ -108,41 +104,6 @@ class ControladorFonteBiblioteca extends AsyncNotifier<FonteBiblioteca> {
     } on FormatException catch (erro) {
       registro.w('biblioteca do build malformada', error: erro);
       return null;
-    }
-  }
-
-  /// O que estava nas preferências (BB2, BB3) vira arquivos da pasta, uma vez.
-  /// A biblioteca do BB2 juntava as bandas do build com as importadas: só as
-  /// que não são do build viram a coleção "Import". As preferências só são
-  /// apagadas depois que a pasta gravou.
-  Future<void> _migrarDasPreferencias(ColecaoDaFonte? embutida) async {
-    final preferencias = ref.read(preferenciasBibliotecaProvider);
-    final colecoes = await preferencias.lerColecoes();
-    final antiga = await preferencias.lerAntiga();
-    if (colecoes == null && antiga == null) return;
-    try {
-      for (final colecao in _colecoesAntigas(colecoes, antiga, embutida)) {
-        await _pasta.criar(colecao.nome, FonteBiblioteca([colecao]).paraTexto());
-      }
-      await preferencias.apagarTudo();
-      registro.i('biblioteca: coleções das preferências levadas para a pasta');
-    } on Exception catch (erro) {
-      registro.w('biblioteca: as coleções das preferências não foram para a pasta; tenta de novo depois', error: erro);
-    }
-  }
-
-  static List<ColecaoDaFonte> _colecoesAntigas(String? colecoes, String? antiga, ColecaoDaFonte? embutida) {
-    try {
-      if (colecoes != null) return FonteBiblioteca.doTexto(colecoes).colecoes;
-      final doBuild = {for (final banda in embutida?.bandas ?? const <BandaDaFonte>[]) banda.nome};
-      final bandas = [
-        for (final banda in FonteBiblioteca.doTexto(antiga!).colecoes.expand((c) => c.bandas))
-          if (!doBuild.contains(banda.nome)) banda,
-      ];
-      return [if (bandas.isNotEmpty) ColecaoDaFonte('Import', bandas)];
-    } on FormatException catch (erro) {
-      registro.w('biblioteca: a guardada nas preferências não abre', error: erro);
-      return const [];
     }
   }
 

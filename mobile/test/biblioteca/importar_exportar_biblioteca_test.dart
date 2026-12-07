@@ -2,14 +2,12 @@
 // coleção nova com o nome do arquivo, o export do Anagram App também é aceito,
 // o resultado fica guardado, cada coleção importada se exporta ou se apaga, e
 // a lista se filtra pela busca e se ordena pelo nome.
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:anagram_app/aplicacao/estado/biblioteca_presets.dart';
 import 'package:anagram_app/aplicacao/provedores.dart';
 import 'package:anagram_app/dados/arquivos_biblioteca.dart';
 import 'package:anagram_app/dados/arquivos_preset.dart';
-import 'package:anagram_app/dados/preferencias_biblioteca.dart';
 import 'package:anagram_app/nucleo/modelo/biblioteca_bandas.dart';
 import 'package:anagram_app/nucleo/modelo/controles_pedaleira.dart';
 import 'package:anagram_app/plataforma/pasta_biblioteca.dart';
@@ -55,7 +53,6 @@ String _doBuild() => File(CaminhosAssets.bibliotecaBandas).readAsStringSync();
 
 ProviderContainer _container({
   PastaBibliotecaEmMemoria? pasta,
-  PreferenciasBibliotecaEmMemoria? preferencias,
   ArquivosBiblioteca? arquivos,
 }) {
   final container = ProviderContainer(
@@ -64,7 +61,6 @@ ProviderContainer _container({
       indiceMiniaturasProvider.overrideWith((ref) async => lerIndiceMiniaturas()),
       textoBibliotecaBandasProvider.overrideWith((ref) async => _doBuild()),
       pastaBibliotecaProvider.overrideWithValue(pasta ?? PastaBibliotecaEmMemoria()),
-      preferenciasBibliotecaProvider.overrideWithValue(preferencias ?? PreferenciasBibliotecaEmMemoria()),
       if (arquivos != null) arquivosBibliotecaProvider.overrideWithValue(arquivos),
     ],
   );
@@ -207,46 +203,6 @@ void main() {
 
       final biblioteca = await container.read(bibliotecaBandasProvider.future);
       expect(biblioteca.colecoes.map((c) => c.nome), [nomeColecaoEmbutida, 'novo']);
-    });
-
-    test('should_move_the_collections_kept_in_app_preferences_into_the_folder_once', () async {
-      final pasta = PastaBibliotecaEmMemoria();
-      final preferencias = PreferenciasBibliotecaEmMemoria(
-        colecoes: FonteBiblioteca.doTexto(_export, nomeDoArquivo: 'Antes').paraTexto(),
-      );
-      final container = _container(pasta: pasta, preferencias: preferencias);
-
-      final biblioteca = await container.read(bibliotecaBandasProvider.future);
-
-      expect(biblioteca.colecoes.map((c) => c.nome), [nomeColecaoEmbutida, 'Antes']);
-      expect(pasta.arquivos.keys, ['Antes']);
-      expect(preferencias.colecoes, isNull, reason: 'levada uma vez só');
-    });
-
-    test('should_turn_the_old_merged_library_into_one_import_file_without_the_built_in_bands', () async {
-      // a guardada antes das coleções: as bandas do build e as importadas juntas
-      final json = jsonDecode(_doBuild()) as Map<String, dynamic>;
-      (json['bandas'] as List).add({
-        'nome': 'Korn',
-        'presets': [
-          {
-            'name': 'KORN',
-            'blocks': [
-              {'row': 1, 'col': 1, 'type': 'urn:darkglass:FETComp', 'enabled': true, 'params': <String, dynamic>{}},
-            ],
-          },
-        ],
-      });
-      final pasta = PastaBibliotecaEmMemoria();
-      final preferencias = PreferenciasBibliotecaEmMemoria(antiga: jsonEncode(json));
-      final container = _container(pasta: pasta, preferencias: preferencias);
-
-      final biblioteca = await container.read(bibliotecaBandasProvider.future);
-
-      expect(biblioteca.colecoes.map((c) => c.nome), [nomeColecaoEmbutida, 'Import']);
-      expect(biblioteca.colecoes.last.bandas.map((b) => b.nome), ['Korn']);
-      expect(preferencias.antiga, isNull);
-      expect(pasta.arquivos.keys, ['Import']);
     });
 
     test('should_delete_the_file_of_an_imported_collection_but_never_the_built_in_one', () async {
