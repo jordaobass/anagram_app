@@ -11,6 +11,13 @@ import 'package:flutter_test/flutter_test.dart';
 import '../apoio/contraste.dart';
 
 const _texto = 4.5;
+
+/// ΔE CIE76 mínimo entre a cor de ação/seleção e as cores que já dizem outra
+/// coisa (erro, fita gaffer, famílias). Abaixo disso o contorno de seleção
+/// some na fita da família ao lado, ou parece aviso de erro. O âmbar do case
+/// fica a 27 do gabinete no claro; o laranja da 1ª versão do Grid estava a 7
+/// do amplificador.
+const _distanciaMinimaDaAcao = 20.0;
 const _grafico = 3.0;
 
 void _passa(String par, Color frente, Color fundo, double minimo) =>
@@ -57,6 +64,22 @@ void main() {
       _passa('led da demonstração', p.ledDemonstracao, p.painel, _grafico);
       for (final (modo, cor) in [('preset', p.modoPreset), ('stomp', p.modoStomp), ('scene', p.modoScene)]) {
         _passa('pílula $modo acesa sobre o painel', cor, p.painel, _grafico);
+      }
+    });
+
+    test('should_keep_the_action_color_apart_from_error_tape_and_families_in_the_${nome}_theme', () {
+      final outras = {
+        'erro': p.erro,
+        'fita gaffer': p.fitaGaffer,
+        for (final MapEntry(key: familia, value: cor) in p.familias.entries) 'família ${familia.name}': cor,
+      };
+      for (final (papel, acao) in [('tally', p.tally), ('tally-tinta', p.tallyTinta)]) {
+        for (final MapEntry(key: outra, value: cor) in outras.entries) {
+          final distancia = diferencaDeCor(acao, cor);
+          expect(distancia, greaterThanOrEqualTo(_distanciaMinimaDaAcao),
+              reason: '$papel perto demais de $outra: ΔE ${distancia.toStringAsFixed(1)}, '
+                  'mínimo $_distanciaMinimaDaAcao');
+        }
       }
     });
 
