@@ -90,7 +90,7 @@ void main() {
     final primeira = _container(_SaidaFalsa([_alto, _anagram]), preferencias);
     final treino = const ConfiguracaoMetronomo(bpm: 92)
         .comTempos(7)
-        .copyWith(subdivisao: Subdivisao.tercina, treino: const Treino(compassosTocando: 3, compassosMudos: 1));
+        .copyWith(subdivisao: Subdivisao.tercina, treino: const Treino(pausas: PadraoPausas.personalizado, compassosTocando: 3, compassosMudos: 2));
     primeira.read(controladorMetronomoProvider.notifier).alterar(treino);
     await primeira.read(controladorMetronomoProvider.notifier).definirSaida(_alto.nome);
     await Future<void>.delayed(const Duration(milliseconds: 500)); // a gravação espera a pessoa parar de mexer
@@ -103,7 +103,8 @@ void main() {
     expect(estado.configuracao.bpm, 92);
     expect(estado.configuracao.temposPorCompasso, 7);
     expect(estado.configuracao.subdivisao, Subdivisao.tercina);
-    expect(estado.configuracao.treino.compassosMudos, 1);
+    expect(estado.configuracao.treino.pausas, PadraoPausas.personalizado);
+    expect(estado.configuracao.treino.compassosMudos, 2);
     expect(estado.nomeSaida, _alto.nome);
   });
 
@@ -113,6 +114,6 @@ void main() {
     expect(salvo.configuracao.bpm, const ConfiguracaoMetronomo().bpm);
     expect(salvo.configuracao.temposPorCompasso, 4);
     expect(salvo.configuracao.figura, 4);
-    expect(salvo.configuracao.som, SomClique.baqueta); // o campo bom é aproveitado
+    expect(salvo.configuracao.som, SomClique.baquetas); // o campo bom é aproveitado, com o nome da 1ª versão
   });
 }

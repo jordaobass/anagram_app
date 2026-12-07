@@ -83,7 +83,7 @@ void main() {
   });
 
   test('should_show_the_beat_that_is_sounding_now_and_go_silent_on_training_rest_bars', () async {
-    tocador.alterar(const ConfiguracaoMetronomo(bpm: 120, treino: Treino(compassosTocando: 1, compassosMudos: 1)));
+    tocador.alterar(const ConfiguracaoMetronomo(bpm: 120, treino: Treino(pausas: PadraoPausas.umPorUm)));
     await tocador.tocar(null);
 
     _tocarPor(tocador, saida, const Duration(milliseconds: 1100)); // 3º tempo (cada um dura 0,5 s)

@@ -60,6 +60,7 @@ Map<String, Object?> metronomoParaJson(MetronomoSalvo salvo) {
     'volume': c.volume,
     'volumeSubdivisao': c.volumeSubdivisao,
     'treino': {
+      'pausas': t.pausas.name,
       'tocando': t.compassosTocando,
       'mudos': t.compassosMudos,
       'passo': t.passoBpm,
@@ -81,7 +82,7 @@ MetronomoSalvo metronomoDoJson(Map<String, dynamic> json) {
     tempos: tempos == null || tempos.isEmpty ? null : tempos.take(ConfiguracaoMetronomo.temposMaximo).toList(),
     figura: ConfiguracaoMetronomo.figuras.contains(figura) ? figura as int : null,
     subdivisao: Subdivisao.values.asNameMap()[json['subdivisao']],
-    som: SomClique.values.asNameMap()[json['som']],
+    som: _somDoJson(json['som']),
     volume: _fracao(json['volume']),
     volumeSubdivisao: _fracao(json['volumeSubdivisao']),
     treino: _treinoDoJson(json['treino']),
@@ -90,9 +91,21 @@ MetronomoSalvo metronomoDoJson(Map<String, dynamic> json) {
   return MetronomoSalvo(configuracao, nomeSaida: saida is String ? saida : null);
 }
 
+/// Os três sons da primeira versão viram os equivalentes dos cinco do plugin.
+SomClique? _somDoJson(Object? nome) => switch (nome) {
+      'bipe' => SomClique.clique,
+      'baqueta' => SomClique.baquetas,
+      _ => SomClique.values.asNameMap()[nome],
+    };
+
 Treino? _treinoDoJson(Object? json) {
   if (json is! Map) return null;
+  final mudosAntigos = _naoNegativo(json['mudos']) ?? 0;
+  // sem 'pausas' (primeira versão), compassos mudos marcados = a personalizada
+  final pausas = PadraoPausas.values.asNameMap()[json['pausas']] ??
+      (json['pausas'] == null && mudosAntigos > 0 ? PadraoPausas.personalizado : null);
   return const Treino().copyWith(
+    pausas: pausas,
     compassosTocando: _naoNegativo(json['tocando']),
     compassosMudos: _naoNegativo(json['mudos']),
     passoBpm: _naoNegativo(json['passo']),

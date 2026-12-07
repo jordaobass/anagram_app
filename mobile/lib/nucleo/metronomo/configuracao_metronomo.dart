@@ -16,8 +16,43 @@ enum Subdivisao {
   final int cliquesPorTempo;
 }
 
-/// Timbre do clique, sintetizado no app (sem arquivo de áudio de terceiros).
-enum SomClique { bipe, madeira, baqueta }
+/// Timbre do clique, os mesmos cinco do Cognate Metro da pedaleira (Click,
+/// Woodblock, Clap, Shaker, Sticks), sintetizados no app: sem arquivo de
+/// áudio de terceiros.
+enum SomClique { clique, madeira, palmas, shaker, baquetas }
+
+/// As pausas do treino, as mesmas do Gap Mode do Cognate Metro, mais a
+/// personalizada (toca X compassos, cala Y). Pausa cala o som; a contagem segue.
+enum PadraoPausas {
+  desligado,
+  umPorUm(tocando: 1, calando: 1),
+  doisPorDois(tocando: 2, calando: 2),
+  tresTocaUmCala(tocando: 3, calando: 1),
+  umTocaTresCala(tocando: 1, calando: 3),
+  quatroPorQuatro(tocando: 4, calando: 4),
+  soTempo1(tempos: {0}),
+  tempos1e3(tempos: {0, 2}),
+  tempos2e4(tempos: {1, 3}),
+  aleatorio30(chance: 0.3),
+  aleatorio60(chance: 0.6),
+  aleatorio90(chance: 0.9),
+  personalizado;
+
+  const PadraoPausas({this.tocando = 0, this.calando = 0, this.tempos, this.chance = 0});
+
+  /// Compassos que tocam e que calam, em ciclo (zero: não é padrão de compasso).
+  final int tocando;
+  final int calando;
+
+  /// Tempos que soam em cada grupo de quatro (0 = o 1); nulo: todos.
+  final Set<int>? tempos;
+
+  /// Chance de cada tempo ficar calado (0 a 1).
+  final double chance;
+}
+
+/// As fórmulas do Cognate Metro, a um clique; o −/+ continua livre.
+const formulasProntas = [(2, 4), (3, 4), (4, 4), (5, 4), (7, 4), (6, 8), (9, 8), (12, 8)];
 
 class ConfiguracaoMetronomo {
   const ConfiguracaoMetronomo({
@@ -87,6 +122,13 @@ class ConfiguracaoMetronomo {
     return copyWith(tempos: novos);
   }
 
+  /// Fórmula pronta: acento só no 1 (o desenho anterior dos tempos não serve
+  /// para outra métrica) e a figura dela.
+  ConfiguracaoMetronomo comFormula(int quantidade, int figura) => copyWith(
+        tempos: List.generate(quantidade.clamp(1, temposMaximo), (i) => i == 0 ? TipoTempo.acento : TipoTempo.normal),
+        figura: figura,
+      );
+
   /// Toque no ponto do tempo: acento → normal → mudo → acento.
   ConfiguracaoMetronomo alternarTempo(int indice) {
     final proximo = TipoTempo.values[(tempos[indice].index + 1) % TipoTempo.values.length];
@@ -94,17 +136,20 @@ class ConfiguracaoMetronomo {
   }
 }
 
-/// Recursos de estudo: compassos mudos e aceleração gradual. Zero desliga.
+/// Recursos de estudo: pausas e aceleração gradual.
 class Treino {
   const Treino({
-    this.compassosTocando = 0,
-    this.compassosMudos = 0,
+    this.pausas = PadraoPausas.desligado,
+    this.compassosTocando = 3,
+    this.compassosMudos = 1,
     this.passoBpm = 0,
     this.aCadaCompassos = 4,
     this.bpmAlvo = ConfiguracaoMetronomo.bpmMaximo,
   });
 
-  /// Toca [compassosTocando], cala [compassosMudos], repete. Ligado só com os dois > 0.
+  final PadraoPausas pausas;
+
+  /// O ciclo da pausa [PadraoPausas.personalizado]: toca X, cala Y, repete.
   final int compassosTocando;
   final int compassosMudos;
 
@@ -113,13 +158,21 @@ class Treino {
   final int aCadaCompassos;
   final int bpmAlvo;
 
-  bool get mudosLigado => compassosTocando > 0 && compassosMudos > 0;
+  bool get pausasLigadas => pausas != PadraoPausas.desligado;
   bool get aceleracaoLigada => passoBpm > 0 && aCadaCompassos > 0;
 
-  Treino copyWith({int? compassosTocando, int? compassosMudos, int? passoBpm, int? aCadaCompassos, int? bpmAlvo}) {
+  Treino copyWith({
+    PadraoPausas? pausas,
+    int? compassosTocando,
+    int? compassosMudos,
+    int? passoBpm,
+    int? aCadaCompassos,
+    int? bpmAlvo,
+  }) {
     return Treino(
-      compassosTocando: compassosTocando ?? this.compassosTocando,
-      compassosMudos: compassosMudos ?? this.compassosMudos,
+      pausas: pausas ?? this.pausas,
+      compassosTocando: (compassosTocando ?? this.compassosTocando).clamp(1, 16),
+      compassosMudos: (compassosMudos ?? this.compassosMudos).clamp(1, 16),
       passoBpm: passoBpm ?? this.passoBpm,
       aCadaCompassos: aCadaCompassos ?? this.aCadaCompassos,
       bpmAlvo: (bpmAlvo ?? this.bpmAlvo).clamp(ConfiguracaoMetronomo.bpmMinimo, ConfiguracaoMetronomo.bpmMaximo),

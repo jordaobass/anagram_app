@@ -2,6 +2,7 @@
 // frente do que está tocando, um tempo por vez (DECISOES ME1). O Timer só
 // abastece e atualiza a tela; quem marca o tempo é a taxa da placa de som.
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
@@ -19,7 +20,7 @@ class PosicaoMetronomo {
   final int tempo;
   final int bpm;
 
-  /// Compasso calado pelo treino.
+  /// Tempo calado pela pausa do treino (a contagem segue).
   final bool mudo;
 
   @override
@@ -57,6 +58,9 @@ class TocadorMetronomo {
   int _compasso = 0;
   int _tempo = 0;
 
+  /// Sorteio das pausas aleatórias: nova a cada Tocar, fixa durante a sessão.
+  int _semente = 0;
+
   /// Posição exata (fracionária) do fim do que já foi entregue, em quadros.
   double _fimExato = 0;
 
@@ -68,6 +72,7 @@ class TocadorMetronomo {
     _compasso = 0;
     _tempo = 0;
     _fimExato = 0;
+    _semente = Random().nextInt(1 << 31);
     _enviados.clear();
     abastecer();
     _relogio = Timer.periodic(const Duration(milliseconds: 20), (_) => abastecer());
@@ -100,8 +105,9 @@ class TocadorMetronomo {
     final inicio = _fimExato.round();
     _fimExato += _gerador.amostrasPorTempo(plano.bpm);
     final quadros = _fimExato.round() - inicio;
-    _saida.enviar(_gerador.gerarTempo(configuracao, indice: _tempo, bpm: plano.bpm, quadros: quadros, mudo: plano.mudo));
-    _enviados.add(_TempoEnviado(inicio, PosicaoMetronomo(compasso: _compasso, tempo: _tempo, bpm: plano.bpm, mudo: plano.mudo)));
+    final mudo = tempoMudo(configuracao, _compasso, _tempo, semente: _semente);
+    _saida.enviar(_gerador.gerarTempo(configuracao, indice: _tempo, bpm: plano.bpm, quadros: quadros, mudo: mudo));
+    _enviados.add(_TempoEnviado(inicio, PosicaoMetronomo(compasso: _compasso, tempo: _tempo, bpm: plano.bpm, mudo: mudo)));
     _tempo++;
     if (_tempo >= configuracao.temposPorCompasso) _virarCompasso();
   }

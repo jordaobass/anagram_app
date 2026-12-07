@@ -97,9 +97,11 @@ class GeradorCompasso {
 /// assim a cabeça do compasso se distingue até com o volume baixo.
 Float32List sintetizarClique(SomClique som, {required bool acento, int taxa = taxaDeAmostragem}) {
   return switch (som) {
-    SomClique.bipe => _tom(taxa, frequencias: [acento ? 880 : 520], duracao: 0.05, decaimento: 0.012),
+    SomClique.clique => _tom(taxa, frequencias: [acento ? 1250 : 840], duracao: 0.02, decaimento: 0.004),
     SomClique.madeira => _tom(taxa, frequencias: acento ? [1250, 3100] : [820, 2050], duracao: 0.04, decaimento: 0.006),
-    SomClique.baqueta => _baqueta(taxa, acento: acento),
+    SomClique.palmas => _palmas(taxa, acento: acento),
+    SomClique.shaker => _shaker(taxa, acento: acento),
+    SomClique.baquetas => _baqueta(taxa, acento: acento),
   };
 }
 
@@ -115,16 +117,71 @@ Float32List _tom(int taxa, {required List<double> frequencias, required double d
 
 /// Ruído curto filtrado sobre uma batida grave: lembra a baqueta no aro.
 Float32List _baqueta(int taxa, {required bool acento}) {
-  final aleatorio = Random(7); // semente fixa: o mesmo som em toda abertura
+  final ruido = _Ruido();
   final amostras = Float32List((taxa * 0.035).round());
-  var filtrado = 0.0;
   for (var i = 0; i < amostras.length; i++) {
-    final t = (i + 0.5) / taxa; // meio da amostra: o seno não começa zerado
-    filtrado += 0.35 * (aleatorio.nextDouble() * 2 - 1 - filtrado);
+    final t = (i + 0.5) / taxa;
     final grave = sin(2 * pi * (acento ? 260 : 180) * t);
-    amostras[i] = (filtrado * exp(-t / 0.004) + 0.6 * grave * exp(-t / 0.01)) * _ataque(i);
+    amostras[i] = (ruido.grave(0.35) * exp(-t / 0.004) + 0.6 * grave * exp(-t / 0.01)) * _ataque(i);
   }
   return _normalizar(amostras);
+}
+
+/// Três rajadas de ruído médio a 9 ms uma da outra e uma cauda curta: as
+/// mãos não batem juntas, por isso a palma "espalha".
+Float32List _palmas(int taxa, {required bool acento}) {
+  final ruido = _Ruido();
+  final amostras = Float32List((taxa * 0.06).round());
+  final rajadas = [0.0, 0.009, 0.018];
+  for (var i = 0; i < amostras.length; i++) {
+    final t = (i + 0.5) / taxa;
+    final envelope = rajadas.fold(0.0, (soma, r) => t < r ? soma : soma + exp(-(t - r) / 0.0035)) +
+        0.4 * (t < 0.018 ? 0 : exp(-(t - 0.018) / 0.014));
+    amostras[i] = ruido.medio(acento ? 0.55 : 0.4) * envelope * _ataque(i);
+  }
+  return _normalizar(amostras);
+}
+
+/// Ruído agudo com subida de 6 ms e descida suave: o grão do chocalho.
+Float32List _shaker(int taxa, {required bool acento}) {
+  final ruido = _Ruido();
+  final amostras = Float32List((taxa * (acento ? 0.07 : 0.05)).round());
+  for (var i = 0; i < amostras.length; i++) {
+    final t = (i + 0.5) / taxa;
+    final envelope = min(1.0, t / 0.006) * exp(-max(0.0, t - 0.006) / (acento ? 0.022 : 0.015));
+    amostras[i] = ruido.agudo(acento ? 0.25 : 0.35) * envelope;
+  }
+  return _normalizar(amostras);
+}
+
+/// Ruído com semente fixa (o mesmo som em toda abertura) e filtros de um polo.
+class _Ruido {
+  final _aleatorio = Random(7);
+  double _passaBaixa = 0;
+  double _anterior = 0;
+
+  double _branco() => _aleatorio.nextDouble() * 2 - 1;
+
+  /// Passa-baixa: quanto menor [coeficiente], mais grave.
+  double grave(double coeficiente) => _passaBaixa += coeficiente * (_branco() - _passaBaixa);
+
+  /// Passa-alta: tira o grave do ruído, fica o chiado.
+  double agudo(double coeficiente) {
+    final branco = _branco();
+    final saida = branco - _anterior + (1 - coeficiente) * _ultimoAgudo;
+    _anterior = branco;
+    return _ultimoAgudo = saida;
+  }
+
+  double _ultimoAgudo = 0;
+
+  /// Passa-faixa: o agudo de um ruído já sem o chiado de cima.
+  double medio(double coeficiente) {
+    final grave = this.grave(coeficiente);
+    final saida = grave - _anterior + 0.85 * _ultimoAgudo;
+    _anterior = grave;
+    return _ultimoAgudo = saida;
+  }
 }
 
 /// Rampa de 1 ms no começo: sem ela o clique estala no alto-falante.
