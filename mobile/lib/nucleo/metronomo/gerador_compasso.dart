@@ -1,7 +1,7 @@
-// Gera o áudio de UM compasso (PCM float32, estéreo intercalado). Quem marca
-// o tempo é a placa de som, que consome as amostras na taxa exata; por isso o
-// metrônomo não usa Timer: um clique agendado pelo Dart oscilaria dezenas de
-// milissegundos. Os timbres são sintetizados aqui, sem arquivo de terceiros.
+// Gera o áudio do metrônomo (PCM float32, estéreo intercalado), um tempo por
+// vez. Quem marca o tempo é a placa de som, que consome as amostras na taxa
+// exata; um clique agendado por Timer do Dart oscilaria dezenas de ms
+// (DECISOES ME1). Os timbres são sintetizados aqui, sem arquivo de terceiros.
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -23,28 +23,50 @@ class GeradorCompasso {
   /// Amostras (por canal) entre um tempo e o seguinte nesse andamento.
   double amostrasPorTempo(int bpm) => taxa * 60 / bpm;
 
-  /// Duração exata do compasso, a mesma que o áudio gerado ocupa.
-  Duration duracaoDoCompasso(int bpm, int tempos) =>
-      Duration(microseconds: (_tamanhoDoCompasso(bpm, tempos) * Duration.microsecondsPerSecond / taxa).round());
-
+  /// O compasso inteiro: os tempos em sequência, cada um começando no quadro
+  /// arredondado da sua posição exata (sem acumular erro de arredondamento).
   Float32List gerar(ConfiguracaoMetronomo configuracao, {required int bpm, bool mudo = false}) {
-    final tamanho = _tamanhoDoCompasso(bpm, configuracao.temposPorCompasso);
-    final saida = Float32List(tamanho * canaisDeSaida);
-    if (mudo) return saida;
     final porTempo = amostrasPorTempo(bpm);
-    final porClique = porTempo / configuracao.subdivisao.cliquesPorTempo;
-    for (var tempo = 0; tempo < configuracao.temposPorCompasso; tempo++) {
-      for (var sub = 0; sub < configuracao.subdivisao.cliquesPorTempo; sub++) {
-        final ganho = _ganho(configuracao, configuracao.tempos[tempo], sub);
-        if (ganho == 0) continue;
-        final inicio = (tempo * porTempo + sub * porClique).round();
-        _somar(saida, _clique(configuracao.som, acento: sub == 0 && configuracao.tempos[tempo] == TipoTempo.acento), inicio, ganho);
-      }
+    final partes = [
+      for (var tempo = 0; tempo < configuracao.temposPorCompasso; tempo++)
+        gerarTempo(
+          configuracao,
+          indice: tempo,
+          bpm: bpm,
+          quadros: ((tempo + 1) * porTempo).round() - (tempo * porTempo).round(),
+          mudo: mudo,
+        ),
+    ];
+    final saida = Float32List(partes.fold(0, (total, parte) => total + parte.length));
+    var posicao = 0;
+    for (final parte in partes) {
+      saida.setAll(posicao, parte);
+      posicao += parte.length;
     }
     return saida;
   }
 
-  int _tamanhoDoCompasso(int bpm, int tempos) => (tempos * amostrasPorTempo(bpm)).round();
+  /// UM tempo do compasso com [quadros] quadros: a unidade que o tocador
+  /// entrega à placa de som, para mudança de andamento valer no tempo seguinte.
+  Float32List gerarTempo(
+    ConfiguracaoMetronomo configuracao, {
+    required int indice,
+    required int bpm,
+    required int quadros,
+    bool mudo = false,
+  }) {
+    final saida = Float32List(quadros * canaisDeSaida);
+    if (mudo) return saida;
+    final tipo = configuracao.tempos[indice];
+    final porClique = amostrasPorTempo(bpm) / configuracao.subdivisao.cliquesPorTempo;
+    for (var sub = 0; sub < configuracao.subdivisao.cliquesPorTempo; sub++) {
+      final ganho = _ganho(configuracao, tipo, sub);
+      if (ganho == 0) continue;
+      final clique = _clique(configuracao.som, acento: sub == 0 && tipo == TipoTempo.acento);
+      _somar(saida, clique, (sub * porClique).round(), ganho);
+    }
+    return saida;
+  }
 
   /// Tempo mudo cala só o clique do tempo; a subdivisão dele continua soando.
   double _ganho(ConfiguracaoMetronomo configuracao, TipoTempo tipo, int sub) {
