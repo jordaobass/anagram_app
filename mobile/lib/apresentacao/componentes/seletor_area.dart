@@ -64,9 +64,9 @@ class SeletorArea extends ConsumerWidget {
       value: biblioteca.areaSelecionada,
       isExpanded: true,
       selectedItemBuilder: (_) => [
-        for (final area in areas) Align(alignment: Alignment.centerLeft, child: _nome(l, area)),
+        for (final area in areas) Align(alignment: AlignmentDirectional.centerStart, child: _nome(l, area)),
         if (comFabrica)
-          Align(alignment: Alignment.centerLeft, child: Text(l.fbAreaFabrica, maxLines: 1, overflow: TextOverflow.ellipsis)),
+          Align(alignment: AlignmentDirectional.centerStart, child: Text(l.fbAreaFabrica, maxLines: 1, overflow: TextOverflow.ellipsis)),
       ],
       items: _itens(l, context.cores, biblioteca, comFabrica: comFabrica),
       onChanged: habilitado ? (id) => _trocar(context, ref, id) : null,

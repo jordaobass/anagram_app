@@ -183,6 +183,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const ValueKey('abrir-sobre')), 200,
         scrollable: find.byType(Scrollable).first);
+    // o rolar para assim que a borda aparece; o toque vai no centro
+    await tester.ensureVisible(find.byKey(const ValueKey('abrir-sobre')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('abrir-sobre')));
     await tester.pumpAndSettle();
     await foto(tester, '14-sobre-diagnostico');

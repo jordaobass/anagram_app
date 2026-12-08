@@ -6,6 +6,7 @@ import 'package:anagram_app/nucleo/afinador/entrada_de_audio.dart';
 import 'package:anagram_app/nucleo/metronomo/saida_de_audio.dart';
 import 'package:anagram_app/aplicacao/arte/indice_miniaturas.dart';
 import 'package:anagram_app/aplicacao/idioma.dart';
+import 'package:anagram_app/apresentacao/app_anagram.dart';
 import 'package:anagram_app/aplicacao/tema.dart';
 import 'package:anagram_app/nucleo/modelo/presets_fabrica.dart';
 import 'package:anagram_app/plataforma/servidor_mcp.dart';
@@ -57,7 +58,8 @@ Future<void> montarApp(WidgetTester tester,
     ConsultaAcessoEntrada? pedidoAcessoEntradaMac,
     SaidaDeAudio? saidaDeAudio,
     EntradaDeAudio? entradaDeAudio,
-    Duration latencia = latenciaNasCapturas}) async {
+    Duration latencia = latenciaNasCapturas,
+    Widget raiz = const AppAnagram()}) async {
   tester.view.physicalSize = tamanho * densidade;
   tester.view.devicePixelRatio = densidade;
   addTearDown(tester.view.reset);
@@ -80,7 +82,8 @@ Future<void> montarApp(WidgetTester tester,
       preferenciasConexao: preferenciasConexao,
       acessoEntradaMac: acessoEntradaMac,
       pedidoAcessoEntradaMac: pedidoAcessoEntradaMac,
-      latencia: latencia));
+      latencia: latencia,
+      raiz: raiz));
   await tester.pumpAndSettle();
 }
 
@@ -93,7 +96,9 @@ Future<ProviderContainer> abrirDemonstracao(WidgetTester tester,
     PresetsDeFabrica? fabrica,
     SaidaDeAudio? saidaDeAudio,
     EntradaDeAudio? entradaDeAudio,
-    EscolhaTema tema = EscolhaTema.escuro}) async {
+    EscolhaTema tema = EscolhaTema.escuro,
+    IdiomaApp idioma = IdiomaApp.portugues,
+    Widget raiz = const AppAnagram()}) async {
   await montarApp(tester,
       tamanho: tamanho,
       densidade: densidade,
@@ -102,7 +107,9 @@ Future<ProviderContainer> abrirDemonstracao(WidgetTester tester,
       fabrica: fabrica,
       saidaDeAudio: saidaDeAudio,
       entradaDeAudio: entradaDeAudio,
-      tema: tema);
+      tema: tema,
+      idioma: idioma,
+      raiz: raiz);
   return entrarNaDemonstracao(tester);
 }
 

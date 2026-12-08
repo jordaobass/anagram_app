@@ -1,5 +1,5 @@
-// Escolha do idioma: as pílulas na tela Sobre e um menu compacto (globo) na
-// tela de conectar, para dar para trocar antes mesmo de entrar. "Sistema"
+// Escolha do idioma: uma lista nas Configurações e um menu compacto (globo)
+// na tela de conectar, para dar para trocar antes mesmo de entrar. "Sistema"
 // segue o idioma do aparelho; os outros fixam um. Cada nome aparece no próprio
 // idioma, para quem caiu num idioma que não lê conseguir voltar.
 import 'package:flutter/material.dart';
@@ -18,27 +18,41 @@ const _nomes = {
   IdiomaApp.russo: 'Русский',
 };
 
+/// O idioma nas Configurações: o atual num botão que abre a lista inteira.
+/// Eram pílulas, uma por idioma; com dezenas de idiomas viram uma parede que
+/// empurra o resto da tela para baixo. Seletor em lista da contribuição de
+/// strzempa (PR #47, DECISOES I7).
 class SeletorIdioma extends ConsumerWidget {
   const SeletorIdioma({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final escolhido = ref.watch(idiomaProvider);
-    final controlador = ref.read(idiomaProvider.notifier);
-    return Wrap(spacing: Espacos.xs, runSpacing: Espacos.xs, children: [
-      _opcao('sistema', AppLocalizations.of(context).idiomaDoSistema,
-          selecionado: escolhido == null, aoTocar: () => controlador.escolher(null)),
-      for (final MapEntry(key: idioma, value: nome) in _nomes.entries)
-        _opcao(idioma.codigo, nome, selecionado: escolhido == idioma, aoTocar: () => controlador.escolher(idioma)),
-    ]);
+    final l = AppLocalizations.of(context);
+    return PopupMenuButton<String>(
+      key: const ValueKey('seletor-idioma'),
+      tooltip: l.idioma,
+      initialValue: escolhido?.codigo ?? _sistema,
+      onSelected: (codigo) => ref.read(idiomaProvider.notifier).escolher(IdiomaApp.doCodigo(codigo)),
+      itemBuilder: (_) => [
+        _item(_sistema, l.idiomaDoSistema),
+        for (final MapEntry(key: idioma, value: nome) in _nomes.entries) _item(idioma.codigo, nome),
+      ],
+      child: InputDecorator(
+        decoration: const InputDecoration(
+          border: OutlineInputBorder(),
+          isDense: true,
+          suffixIcon: Icon(Icons.arrow_drop_down),
+        ),
+        child: Text(escolhido == null ? l.idiomaDoSistema : _nomes[escolhido]!),
+      ),
+    );
   }
 
-  Widget _opcao(String chave, String rotulo, {required bool selecionado, required VoidCallback aoTocar}) => ChoiceChip(
-        key: ValueKey('idioma-$chave'),
-        label: Text(rotulo),
-        selected: selecionado,
-        onSelected: (_) => aoTocar(),
-      );
+  static const _sistema = 'sistema';
+
+  static PopupMenuItem<String> _item(String codigo, String nome) =>
+      PopupMenuItem(key: ValueKey('idioma-$codigo'), value: codigo, height: alturaItemDeMenu, child: Text(nome));
 }
 
 /// Globo com o idioma atual; abre a mesma lista das pílulas.

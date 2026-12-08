@@ -142,8 +142,13 @@ class _BotaoGiratorioState extends State<BotaoGiratorio> {
     return KeyEventResult.handled;
   }
 
+  /// Knob e fader como no aparelho, também em idioma RTL (DECISOES I7): o
+  /// arco cresce no sentido do relógio e o fader da esquerda para a direita.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      Directionality(textDirection: TextDirection.ltr, child: Builder(builder: _comSemantica));
+
+  Widget _comSemantica(BuildContext context) {
     final p = widget.parametro;
     final l = AppLocalizations.of(context);
     final texto = l.valorDe(p, p.valorDe(_fracao));

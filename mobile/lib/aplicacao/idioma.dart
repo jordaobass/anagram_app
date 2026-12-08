@@ -18,9 +18,17 @@ enum IdiomaApp {
 
   static IdiomaApp? doCodigo(String? codigo) => values.where((i) => i.codigo == codigo).firstOrNull;
 
-  /// O do sistema, se for um dos cinco; qualquer outro cai no inglês.
-  static IdiomaApp doSistema(String codigoSistema) =>
-      doCodigo(codigoSistema.toLowerCase().split(RegExp('[-_]')).first) ?? ingles;
+  /// O do sistema, se o app o tiver; qualquer outro cai no inglês. Alguns
+  /// sistemas ainda mandam códigos antigos: "no"/"nn" viram o norueguês
+  /// bokmål, "iw" o hebraico e "in" o indonésio, para quando esses idiomas
+  /// entrarem (contribuição de strzempa, PR #47).
+  static IdiomaApp doSistema(String codigoSistema) {
+    final codigo = codigoSistema.toLowerCase().split(RegExp('[-_]')).first;
+    return doCodigo(codigosAntigos[codigo] ?? codigo) ?? ingles;
+  }
+
+  /// Código antigo ou genérico → código que o app usa.
+  static const codigosAntigos = {'no': 'nb', 'nn': 'nb', 'iw': 'he', 'in': 'id'};
 }
 
 final preferenciasIdiomaProvider = Provider<PreferenciasIdioma>((ref) => PreferenciasIdiomaLocais());

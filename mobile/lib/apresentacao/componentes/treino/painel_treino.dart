@@ -51,7 +51,7 @@ class _Cabecalho extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Espacos.l, Espacos.s, Espacos.xs, Espacos.m),
+      padding: const EdgeInsetsDirectional.fromSTEB(Espacos.l, Espacos.s, Espacos.xs, Espacos.m),
       child: Row(children: [
         Expanded(
           child: comAfinador

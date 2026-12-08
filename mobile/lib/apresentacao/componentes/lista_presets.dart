@@ -162,7 +162,7 @@ class _Banco extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: Medidas.alvoMinimo),
           padding: const EdgeInsets.symmetric(horizontal: Espacos.m),
           decoration: BoxDecoration(
-            border: Border(left: BorderSide(color: ativo ? context.cores.tallyTinta : Colors.transparent, width: Medidas.contornoSelecao)),
+            border: BorderDirectional(start: BorderSide(color: ativo ? context.cores.tallyTinta : Colors.transparent, width: Medidas.contornoSelecao)),
           ),
           child: _conteudo(AppLocalizations.of(context), Theme.of(context).textTheme, context.cores, slot, ativo: ativo),
         ),

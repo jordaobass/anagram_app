@@ -178,28 +178,49 @@ class _Fita extends StatelessWidget {
     final medidas = MedidasDoTopo.daPlataforma;
     return FitaGaffer(
       medidas: medidas,
-      child: Row(children: [
-        Expanded(
-          child: Text(nome,
-              maxLines: linhas,
-              overflow: TextOverflow.ellipsis,
-              style: Tipos.nomePreset.copyWith(fontSize: medidas.nomePreset, color: context.cores.tintaMarcador)),
-        ),
-        // tocar a fita renomeia: o lápis diz isso sem competir com o nome
-        Tooltip(
-          message: AppLocalizations.of(context).uiRenomear,
-          child: Icon(Icons.edit_outlined, size: Medidas.iconeLapis, color: context.cores.aluminio),
-        ),
-        if (naoSalvo) ...[
-          const SizedBox(width: Espacos.s),
-          Container(
-            key: const ValueKey('selo-nao-salvo'),
-            padding: const EdgeInsets.symmetric(horizontal: Espacos.s, vertical: Espacos.xxs),
-            color: context.cores.fitaAlerta,
-            child: Text(AppLocalizations.of(context).naoSalvo, style: tema.labelMedium?.copyWith(color: context.cores.sobreAlerta)),
+      child: LayoutBuilder(
+        builder: (context, limites) => Row(children: [
+          Expanded(
+            child: Text(nome,
+                maxLines: linhas,
+                overflow: TextOverflow.ellipsis,
+                style: Tipos.nomePreset.copyWith(fontSize: medidas.nomePreset, color: context.cores.tintaMarcador)),
           ),
-        ],
-      ]),
+          // tocar a fita renomeia: o lápis diz isso sem competir com o nome
+          Tooltip(
+            message: AppLocalizations.of(context).uiRenomear,
+            child: Icon(Icons.edit_outlined, size: Medidas.iconeLapis, color: context.cores.aluminio),
+          ),
+          if (naoSalvo) ...[
+            const SizedBox(width: Espacos.s),
+            _SeloNaoSalvo(larguraMaxima: limites.maxWidth * Medidas.fracaoMaximaSeloNaoSalvo, estilo: tema.labelMedium),
+          ],
+        ]),
+      ),
     );
   }
+}
+
+/// O selo fica no fim da fita e quem encolhe é o nome (que já corta com
+/// reticências). Só numa fita estreita com palavra longa ("NICHT
+/// GESPEICHERT" na janela mínima) o selo diminui a letra, sem estourar.
+class _SeloNaoSalvo extends StatelessWidget {
+  const _SeloNaoSalvo({required this.larguraMaxima, required this.estilo});
+
+  final double larguraMaxima;
+  final TextStyle? estilo;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: larguraMaxima),
+        child: Container(
+          key: const ValueKey('selo-nao-salvo'),
+          padding: const EdgeInsets.symmetric(horizontal: Espacos.s, vertical: Espacos.xxs),
+          color: context.cores.fitaAlerta,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(AppLocalizations.of(context).naoSalvo, style: estilo?.copyWith(color: context.cores.sobreAlerta)),
+          ),
+        ),
+      );
 }

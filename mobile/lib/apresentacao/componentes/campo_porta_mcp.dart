@@ -62,7 +62,7 @@ class _EstadoCampoPorta extends State<CampoPortaMcp> {
       if (_invalida)
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.only(top: Espacos.m, left: Espacos.s),
+            padding: const EdgeInsetsDirectional.only(top: Espacos.m, start: Espacos.s),
             child: Text(l.mcpPortaInvalida, style: TextStyle(color: context.cores.erro)),
           ),
         ),
