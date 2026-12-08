@@ -201,8 +201,9 @@ class SoltarControle extends FerramentaMcp {
 /// O nome aparado, ou a recusa com o motivo (o mesmo do diálogo da tela).
 String nomeValido(String nome) {
   final limpo = nome.trim();
-  if (limpo.length > tamanhoMaximoNome) {
-    throw const RecusaFerramenta('Names can have at most $tamanhoMaximoNome characters.');
+  if (!nomeCabeNaPedaleira(limpo)) {
+    throw const RecusaFerramenta('Names can have at most $tamanhoMaximoNome bytes in UTF-8 '
+        '($tamanhoMaximoNome plain ASCII letters; accented or non-Latin letters take 2-4 bytes each).');
   }
   return switch (motivoNomeInvalido(limpo)) {
     null => limpo,

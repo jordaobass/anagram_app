@@ -45,6 +45,7 @@
   "exportacaoFalhou": "No se pudo guardar el archivo.",
   "nomeVazio": "El nombre no puede quedar vacío.",
   "nomeComMarcador": "El nombre no puede contener \"{marcador}\".",
+  "nomeForaDoAscii": "La pantalla de la pedalera puede no mostrar algún carácter de este nombre (tildes u otro alfabeto).",
   "familiaDrive": "Drive",
   "familiaDinamica": "Dinámica",
   "familiaEq": "EQ",

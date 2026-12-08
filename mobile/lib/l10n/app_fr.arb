@@ -45,6 +45,7 @@
   "exportacaoFalhou": "Impossible d’enregistrer le fichier.",
   "nomeVazio": "Le nom ne peut pas être vide.",
   "nomeComMarcador": "Le nom ne peut pas contenir « {marcador} ».",
+  "nomeForaDoAscii": "L’écran de la pédale peut ne pas afficher certains caractères de ce nom (accents ou autre alphabet).",
   "familiaDrive": "Drive",
   "familiaDinamica": "Dynamique",
   "familiaEq": "EQ",

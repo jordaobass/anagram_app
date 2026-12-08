@@ -134,6 +134,10 @@
       }
     }
   },
+  "nomeForaDoAscii": "O visor da pedaleira pode não mostrar algum caractere deste nome (acento ou outro alfabeto).",
+  "@nomeForaDoAscii": {
+    "description": "Aviso (não bloqueia) ao digitar nome de preset ou controle com letra fora do ASCII: o visor da Anagram pode não desenhá-la (DECISOES I8)."
+  },
   "familiaDrive": "Drive",
   "familiaDinamica": "Dinâmica",
   "familiaEq": "EQ",

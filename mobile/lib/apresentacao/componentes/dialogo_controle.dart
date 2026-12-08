@@ -13,6 +13,7 @@ import '../tema/tokens.dart';
 import '../textos.dart';
 import 'alvo_do_controle.dart';
 import 'atribuir_do_bloco.dart';
+import 'limite_nome_pedaleira.dart';
 import 'linha_alvo_controle.dart';
 
 Future<void> abrirEdicaoControle(BuildContext context, WidgetRef ref, IdControle id) =>
@@ -113,11 +114,13 @@ class _EstadoDialogoControle extends ConsumerState<DialogoControle> {
     return TextField(
       key: const ValueKey('campo-nome-controle'),
       controller: _campo,
-      maxLength: tamanhoMaximoNome,
+      inputFormatters: const [LimiteBytesDoNome()],
       decoration: InputDecoration(
         labelText: l.ctlNome,
         errorText: motivo == null ? null : l.nomeInvalido(motivo),
-        helperText: longo ? l.ctlNomeLongo(ControlePedaleira.maiorNomeConhecido) : null,
+        helperText: avisoDoNome(l, _campo.text, outro: longo ? l.ctlNomeLongo(ControlePedaleira.maiorNomeConhecido) : null),
+        helperMaxLines: 3,
+        counterText: contadorDoNome(_campo.text),
       ),
       onChanged: (_) => setState(() => _motivo = null),
       onSubmitted: (_) => _aplicarNome(),

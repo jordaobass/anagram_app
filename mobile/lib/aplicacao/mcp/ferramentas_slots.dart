@@ -27,7 +27,8 @@ class Renomear extends FerramentaMcp {
 
   @override
   String get descricao => 'Rename the open preset or, with "control", the short display name of an assigned '
-      'hardware control (foot1-foot3, pot1-pot6, exp). Up to $tamanhoMaximoNome characters; shown immediately, '
+      'hardware control (foot1-foot3, pot1-pot6, exp). Up to $tamanhoMaximoNome bytes in UTF-8 (plain ASCII letters '
+      'are 1 byte; the pedal display may not show other characters, so prefer ASCII); shown immediately, '
       'saved only with save_preset. Scene names cannot be changed by the app.';
 
   @override
@@ -42,15 +43,20 @@ class Renomear extends FerramentaMcp {
     final documento = sessao.presetAberto();
     if (argumentos['control'] == null) {
       await sessao.mudar('name: $nome', () => sessao.editor.renomear(nome));
-      return ResultadoFerramenta.dados({'preset': sessao.presetAberto().nome});
+      return ResultadoFerramenta.dados({'preset': sessao.presetAberto().nome, ..._avisoDoNome(nome)});
     }
     final id = controlePedido(argumentos);
     if (documento.controles[id] == null) {
       throw RecusaFerramenta('${nomeDoControle(id)} is free; assign it with assign_control first.');
     }
     await sessao.mudar('${nomeDoControle(id).toUpperCase()}: $nome', () => sessao.editor.renomearControle(id, nome));
-    return ResultadoFerramenta.dados(descreverControle(sessao, sessao.presetAberto(), id));
+    return ResultadoFerramenta.dados({...descreverControle(sessao, sessao.presetAberto(), id), ..._avisoDoNome(nome)});
   }
+
+  /// Não impede: só diz à IA o que a tela diz à pessoa (DECISOES I8).
+  static Map<String, String> _avisoDoNome(String nome) => nomeForaDoAscii(nome)
+      ? {'warning': 'The name has non-ASCII characters; the pedal display may not show them. Tell the player.'}
+      : const {};
 }
 
 /// O slot e a área dos argumentos; sem área, a que a lista de presets mostra.
@@ -182,7 +188,7 @@ class AbrirSlot extends FerramentaMcp {
         ..._esquemaSlot(),
         'discard_edits': {'type': 'boolean', 'description': 'true = drop the unsaved edits of the open preset.'},
         'new_preset_name': texto('Name of the new preset when the slot is empty (default: "New preset" in the '
-            'app language). Max $tamanhoMaximoNome characters.'),
+            'app language). Max $tamanhoMaximoNome bytes in UTF-8.'),
       }, obrigatorias: const ['slot']);
 
   @override
@@ -209,8 +215,9 @@ class AbrirSlot extends FerramentaMcp {
   String _nomeDoPresetNovo(Map<String, dynamic> argumentos) {
     final pedido = argumentos['new_preset_name'];
     if (pedido == null) return sessao.nomeDePresetNovo();
-    if (pedido is! String || motivoNomeInvalido(pedido) != null || pedido.trim().length > tamanhoMaximoNome) {
-      throw const RecusaFerramenta('"new_preset_name" must be 1-$tamanhoMaximoNome characters, without "DSTART" or "DEND".');
+    if (pedido is! String || motivoNomeInvalido(pedido) != null || !nomeCabeNaPedaleira(pedido)) {
+      throw const RecusaFerramenta(
+          '"new_preset_name" must be 1-$tamanhoMaximoNome bytes in UTF-8, without "DSTART" or "DEND".');
     }
     return pedido.trim();
   }

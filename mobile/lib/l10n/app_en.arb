@@ -45,6 +45,7 @@
   "exportacaoFalhou": "Couldn't save the file.",
   "nomeVazio": "The name can't be empty.",
   "nomeComMarcador": "The name can't contain \"{marcador}\".",
+  "nomeForaDoAscii": "The pedal's display may not show some characters of this name (accents or other alphabets).",
   "familiaDrive": "Drive",
   "familiaDinamica": "Dynamics",
   "familiaEq": "EQ",

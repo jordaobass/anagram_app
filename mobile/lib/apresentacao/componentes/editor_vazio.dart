@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../aplicacao/estado/controlador_editor.dart';
+import '../../aplicacao/idioma.dart';
 import '../tema/tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../textos.dart';
@@ -31,18 +32,23 @@ class EditorVazio extends ConsumerWidget {
             const SizedBox(height: Espacos.s),
             Text(texto, style: tema.bodyMedium),
             const SizedBox(height: Espacos.l),
-            _botoes(ref, l, slotVazio: slot != null),
+            _botoes(ref, l, _idiomaDaTela(context), slotVazio: slot != null),
           ]),
         ),
       ),
     );
   }
 
-  Widget _botoes(WidgetRef ref, AppLocalizations l, {required bool slotVazio}) => Wrap(spacing: Espacos.s, runSpacing: Espacos.s, children: [
+  static IdiomaApp _idiomaDaTela(BuildContext context) =>
+      IdiomaApp.doCodigo(Localizations.localeOf(context).languageCode) ?? IdiomaApp.ingles;
+
+  Widget _botoes(WidgetRef ref, AppLocalizations l, IdiomaApp idioma, {required bool slotVazio}) =>
+      Wrap(spacing: Espacos.s, runSpacing: Espacos.s, children: [
         if (slotVazio)
           FilledButton(
             key: const ValueKey('botao-novo-preset'),
-            onPressed: () => ref.read(editorProvider.notifier).novoPresetNoSlot(l.cdNovoPreset),
+            // o nome vai gravado na pedaleira (DECISOES I8)
+            onPressed: () => ref.read(editorProvider.notifier).novoPresetNoSlot(idioma.nomeDePresetNovo(l.cdNovoPreset)),
             child: Text(l.criarPresetAqui),
           ),
         if (aoAbrirLista != null) OutlinedButton(onPressed: aoAbrirLista, child: Text(l.verPresets)),

@@ -183,6 +183,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get nomeForaDoAscii =>
+      'La pantalla de la pedalera puede no mostrar algún carácter de este nombre (tildes u otro alfabeto).';
+
+  @override
   String get familiaDrive => 'Drive';
 
   @override

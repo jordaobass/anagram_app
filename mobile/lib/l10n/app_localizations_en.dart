@@ -181,6 +181,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get nomeForaDoAscii =>
+      'The pedal\'s display may not show some characters of this name (accents or other alphabets).';
+
+  @override
   String get familiaDrive => 'Drive';
 
   @override

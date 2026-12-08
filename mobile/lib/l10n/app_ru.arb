@@ -45,6 +45,7 @@
   "exportacaoFalhou": "Не удалось сохранить файл.",
   "nomeVazio": "Имя не может быть пустым.",
   "nomeComMarcador": "В имени не может быть «{marcador}».",
+  "nomeForaDoAscii": "Экран педали может не показать некоторые символы этого имени (кириллицу, буквы с диакритикой).",
   "familiaDrive": "Перегруз",
   "familiaDinamica": "Динамика",
   "familiaEq": "EQ",

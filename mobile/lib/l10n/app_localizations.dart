@@ -374,6 +374,12 @@ abstract class AppLocalizations {
   /// **'O nome não pode conter \"{marcador}\".'**
   String nomeComMarcador(String marcador);
 
+  /// Aviso (não bloqueia) ao digitar nome de preset ou controle com letra fora do ASCII: o visor da Anagram pode não desenhá-la (DECISOES I8).
+  ///
+  /// In pt, this message translates to:
+  /// **'O visor da pedaleira pode não mostrar algum caractere deste nome (acento ou outro alfabeto).'**
+  String get nomeForaDoAscii;
+
   /// No description provided for @familiaDrive.
   ///
   /// In pt, this message translates to:
