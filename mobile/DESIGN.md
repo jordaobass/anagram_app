@@ -453,7 +453,8 @@ Este bloco vale por cima de qualquer frase anterior deste arquivo que diga o con
 - **Área de presets:** o campo mostra só o nome que a pessoa deu; a área ativa na pedaleira é marcada ao
   lado com o LED `led-ligado` e o rótulo ATIVA, nunca colada no nome.
 - **Versão do app:** na tela Sobre, com "· arte da pedaleira" quando o build traz a arte, e sob o item Sobre das Configurações ("App v0.2.0"); fora da barra de cima (pedido do dono, DECISOES BS1, que substitui a UI11).
-- **Idioma:** pílulas no topo da tela Sobre e um menu compacto (globo + idioma atual) na tela de conectar.
+- **Idioma:** um botão com o idioma atual no topo das Configurações, que abre a lista (cada nome no próprio idioma), e um menu compacto (globo + idioma atual) na tela de conectar (DECISOES I7).
+- **Direita para a esquerda:** num idioma RTL a tela espelha (alinhamentos, margens e bordas são de início/fim, nunca de esquerda/direita fixas); a cadeia de blocos, o painel de parâmetros, os knobs, a régua e as cordas do afinador e os tempos do compasso ficam sempre da esquerda para a direita (DECISOES I7).
 - **Sem USB na plataforma** (iPhone/iPad, navegador sem WebHID): título "Modo demonstração", uma frase,
   ABRIR DEMONSTRAÇÃO como botão primário e "POR QUÊ?" com a explicação inteira.
 <!-- /produto-arte-acoes -->
