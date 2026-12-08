@@ -16,15 +16,57 @@ import '../estado/controlador_organizar.dart';
 import 'avisos_mcp.dart';
 import 'sessao_mcp.dart';
 
-/// Os nomes gravados de cada slot da área que a lista mostra (vazio = ausente).
-Future<Map<SlotPreset, String>> _ocupados(Ref ref) async {
+/// A área que a lista mostrava ao perguntar e o que estava gravado nela.
+/// A pessoa confirma ESTA foto: se a tela ou a pedaleira mudarem durante o
+/// diálogo, o lote confirmado já não é o que vai acontecer.
+class _Foto {
+  const _Foto(this.area, this.ocupados);
+
+  final String? area;
+  final Map<SlotPreset, ResumoSlot> ocupados;
+
+  Map<SlotPreset, String> get nomes => {for (final e in ocupados.entries) e.key: e.value.nome};
+}
+
+/// O que está gravado em cada slot da área que a lista mostra agora.
+Future<_Foto> _fotografar(Ref ref) async {
   final repositorio = ref.read(conexaoProvider.notifier).repositorio;
   if (repositorio == null) throw const RecusaFerramenta('The pedal is not connected.');
   final area = ref.read(bibliotecaProvider).areaSelecionada;
   return switch (await repositorio.listarSlots(area: area)) {
-    Sucesso(:final valor) => {for (final r in valor) r.slot: r.nome},
+    Sucesso(:final valor) => _Foto(area, {for (final r in valor) r.slot: r}),
     Falha(:final erro) => throw RecusaFerramenta('Listing the slots failed: ${erro.mensagem}'),
   };
+}
+
+/// Depois do "sim": a mesma área na tela e os mesmos presets nos [envolvidos].
+/// Qualquer diferença recusa o lote inteiro antes da primeira escrita.
+Future<void> _exigirSemMudanca(SessaoMcp sessao, Ref ref, _Foto foto, Iterable<SlotPreset> envolvidos) async {
+  _exigirPodeOrganizar(sessao, ref, envolvidos);
+  _exigirMesmaArea(ref, foto, const []);
+  final agora = await _fotografar(ref);
+  final mudaram = {
+    for (final slot in envolvidos)
+      if (agora.ocupados[slot]?.id != foto.ocupados[slot]?.id ||
+          agora.ocupados[slot]?.nome != foto.ocupados[slot]?.nome)
+        slot.rotulo,
+  };
+  if (mudaram.isNotEmpty) {
+    throw RecusaFerramenta(
+      '${mudaram.join(', ')} changed while the player was confirming; nothing was written. '
+      'Call list_slots and ask again.',
+    );
+  }
+}
+
+/// A pessoa pode trocar de área também no meio do lote: cada escrita confere.
+void _exigirMesmaArea(Ref ref, _Foto foto, List<String> feitos) {
+  if (ref.read(bibliotecaProvider).areaSelecionada == foto.area) return;
+  throw RecusaFerramenta(
+    'The area shown in the app changed while the player was confirming; '
+    '${feitos.isEmpty ? 'nothing was written' : 'stopped after: ${feitos.join(', ')}'}. '
+    'Call list_slots and ask again.',
+  );
 }
 
 SlotPreset _slot(Object? rotulo) {
@@ -98,7 +140,8 @@ class LimparSlots extends FerramentaMcp {
     if (pedidos is! List || pedidos.isEmpty) throw const RecusaFerramenta('"slots" must list at least one slot.');
     final slots = {for (final p in pedidos) _slot(p)}.toList()..sort((a, b) => a.numero.compareTo(b.numero));
     _exigirPodeOrganizar(sessao, _ref, slots);
-    final nomes = await _ocupados(_ref);
+    final foto = await _fotografar(_ref);
+    final nomes = foto.nomes;
     final vazios = [
       for (final s in slots)
         if (!nomes.containsKey(s)) s.rotulo,
@@ -107,8 +150,10 @@ class LimparSlots extends FerramentaMcp {
 
     final recusa = await _perguntar(_ref, TipoOrganizar.limpar, [for (final s in slots) '${s.rotulo}  ${nomes[s]}']);
     if (recusa != null) return recusa;
+    await _exigirSemMudanca(sessao, _ref, foto, slots);
     final feitos = <String>[];
     for (final slot in slots) {
+      _exigirMesmaArea(_ref, foto, feitos);
       if (await _ref.read(acoesDaListaProvider).limpar(slot) case Falha(:final erro)) {
         return ResultadoFerramenta.recusa(
           'Clearing ${slot.rotulo} failed: ${erro.mensagem}. '
@@ -172,7 +217,8 @@ class MoverSlots extends FerramentaMcp {
     _exigirPodeOrganizar(sessao, _ref, movimentos.expand((m) => [m.$1, m.$2]));
 
     // simula a lista para a pergunta mostrar o nome certo em cada passo
-    final nomes = await _ocupados(_ref);
+    final foto = await _fotografar(_ref);
+    final nomes = foto.nomes;
     final linhas = <String>[];
     for (final (de, para) in movimentos) {
       final nome = nomes[de];
@@ -186,9 +232,11 @@ class MoverSlots extends FerramentaMcp {
 
     final recusa = await _perguntar(_ref, TipoOrganizar.mover, linhas);
     if (recusa != null) return recusa;
+    await _exigirSemMudanca(sessao, _ref, foto, movimentos.expand((m) => [m.$1, m.$2]));
     final organizar = _ref.read(organizarProvider.notifier);
     final feitos = <String>[];
     for (final (de, para) in movimentos) {
+      _exigirMesmaArea(_ref, foto, feitos);
       organizar.iniciar(OperacaoPreset.mover, de);
       if (await organizar.concluir(para, confirmado: true) case FalhaAoOrganizar(:final erro)) {
         return ResultadoFerramenta.recusa(

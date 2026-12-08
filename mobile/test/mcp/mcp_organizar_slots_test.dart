@@ -1,11 +1,15 @@
 // A IA arrumando a pedaleira (DECISOES IA9) pelo servidor MCP de verdade, com
 // a pedaleira de demonstração: limpar e mover slots só com a pessoa
 // confirmando a lista inteira uma vez, e nada é escrito antes disso.
+import 'package:anagram_app/aplicacao/estado/acoes_da_lista.dart';
+import 'package:anagram_app/aplicacao/estado/controlador_biblioteca.dart';
 import 'package:anagram_app/aplicacao/mcp/avisos_mcp.dart';
+import 'package:anagram_app/nucleo/modelo/slot_preset.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../apoio/app_com_mcp.dart';
+import '../apoio/esperar_lista.dart';
 
 Future<Map<String, String>> _nomes(String endereco, String token) async {
   final (_, lista) = await ferramenta(endereco, token, 'list_slots');
@@ -21,6 +25,21 @@ List<String> _responder(ProviderContainer container, bool confirmar) {
     pedido.responder(confirmar);
   });
   return vistas;
+}
+
+/// Enquanto o diálogo está aberto, [mexer] muda a pedaleira ou a tela; só
+/// depois a pessoa confirma o que viu.
+void _mexerAntesDeConfirmar(ProviderContainer container, Future<void> Function() mexer) {
+  container.listen(pedidoOrganizarProvider, (_, pedido) async {
+    if (pedido == null) return;
+    await mexer();
+    pedido.responder(true);
+  });
+}
+
+Future<Map<String, String>> _nomesDaArea(String endereco, String token, String area) async {
+  final (_, lista) = await ferramenta(endereco, token, 'list_slots', {'area': area});
+  return {for (final s in (lista! as Map)['slots'] as List) s['slot'] as String: s['name'] as String};
 }
 
 void main() {
@@ -99,5 +118,59 @@ void main() {
     expect(erro, isTrue);
     expect(motivo, contains('03A is empty'));
     expect(await _nomes(endereco, token), antes, reason: 'recusa antes de perguntar: nada mudou');
+  });
+
+  // A pessoa confirmou o que viu na área de antes: trocar de área com o
+  // diálogo aberto não pode fazer o app apagar o preset de outra área.
+  test('should_write_nothing_when_the_area_changes_while_the_player_is_confirming', () async {
+    final (container, endereco, token) = await appComMcp();
+    await esperarLista(container);
+    final padrao = await _nomesDaArea(endereco, token, 'user');
+    final estudo = await _nomesDaArea(endereco, token, 'user-2');
+    expect(estudo['01A'], isNotNull, reason: 'a outra área também tem preset em 01A');
+    _mexerAntesDeConfirmar(container, () async {
+      await container.read(bibliotecaProvider.notifier).selecionarArea('user-2');
+      await esperarLista(container);
+    });
+
+    final (erroLimpar, motivo) = await ferramenta(endereco, token, 'clear_slot', {
+      'slots': ['01A'],
+    });
+    // de volta à área de antes, para o mover também começar nela
+    await container.read(bibliotecaProvider.notifier).selecionarArea('user');
+    await esperarLista(container);
+    final (erroMover, _) = await ferramenta(endereco, token, 'move_slot', {
+      'moves': [
+        {'from': '01A', 'to': '01B'},
+      ],
+    });
+
+    expect(erroLimpar, isTrue, reason: '$motivo');
+    expect(motivo, contains('area'));
+    expect(erroMover, isTrue);
+    expect(await _nomesDaArea(endereco, token, 'user-2'), estudo);
+    expect(await _nomesDaArea(endereco, token, 'user'), padrao);
+  });
+
+  // O diálogo mostra o que estava nos slots ao perguntar; se a lista mudou
+  // (a pessoa limpou um deles na tela), o lote confirmado já não é aquele.
+  test('should_write_nothing_when_a_listed_slot_changes_while_the_player_is_confirming', () async {
+    final (container, endereco, token) = await appComMcp();
+    _mexerAntesDeConfirmar(container, () async {
+      await container.read(acoesDaListaProvider).limpar(SlotPreset.doRotulo('02B'));
+    });
+    final antes = await _nomes(endereco, token);
+
+    final (erro, motivo) = await ferramenta(endereco, token, 'move_slot', {
+      'moves': [
+        {'from': '02A', 'to': '02B'},
+      ],
+    });
+
+    expect(erro, isTrue, reason: '$motivo');
+    expect(motivo, contains('02B'));
+    final depois = await _nomes(endereco, token);
+    expect(depois['02A'], antes['02A'], reason: '02A não foi movido para o lugar vazio');
+    expect(depois.keys, isNot(contains('02B')));
   });
 }

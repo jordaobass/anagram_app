@@ -15,13 +15,13 @@ void main() {
     unawaited(
       c
           .read(pedidoOrganizarProvider.notifier)
-          .pedir(TipoOrganizar.mover, ['15A → 14C  PINK FLOYD', '15B → 15A  ROYAL BLOOD'], const Duration(minutes: 1))
+          .pedir(TipoOrganizar.mover, ['15A → 14C  FUZZ DE PALCO', '15B → 15A  LIMPO GROOVE'], const Duration(minutes: 1))
           .then((r) => resposta = r),
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('PINK FLOYD'), findsOneWidget);
-    expect(find.textContaining('ROYAL BLOOD'), findsOneWidget);
+    expect(find.textContaining('FUZZ DE PALCO'), findsOneWidget);
+    expect(find.textContaining('LIMPO GROOVE'), findsOneWidget);
     expect(find.byIcon(Icons.arrow_forward), findsNWidgets(2), reason: 'setas como ícones: a Barlow não as tem');
     expect(resposta, isNull, reason: 'nada antes da pessoa responder');
     await tester.tap(find.byKey(const ValueKey('mcp-confirmar-organizar')));
@@ -37,7 +37,7 @@ void main() {
     unawaited(
       c
           .read(pedidoOrganizarProvider.notifier)
-          .pedir(TipoOrganizar.limpar, ['15C  VICTOR WOOTEN SLAP'], const Duration(minutes: 1))
+          .pedir(TipoOrganizar.limpar, ['15C  SLAP BRILHANTE'], const Duration(minutes: 1))
           .then((r) => resposta = r),
     );
     await tester.pumpAndSettle();

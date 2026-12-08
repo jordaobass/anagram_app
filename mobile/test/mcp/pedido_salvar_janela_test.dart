@@ -1,6 +1,7 @@
 // Pedido de gravação da IA (DECISOES IA8): além do diálogo, o app pede ao
 // sistema para trazer a janela para a frente, porque quem conversa com a IA
-// está noutra janela e o diálogo vencia escondido.
+// está noutra janela e o diálogo vencia escondido. Vale também para limpar e
+// mover slots (IA9).
 import 'dart:async';
 
 import 'package:anagram_app/aplicacao/mcp/avisos_mcp.dart';
@@ -36,6 +37,28 @@ void main() {
 
     expect(chamadas, ['pedirAtencao']);
     expect(find.byKey(const ValueKey('dialogo-pedido-salvar')), findsOneWidget);
+    await _responderAgoraNao(tester);
+  });
+
+  // limpar e mover slots (IA9) também esperam a pessoa noutra janela
+  testWidgets('should_bring_the_window_forward_when_the_ai_asks_to_clear_or_move_slots', (tester) async {
+    final chamadas = <String>[];
+    mensageiro.setMockMethodCallHandler(_canal, (chamada) async {
+      chamadas.add(chamada.method);
+      return null;
+    });
+    final c = await abrirDemonstracao(
+      tester,
+      overrides: [canalJanelaProvider.overrideWithValue(_canal)],
+    );
+
+    unawaited(c
+        .read(pedidoOrganizarProvider.notifier)
+        .pedir(TipoOrganizar.limpar, ['03A  Sujo de Ensaio'], const Duration(minutes: 1)));
+    await tester.pumpAndSettle();
+
+    expect(chamadas, ['pedirAtencao']);
+    expect(find.byKey(const ValueKey('dialogo-pedido-organizar')), findsOneWidget);
     await _responderAgoraNao(tester);
   });
 
