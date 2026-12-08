@@ -600,6 +600,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get idiomaDoSistema => 'Système';
 
   @override
+  String get idiomaTraducaoAutomatica =>
+      'Traduction automatique · aidez à la relire';
+
+  @override
   String get temaSecao => 'Apparence';
 
   @override

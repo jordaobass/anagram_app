@@ -160,6 +160,7 @@
   "diagnosticoPausaTexto": "Сравните 0, 2 и 10 мс и следите за «временем отклика» в верхней панели и в журнале.",
   "idioma": "Язык",
   "idiomaDoSistema": "Системный",
+  "idiomaTraducaoAutomatica": "Машинный перевод · помогите проверить",
   "temaSecao": "Оформление",
   "temaSistema": "Системное",
   "temaEscuro": "Тёмное",

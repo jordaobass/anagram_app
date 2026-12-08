@@ -5,11 +5,19 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_da.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_nb.dart';
+import 'app_localizations_nl.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_ru.dart';
+import 'app_localizations_sv.dart';
 
 // ignore_for_file: type=lint
 
@@ -97,11 +105,19 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('da'),
+    Locale('de'),
     Locale('en'),
     Locale('es'),
     Locale('fr'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ms'),
+    Locale('nb'),
+    Locale('nl'),
     Locale('pt'),
     Locale('ru'),
+    Locale('sv'),
   ];
 
   /// No description provided for @desconectar.
@@ -1063,6 +1079,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Do sistema'**
   String get idiomaDoSistema;
+
+  /// Embaixo do nome de um idioma traduzido por máquina, na lista de idiomas (DECISOES I9).
+  ///
+  /// In pt, this message translates to:
+  /// **'Tradução automática · ajude a revisar'**
+  String get idiomaTraducaoAutomatica;
 
   /// Título da seção de tema nas Configurações
   ///
@@ -3859,8 +3881,21 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'fr', 'pt', 'ru'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'da',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'id',
+    'it',
+    'ms',
+    'nb',
+    'nl',
+    'pt',
+    'ru',
+    'sv',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3869,16 +3904,32 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'da':
+      return AppLocalizationsDa();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'nb':
+      return AppLocalizationsNb();
+    case 'nl':
+      return AppLocalizationsNl();
     case 'pt':
       return AppLocalizationsPt();
     case 'ru':
       return AppLocalizationsRu();
+    case 'sv':
+      return AppLocalizationsSv();
   }
 
   throw FlutterError(

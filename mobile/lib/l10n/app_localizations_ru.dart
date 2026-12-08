@@ -597,6 +597,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get idiomaDoSistema => 'Системный';
 
   @override
+  String get idiomaTraducaoAutomatica =>
+      'Машинный перевод · помогите проверить';
+
+  @override
   String get temaSecao => 'Оформление';
 
   @override

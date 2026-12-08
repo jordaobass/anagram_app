@@ -1,4 +1,6 @@
-# Textos da interface em ARB: português (modelo), inglês, espanhol, francês e russo.
+# Textos da interface em ARB: português (modelo), inglês, espanhol, francês, russo
+# e a primeira onda por máquina (de, it, nl, sv, da, nb, id, ms); a lista está em
+# lib/aplicacao/idioma.dart e o teste de idioma exige todas as frases em todos.
 arb-dir: lib/l10n
 template-arb-file: app_pt.arb
 output-localization-file: app_localizations.dart
