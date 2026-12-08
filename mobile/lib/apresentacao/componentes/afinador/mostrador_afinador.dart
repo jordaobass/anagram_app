@@ -22,11 +22,16 @@ class MostradorAfinador extends ConsumerWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             _Nota(leitura: leitura),
             const SizedBox(height: Espacos.m),
-            MedidorAfinador(cents: leitura?.cents, afinado: leitura?.afinado ?? false),
+            // a régua (grave à esquerda) e as cordas (da mais grave à mais aguda)
+            // leem como num afinador de pedal, também em idioma RTL (DECISOES I7)
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: MedidorAfinador(cents: leitura?.cents, afinado: leitura?.afinado ?? false),
+            ),
             const SizedBox(height: Espacos.m),
             _Frase(leitura: leitura),
             const SizedBox(height: Espacos.l),
-            _Cordas(leitura: leitura),
+            Directionality(textDirection: TextDirection.ltr, child: _Cordas(leitura: leitura)),
           ]),
         ),
       );

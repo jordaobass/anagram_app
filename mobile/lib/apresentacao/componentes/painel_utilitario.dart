@@ -105,7 +105,7 @@ class _CartaoControle extends StatelessWidget {
         ),
         child: Stack(alignment: Alignment.center, children: [
           filho,
-          if (ajuda case final texto?) Positioned(top: 0, right: 0, child: _Ajuda(texto: texto)),
+          if (ajuda case final texto?) PositionedDirectional(top: 0, end: 0, child: _Ajuda(texto: texto)),
         ]),
       );
 }

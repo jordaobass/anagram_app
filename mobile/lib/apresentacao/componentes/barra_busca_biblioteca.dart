@@ -34,7 +34,7 @@ class _BarraBuscaBibliotecaState extends ConsumerState<BarraBuscaBiblioteca> {
     final l = AppLocalizations.of(context);
     final filtro = ref.watch(filtroBibliotecaProvider);
     return Container(
-      padding: const EdgeInsets.fromLTRB(Espacos.s, Espacos.s, Espacos.xs, Espacos.s),
+      padding: const EdgeInsetsDirectional.fromSTEB(Espacos.s, Espacos.s, Espacos.xs, Espacos.s),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: context.cores.filete)),
       ),

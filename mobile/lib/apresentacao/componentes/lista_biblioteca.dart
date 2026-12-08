@@ -142,7 +142,7 @@ class _Cabecalho extends StatelessWidget {
     final tema = Theme.of(context).textTheme;
     return Container(
       key: const ValueKey('cabecalho-biblioteca'),
-      padding: const EdgeInsets.fromLTRB(Espacos.m, Espacos.xs, Espacos.xs, Espacos.s),
+      padding: const EdgeInsetsDirectional.fromSTEB(Espacos.m, Espacos.xs, Espacos.xs, Espacos.s),
       decoration: BoxDecoration(
         color: context.cores.painelElevado,
         border: Border(bottom: BorderSide(color: context.cores.filete)),
@@ -161,7 +161,7 @@ class _Cabecalho extends StatelessWidget {
           ),
           const SizedBox(height: Espacos.xs),
           Padding(
-            padding: const EdgeInsets.only(right: Espacos.s),
+            padding: const EdgeInsetsDirectional.only(end: Espacos.s),
             child: Text(l.bbTexto, style: tema.bodySmall?.copyWith(color: context.cores.textoSecundario)),
           ),
         ],
@@ -193,7 +193,7 @@ class _TituloColecao extends ConsumerWidget {
         onTap: () => ref.read(filtroBibliotecaProvider.notifier).alternarColecao(colecao.nome),
         child: Container(
           constraints: const BoxConstraints(minHeight: Medidas.alvoMinimo),
-          padding: const EdgeInsets.only(left: Espacos.s),
+          padding: const EdgeInsetsDirectional.only(start: Espacos.s),
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: context.cores.filete)),
           ),
@@ -227,7 +227,7 @@ class _TituloBanda extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(Espacos.l, Espacos.m, Espacos.m, Espacos.xs),
+    padding: const EdgeInsetsDirectional.fromSTEB(Espacos.l, Espacos.m, Espacos.m, Espacos.xs),
     decoration: BoxDecoration(
       border: Border(bottom: BorderSide(color: context.cores.filete)),
     ),
@@ -258,10 +258,10 @@ class _LinhaPreset extends StatelessWidget {
         onTap: aoTocar,
         child: Container(
           constraints: const BoxConstraints(minHeight: Medidas.alvoMinimo),
-          padding: const EdgeInsets.only(left: Espacos.m),
+          padding: const EdgeInsetsDirectional.only(start: Espacos.m),
           decoration: BoxDecoration(
-            border: Border(
-              left: BorderSide(
+            border: BorderDirectional(
+              start: BorderSide(
                 color: ativo ? context.cores.tallyTinta : Colors.transparent,
                 width: Medidas.contornoSelecao,
               ),

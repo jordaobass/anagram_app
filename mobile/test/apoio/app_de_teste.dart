@@ -67,6 +67,9 @@ const latenciaNasCapturas = Duration(milliseconds: 42);
 /// nova fica indisponível (como no celular) e nada aparece nas capturas.
 /// [abertura]: onde o app procura a pedaleira sozinho ao abrir; o padrão é
 /// não procurar (como no celular), para nenhum teste conectar sem pedir.
+/// [raiz]: o app montado sob os provedores; o padrão é o do produto. Outra
+/// raiz serve para ver as mesmas telas num idioma que o app ainda não tem
+/// (o teste de direita para a esquerda, DECISOES I7).
 Widget appDeTeste(
         {List<Override> overrides = const [],
         IdiomaApp? idioma = IdiomaApp.portugues,
@@ -86,7 +89,8 @@ Widget appDeTeste(
         ConsultaAcessoEntrada? pedidoAcessoEntradaMac,
         SaidaDeAudio? saidaDeAudio,
         EntradaDeAudio? entradaDeAudio,
-        Duration latencia = latenciaNasCapturas}) =>
+        Duration latencia = latenciaNasCapturas,
+        Widget raiz = const AppAnagram()}) =>
     ProviderScope(
       overrides: [
         ...overrides,
@@ -131,7 +135,7 @@ Widget appDeTeste(
         // escuro, a não ser que o teste peça outro tema
         temaSalvoProvider.overrideWithValue(tema),
       ],
-      child: const AppAnagram(),
+      child: raiz,
     );
 
 /// Guarda a escolha de tema só em memória (o teste não toca no disco).

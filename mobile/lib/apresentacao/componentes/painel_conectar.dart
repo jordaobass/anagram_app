@@ -39,7 +39,7 @@ class PainelConectar extends ConsumerWidget {
             ..._aviso(context, l, conexao),
             ..._acoes(context, ref, l, suporte, conexao),
             const SizedBox(height: Espacos.xl),
-            const Align(alignment: Alignment.centerRight, child: MenuIdioma()),
+            const Align(alignment: AlignmentDirectional.centerEnd, child: MenuIdioma()),
           ]),
         ),
       ),
@@ -58,7 +58,7 @@ class PainelConectar extends ConsumerWidget {
           Text(l.txModoDemonstracaoTitulo, style: tema.titleLarge),
           const SizedBox(height: Espacos.s),
           Text(l.txSemUsbAquiCurto, style: tema.bodyMedium),
-          Align(alignment: Alignment.centerLeft, child: _PorQue(motivo: motivo)),
+          Align(alignment: AlignmentDirectional.centerStart, child: _PorQue(motivo: motivo)),
         ],
     };
   }

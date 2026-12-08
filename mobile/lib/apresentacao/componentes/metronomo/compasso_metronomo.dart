@@ -50,16 +50,21 @@ class CompassoMetronomo extends ConsumerWidget {
       const SizedBox(height: Espacos.m),
       ValueListenableBuilder<PosicaoMetronomo?>(
         valueListenable: metronomo.posicao,
-        builder: (context, posicao, _) => Wrap(spacing: Espacos.xs, runSpacing: Espacos.s, children: [
-          for (final (i, tipo) in configuracao.tempos.indexed)
-            _PontoDoTempo(
-              indice: i,
-              tipo: tipo,
-              soando: posicao?.tempo == i,
-              compassoMudo: posicao?.mudo ?? false,
-              aoTocar: () => metronomo.atualizar((c) => c.alternarTempo(i)),
-            ),
-        ]),
+        // o compasso corre como na partitura, tempo 1 à esquerda, também em
+        // idioma RTL (DECISOES I7)
+        builder: (context, posicao, _) => Directionality(
+          textDirection: TextDirection.ltr,
+          child: Wrap(spacing: Espacos.xs, runSpacing: Espacos.s, children: [
+            for (final (i, tipo) in configuracao.tempos.indexed)
+              _PontoDoTempo(
+                indice: i,
+                tipo: tipo,
+                soando: posicao?.tempo == i,
+                compassoMudo: posicao?.mudo ?? false,
+                aoTocar: () => metronomo.atualizar((c) => c.alternarTempo(i)),
+              ),
+          ]),
+        ),
       ),
     ]);
   }
