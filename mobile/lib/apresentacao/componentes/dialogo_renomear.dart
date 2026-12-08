@@ -7,6 +7,7 @@ import '../../nucleo/modelo/documento_preset.dart';
 import '../../l10n/app_localizations.dart';
 import '../textos.dart';
 import 'dialogo_confirmar.dart';
+import 'limite_nome_pedaleira.dart';
 
 Future<void> renomearPreset(BuildContext context, WidgetRef ref) async {
   final atual = ref.read(editorProvider).atual?.nome ?? '';
@@ -55,8 +56,15 @@ class _EstadoDialogoRenomear extends State<_DialogoRenomear> {
           key: const ValueKey('campo-nome'),
           controller: _campo,
           autofocus: true,
-          maxLength: tamanhoMaximoNome,
-          decoration: InputDecoration(labelText: l.nome, errorText: motivo == null ? null : l.nomeInvalido(motivo)),
+          inputFormatters: const [LimiteBytesDoNome()],
+          decoration: InputDecoration(
+            labelText: l.nome,
+            errorText: motivo == null ? null : l.nomeInvalido(motivo),
+            helperText: avisoDoNome(l, _campo.text),
+            helperMaxLines: 2,
+            counterText: contadorDoNome(_campo.text),
+          ),
+          // redesenha o contador e o aviso a cada letra
           onChanged: (_) => setState(() => _motivo = null),
           onSubmitted: (_) => _confirmar(),
         ),

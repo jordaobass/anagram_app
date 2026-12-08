@@ -182,6 +182,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get nomeForaDoAscii =>
+      'L’écran de la pédale peut ne pas afficher certains caractères de ce nom (accents ou autre alphabet).';
+
+  @override
   String get familiaDrive => 'Drive';
 
   @override

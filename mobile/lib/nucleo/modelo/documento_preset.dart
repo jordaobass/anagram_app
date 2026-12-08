@@ -244,8 +244,20 @@ void _recusarMarcadorDeQuadro(Map<String, dynamic> json) {
   }
 }
 
-/// Nome curto o bastante para o visor da pedaleira (hipótese: ver DECISOES).
+/// Nome curto o bastante para o visor da pedaleira, em bytes UTF-8 (o nome
+/// vai em UTF-8 no quadro HID). O 24 é hipótese (DECISOES U3, I8): contar
+/// bytes é o lado seguro, porque em ASCII bytes e letras são o mesmo número.
 const tamanhoMaximoNome = 24;
+
+/// Quantos bytes o nome ocupa no quadro, já aparado.
+int bytesDoNome(String nome) => utf8.encode(nome.trim()).length;
+
+/// O nome cabe no limite da pedaleira ([tamanhoMaximoNome] bytes).
+bool nomeCabeNaPedaleira(String nome) => bytesDoNome(nome) <= tamanhoMaximoNome;
+
+/// Tem letra fora do ASCII imprimível ("Ação", "Новый"): a pedaleira aceita o
+/// UTF-8, mas não foi conferido se o visor desenha esses caracteres (I8).
+bool nomeForaDoAscii(String nome) => nome.runes.any((r) => r < 0x20 || r > 0x7E);
 
 /// Id novo no formato do aparelho: 56 hexadecimais em grupos 16-8-8-24.
 String novoUuidPreset([Random? aleatorio]) {

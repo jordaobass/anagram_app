@@ -182,6 +182,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get nomeForaDoAscii =>
+      'Экран педали может не показать некоторые символы этого имени (кириллицу, буквы с диакритикой).';
+
+  @override
   String get familiaDrive => 'Перегруз';
 
   @override

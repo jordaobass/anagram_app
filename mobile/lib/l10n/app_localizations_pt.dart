@@ -184,6 +184,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get nomeForaDoAscii =>
+      'O visor da pedaleira pode não mostrar algum caractere deste nome (acento ou outro alfabeto).';
+
+  @override
   String get familiaDrive => 'Drive';
 
   @override
