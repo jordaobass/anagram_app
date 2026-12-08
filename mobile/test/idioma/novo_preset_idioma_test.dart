@@ -31,6 +31,10 @@ void main() {
     expect(await _criarPresetNoSlotVazio(tester, IdiomaApp.russo), 'New preset');
   });
 
+  testWidgets('should_name_the_new_preset_new_preset_when_the_app_is_in_german', (tester) async {
+    expect(await _criarPresetNoSlotVazio(tester, IdiomaApp.alemao), 'New preset');
+  });
+
   test('should_write_new_preset_for_every_language_but_the_four_even_when_the_phrase_is_translated', () {
     const traduzido = 'Новый пресет';
     for (final idioma in IdiomaApp.values) {

@@ -595,6 +595,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get idiomaDoSistema => 'System';
 
   @override
+  String get idiomaTraducaoAutomatica => 'Machine translation · help review it';
+
+  @override
   String get temaSecao => 'Appearance';
 
   @override

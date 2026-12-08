@@ -601,6 +601,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get idiomaDoSistema => 'Do sistema';
 
   @override
+  String get idiomaTraducaoAutomatica =>
+      'Tradução automática · ajude a revisar';
+
+  @override
   String get temaSecao => 'Aparência';
 
   @override

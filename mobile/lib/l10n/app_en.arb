@@ -160,6 +160,7 @@
   "diagnosticoPausaTexto": "Compare 0, 2 and 10 ms and watch the \"round trip\" in the bar and in the log.",
   "idioma": "Language",
   "idiomaDoSistema": "System",
+  "idiomaTraducaoAutomatica": "Machine translation · help review it",
   "temaSecao": "Appearance",
   "temaSistema": "System",
   "temaEscuro": "Dark",

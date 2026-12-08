@@ -99,6 +99,7 @@ void main() {
 
   test('should_fall_back_to_english_when_the_system_language_is_not_one_of_the_app', () {
     expect(IdiomaApp.doSistema('sw-KE'), IdiomaApp.ingles);
+    expect(IdiomaApp.doSistema('pl-PL'), IdiomaApp.ingles, reason: 'polonês ainda não entrou');
     expect(IdiomaApp.doSistema('pt_BR'), IdiomaApp.portugues);
     expect(IdiomaApp.doSistema('es-419'), IdiomaApp.espanhol);
     expect(IdiomaApp.doSistema('fr-CA'), IdiomaApp.frances);
@@ -106,10 +107,39 @@ void main() {
   });
 
   test('should_open_the_same_language_for_the_old_system_codes_of_norwegian_hebrew_and_indonesian', () {
-    expect(IdiomaApp.doSistema('no-NO'), IdiomaApp.doSistema('nb-NO'));
-    expect(IdiomaApp.doSistema('nn-NO'), IdiomaApp.doSistema('nb-NO'));
-    expect(IdiomaApp.doSistema('iw-IL'), IdiomaApp.doSistema('he-IL'));
-    expect(IdiomaApp.doSistema('in-ID'), IdiomaApp.doSistema('id-ID'));
+    expect(IdiomaApp.doSistema('no-NO'), IdiomaApp.noruegues);
+    expect(IdiomaApp.doSistema('nn-NO'), IdiomaApp.noruegues);
+    expect(IdiomaApp.doSistema('in-ID'), IdiomaApp.indonesio);
+    expect(IdiomaApp.doSistema('iw-IL'), IdiomaApp.doSistema('he-IL'), reason: 'hebraico ainda não entrou');
+  });
+
+  test('should_open_each_language_of_the_first_wave_from_the_system_language', () {
+    expect(IdiomaApp.doSistema('de-AT'), IdiomaApp.alemao);
+    expect(IdiomaApp.doSistema('it-IT'), IdiomaApp.italiano);
+    expect(IdiomaApp.doSistema('nl-BE'), IdiomaApp.holandes);
+    expect(IdiomaApp.doSistema('sv-SE'), IdiomaApp.sueco);
+    expect(IdiomaApp.doSistema('da-DK'), IdiomaApp.dinamarques);
+    expect(IdiomaApp.doSistema('nb-NO'), IdiomaApp.noruegues);
+    expect(IdiomaApp.doSistema('id-ID'), IdiomaApp.indonesio);
+    expect(IdiomaApp.doSistema('ms-MY'), IdiomaApp.malaio);
+  });
+
+  testWidgets('should_switch_to_german_and_mark_only_the_machine_translated_languages_in_the_list', (tester) async {
+    final preferencias = PreferenciasIdiomaEmMemoria();
+    await montarApp(tester, overrides: [preferenciasIdiomaProvider.overrideWithValue(preferencias)]);
+    await tester.tap(find.byKey(const ValueKey('botao-configuracoes')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('seletor-idioma')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('idioma-automatico-de')), findsOneWidget);
+    expect(find.text('Tradução automática · ajude a revisar'), findsWidgets);
+    expect(find.byKey(const ValueKey('idioma-automatico-es')), findsNothing, reason: 'espanhol foi revisado');
+    await tester.tap(find.byKey(const ValueKey('idioma-de')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Einstellungen'), findsOneWidget);
+    expect(preferencias.salvo, 'de');
   });
 
   test('should_have_a_translation_file_for_every_language_of_the_app_and_no_other', () {
