@@ -1216,6 +1216,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mcpAgoraNao => 'НЕ СЕЙЧАС';
 
   @override
+  String get mcpPedidoLimparTitulo => 'Очистить эти слоты на педали?';
+
+  @override
+  String get mcpPedidoLimparTexto =>
+      'ИИ просит удалить эти пресеты. Перед этим приложение сохраняет резервную копию каждого.';
+
+  @override
+  String get mcpLimpar => 'ОЧИСТИТЬ';
+
+  @override
+  String get mcpPedidoMoverTitulo => 'Переместить эти пресеты?';
+
+  @override
+  String get mcpPedidoMoverTexto =>
+      'ИИ просит переставить слоты в этом порядке. Пресет, перемещённый в занятый слот, меняется местами с тем, что там был.';
+
+  @override
+  String get mcpMover => 'ПЕРЕМЕСТИТЬ';
+
+  @override
   String get ttDicaMouse =>
       'Наведите мышь на название ручки, чтобы узнать, что она делает со звуком';
 
