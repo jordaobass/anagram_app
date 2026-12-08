@@ -1,7 +1,8 @@
 // Idioma da interface: escolhido em Configurações, muda na hora e fica guardado;
-// sem escolha, segue o sistema. As quatro traduções têm de cobrir as mesmas
-// frases, com os mesmos espaços para preencher, senão uma tela aparece com
-// buraco ou com o nome do preset faltando num dos idiomas.
+// sem escolha, segue o sistema. Todas as traduções têm de cobrir exatamente as
+// frases do modelo, com os mesmos espaços para preencher: frase que falta não
+// pode cair em silêncio no português do modelo (DECISOES I7), e uma tela com
+// buraco ou sem o nome do preset num dos idiomas não passa.
 import 'dart:convert';
 import 'dart:io';
 
@@ -35,8 +36,10 @@ Map<String, Set<String>> _espacos(String idioma) => {
 Future<void> _escolherNasConfiguracoes(WidgetTester tester, String codigo) async {
   await tester.tap(find.byKey(const ValueKey('botao-configuracoes')));
   await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const ValueKey('seletor-idioma')));
+  await tester.pumpAndSettle();
   final opcao = find.byKey(ValueKey('idioma-$codigo'));
-  await tester.scrollUntilVisible(opcao, 200, scrollable: find.byType(Scrollable).first);
+  await tester.scrollUntilVisible(opcao, 200, scrollable: find.byType(Scrollable).last);
   await tester.tap(opcao);
   await tester.pumpAndSettle();
 }
@@ -94,38 +97,43 @@ void main() {
     expect(find.text('ABRIR DEMOSTRACIÓN'), findsOneWidget);
   });
 
-  test('should_fall_back_to_english_when_the_system_language_is_not_one_of_the_five', () {
-    expect(IdiomaApp.doSistema('de-DE'), IdiomaApp.ingles);
+  test('should_fall_back_to_english_when_the_system_language_is_not_one_of_the_app', () {
+    expect(IdiomaApp.doSistema('sw-KE'), IdiomaApp.ingles);
     expect(IdiomaApp.doSistema('pt_BR'), IdiomaApp.portugues);
     expect(IdiomaApp.doSistema('es-419'), IdiomaApp.espanhol);
     expect(IdiomaApp.doSistema('fr-CA'), IdiomaApp.frances);
     expect(IdiomaApp.doSistema('ru-RU'), IdiomaApp.russo);
   });
 
-  test('should_have_the_same_sentences_in_portuguese_english_and_spanish', () {
-    final portugues = _chaves('pt');
-
-    expect(_chaves('en'), portugues, reason: 'falta ou sobra tradução em inglês');
-    expect(_chaves('es'), portugues, reason: 'falta ou sobra tradução em espanhol');
+  test('should_open_the_same_language_for_the_old_system_codes_of_norwegian_hebrew_and_indonesian', () {
+    expect(IdiomaApp.doSistema('no-NO'), IdiomaApp.doSistema('nb-NO'));
+    expect(IdiomaApp.doSistema('nn-NO'), IdiomaApp.doSistema('nb-NO'));
+    expect(IdiomaApp.doSistema('iw-IL'), IdiomaApp.doSistema('he-IL'));
+    expect(IdiomaApp.doSistema('in-ID'), IdiomaApp.doSistema('id-ID'));
   });
 
-  test('should_have_in_french_exactly_the_english_sentences_with_the_same_placeholders', () {
-    final ingles = _espacos('en');
-    final frances = _espacos('fr');
+  test('should_have_a_translation_file_for_every_language_of_the_app_and_no_other', () {
+    final arquivos = {
+      for (final f in Directory('lib/l10n').listSync())
+        if (RegExp(r'app_(\w+)\.arb$').firstMatch(f.path) case final m?) m.group(1)!,
+    };
 
-    expect(frances.keys.toSet(), ingles.keys.toSet(), reason: 'falta ou sobra tradução em francês');
-    for (final MapEntry(key: chave, value: espacos) in ingles.entries) {
-      expect(frances[chave], espacos, reason: 'espaços para preencher diferentes em "$chave"');
+    expect(arquivos, {for (final i in IdiomaApp.values) i.codigo});
+  });
+
+  test('should_have_in_every_language_exactly_the_sentences_of_the_model_with_the_english_placeholders', () {
+    final modelo = _chaves('pt');
+    final ingles = _espacos('en');
+    for (final idioma in IdiomaApp.values) {
+      expect(_chaves(idioma.codigo), modelo, reason: 'falta ou sobra frase em ${idioma.codigo}');
     }
-  });
-
-  test('should_have_in_russian_exactly_the_english_sentences_with_the_same_placeholders', () {
-    final ingles = _espacos('en');
-    final russo = _espacos('ru');
-
-    expect(russo.keys.toSet(), ingles.keys.toSet(), reason: 'falta ou sobra tradução em russo');
-    for (final MapEntry(key: chave, value: espacos) in ingles.entries) {
-      expect(russo[chave], espacos, reason: 'espaços para preencher diferentes em "$chave"');
+    // o modelo em português pode ter um detalhe a mais nos espaços
+    // (erroOperacaoEmCurso); as traduções seguem o inglês
+    for (final idioma in IdiomaApp.values.where((i) => i != IdiomaApp.portugues && i != IdiomaApp.ingles)) {
+      final traducao = _espacos(idioma.codigo);
+      for (final MapEntry(key: chave, value: espacos) in ingles.entries) {
+        expect(traducao[chave], espacos, reason: 'espaços para preencher diferentes em "$chave" (${idioma.codigo})');
+      }
     }
   });
 }

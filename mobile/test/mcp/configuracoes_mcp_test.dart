@@ -130,7 +130,7 @@ void main() {
     await abrirConfiguracoes(tester);
 
     expect(find.byKey(const ValueKey('mcp-permitir')), findsNothing);
-    expect(find.byKey(const ValueKey('idioma-en')), findsOneWidget, reason: 'o idioma continua lá');
+    expect(find.byKey(const ValueKey('seletor-idioma')), findsOneWidget, reason: 'o idioma continua lá');
   });
 
   testWidgets('should_write_only_after_the_player_taps_save_when_the_ai_asks_to_save', (tester) async {
