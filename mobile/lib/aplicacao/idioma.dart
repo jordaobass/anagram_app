@@ -27,9 +27,20 @@ enum IdiomaApp {
     return doCodigo(codigosAntigos[codigo] ?? codigo) ?? ingles;
   }
 
+  /// O nome que o app grava num preset novo, a partir do [traduzido]
+  /// (`cdNovoPreset`). O nome vai para o visor da pedaleira; só português,
+  /// inglês, espanhol e francês o mandam traduzido (todos em ASCII), os
+  /// outros idiomas mandam "New preset" (DECISOES I6, I8).
+  String nomeDePresetNovo(String traduzido) => _nomeDePresetTraduzido.contains(this) ? traduzido : nomePresetNovoPadrao;
+
+  static const _nomeDePresetTraduzido = {portugues, ingles, espanhol, frances};
+
   /// Código antigo ou genérico → código que o app usa.
   static const codigosAntigos = {'no': 'nb', 'nn': 'nb', 'iw': 'he', 'in': 'id'};
 }
+
+/// O nome de preset novo fora dos idiomas em que ele vai traduzido.
+const nomePresetNovoPadrao = 'New preset';
 
 final preferenciasIdiomaProvider = Provider<PreferenciasIdioma>((ref) => PreferenciasIdiomaLocais());
 

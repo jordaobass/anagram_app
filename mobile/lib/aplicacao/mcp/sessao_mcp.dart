@@ -115,10 +115,11 @@ class SessaoMcp {
   }
 
   /// O nome que a tela dá a um preset novo ("Novo preset"), no idioma do
-  /// app: o escolhido, ou o do sistema como a tela resolve.
+  /// app: o escolhido, ou o do sistema como a tela resolve; fora dos idiomas
+  /// em que ele vai traduzido, "New preset" ([IdiomaApp.nomeDePresetNovo]).
   String nomeDePresetNovo() {
     final idioma = _ref.read(idiomaProvider) ?? IdiomaApp.doSistema(PlatformDispatcher.instance.locale.toLanguageTag());
-    return lookupAppLocalizations(Locale(idioma.codigo)).cdNovoPreset;
+    return idioma.nomeDePresetNovo(lookupAppLocalizations(Locale(idioma.codigo)).cdNovoPreset);
   }
 
   /// A tela mostra o aviso "IA: …" também do que não muda o preset aberto.
