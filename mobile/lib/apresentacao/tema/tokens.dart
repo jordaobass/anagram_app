@@ -159,8 +159,22 @@ abstract final class Medidas {
   static const double larguraItemGaleria = 150;
   static const double proporcaoItemGaleria = 0.9;
   static const double iconeMicrofone = 20;
-  /// Traço do ícone de microfone, em fração do lado do ícone.
-  static const double tracoMicrofone = 0.08;
+  /// Desenho do modelo de microfone (DECISOES A22): no cartão e na galeria.
+  static const double desenhoMicrofoneNoCartao = 104;
+  static const double desenhoMicrofoneNaGaleria = 44;
+  /// Traço do desenho do microfone, em fração do lado; nunca abaixo do mínimo.
+  static const double tracoMicrofone = 0.03;
+  static const double tracoMinimoDesenho = 1.2;
+  /// Textura da grade (tela, fendas, espuma): espaçamento em fração do lado,
+  /// mais apagada que o contorno, e só a partir deste lado.
+  static const double passoTexturaMicrofone = 0.055;
+  static const double opacidadeTexturaMicrofone = 0.5;
+  static const double minimoTexturaMicrofone = 32;
+  /// Diagrama da posição do microfone (falante de frente e de lado).
+  static const Size desenhoPosicaoNoCartao = Size(184, 104);
+  static const Size desenhoPosicaoNaGaleria = Size(80, 44);
+  static const double tracoPosicaoMicrofone = 0.025;
+  static const double opacidadeHaloMicrofone = 0.3;
   /// Passos da letra do nome do bloco na casa antes de cair na abreviação.
   static const reducoesRotuloCasa = [1.0, 0.86, 0.74];
   static const double fonteRotuloCasaPadrao = 14;

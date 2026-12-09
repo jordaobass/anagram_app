@@ -2,6 +2,7 @@
 // escolha vira o arquivo de IR gravado no bloco. Linhas reais da tabela do
 // Darkglass Suite 6.11.4 (ib.qv).
 import 'package:anagram_app/nucleo/catalogo/catalogo_gabinetes.dart';
+import 'package:anagram_app/nucleo/catalogo/microfone_gabinete.dart';
 import 'package:anagram_app/nucleo/modelo/bloco_preset.dart';
 import 'package:anagram_app/nucleo/modelo/documento_preset.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -71,11 +72,37 @@ void main() {
         {'name': 'Cabinet File', 'uri': 'urn:darkglass-anagram:cabinet-bass#file', 'value': '/factory-data/cabinets/x.dat'});
   });
 
-  test('should_tell_the_mic_type_from_the_suite_name_for_the_icon', () {
-    expect(TipoMicrofone.doNome('Condenser 103'), TipoMicrofone.condensador);
-    expect(TipoMicrofone.doNome('Dynamic 421'), TipoMicrofone.dinamico);
-    expect(TipoMicrofone.doNome('Ribbon 121'), TipoMicrofone.fita);
-    expect(TipoMicrofone.doNome('Beta52A'), TipoMicrofone.dinamico);
-    expect(TipoMicrofone.doNome('ScoopyDoo'), TipoMicrofone.outro);
+  test('should_tell_the_mic_model_from_every_name_of_the_suite_and_of_the_artists', () {
+    const esperado = {
+      'Dynamic 57': ModeloMicrofone.sm57,
+      'Dynamic 421': ModeloMicrofone.md421,
+      'MD421': ModeloMicrofone.md421,
+      'MD441': ModeloMicrofone.md441,
+      'Dynamic 52': ModeloMicrofone.beta52,
+      'Beta52A': ModeloMicrofone.beta52,
+      'Dynamic 112': ModeloMicrofone.d112,
+      'D12e': ModeloMicrofone.d112,
+      'Dynamic 7': ModeloMicrofone.sm7,
+      'Dynamic 906': ModeloMicrofone.e906,
+      'Condenser 103': ModeloMicrofone.tlm103,
+      'Condenser 414': ModeloMicrofone.c414,
+      'Condenser 67': ModeloMicrofone.u67,
+      'Condenser 184': ModeloMicrofone.km184,
+      'Ribbon 121': ModeloMicrofone.r121,
+      'Ribbon 160': ModeloMicrofone.m160,
+      // IRs dos Artists que não dizem o microfone
+      '2x12': ModeloMicrofone.outro,
+      '8x10': ModeloMicrofone.outro,
+      'ScoopyDoo': ModeloMicrofone.outro,
+      'Mega-Meld-IR': ModeloMicrofone.outro,
+    };
+    expect({for (final nome in esperado.keys) nome: ModeloMicrofone.doNome(nome)}, esperado);
+  });
+
+  test('should_tell_where_the_mic_points_and_whether_it_is_tilted_from_the_position_name', () {
+    expect(PosicaoMicrofone.doNome('Cap On Axis'), const PosicaoMicrofone(AlvoNoFalante.calota, foraDoEixo: false));
+    expect(PosicaoMicrofone.doNome('Cone Off Axis'), const PosicaoMicrofone(AlvoNoFalante.cone, foraDoEixo: true));
+    expect(PosicaoMicrofone.doNome('Edge On-axis'), const PosicaoMicrofone(AlvoNoFalante.borda, foraDoEixo: false));
+    expect(PosicaoMicrofone.doNome(''), isNull, reason: 'os Artists não têm posição');
   });
 }
