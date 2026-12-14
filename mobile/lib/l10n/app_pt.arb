@@ -2096,5 +2096,9 @@
         "type": "String"
       }
     }
+  },
+  "versaoNovaProcurar": "PROCURAR ATUALIZAÇÕES",
+  "@versaoNovaProcurar": {
+    "description": "Configurações › Atualizações, só no macOS com o Sparkle ativo (DECISOES AV4): pede ao Sparkle uma verificação agora; ele responde até quando não há versão nova"
   }
 }

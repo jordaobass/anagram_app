@@ -2257,4 +2257,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String afCentsDica(String cents) {
     return '$cents cents';
   }
+
+  @override
+  String get versaoNovaProcurar => 'RECHERCHER DES MISES À JOUR';
 }

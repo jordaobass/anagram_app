@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram, falls verbunden, sonst Standard",
   "afEntradaSumiu": "Der Eingang „{nome}“ ist verschwunden. Das Stimmgerät hört auf den Systemstandard.",
   "afEntradaFalhou": "Der Audioeingang ließ sich nicht öffnen. Prüfe die Mikrofonberechtigung des Systems oder wähle einen anderen Eingang.",
-  "afCentsDica": "{cents} Cent"
+  "afCentsDica": "{cents} Cent",
+  "versaoNovaProcurar": "NACH UPDATES SUCHEN"
 }

@@ -6,6 +6,7 @@ class MainFlutterWindow: NSWindow {
   private var canalHid: CanalHidAnagram?
   private var canalMidi: CanalMidiAnagram?
   private var canalJanela: CanalJanela?
+  private var canalAtualizador: CanalAtualizador?
 
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
@@ -21,8 +22,37 @@ class MainFlutterWindow: NSWindow {
     canalMidi = CanalMidiAnagram(mensageiro: flutterViewController.engine.binaryMessenger)
     canalJanela = CanalJanela(mensageiro: flutterViewController.engine.binaryMessenger, janela: self)
     CanalArquivosAbertos.ligar(mensageiro: flutterViewController.engine.binaryMessenger)
+    // sobe antes do canal: quando o Dart perguntar, a resposta já é a definitiva
+    AtualizadorSparkle.compartilhado.iniciar()
+    canalAtualizador = CanalAtualizador(
+      mensageiro: flutterViewController.engine.binaryMessenger, atualizador: AtualizadorSparkle.compartilhado)
 
     super.awakeFromNib()
+  }
+}
+
+/// O Dart pergunta se o Sparkle está ativo e pede as verificações (DECISOES
+/// AV4); quando verificar continua sendo decisão do Dart (AV1). Existe só no
+/// macOS: nas outras plataformas o aviso é o da AV1.
+final class CanalAtualizador {
+  private let canal: FlutterMethodChannel
+
+  init(mensageiro: FlutterBinaryMessenger, atualizador: AtualizadorSparkle) {
+    canal = FlutterMethodChannel(name: "anagram/atualizador", binaryMessenger: mensageiro)
+    canal.setMethodCallHandler { chamada, responder in
+      switch chamada.method {
+      case "ativo":
+        responder(atualizador.ativo)
+      case "verificarEmSegundoPlano":
+        atualizador.verificarEmSegundoPlano()
+        responder(nil)
+      case "verificarAgora":
+        atualizador.verificarAgora()
+        responder(nil)
+      default:
+        responder(FlutterMethodNotImplemented)
+      }
+    }
   }
 }
 
