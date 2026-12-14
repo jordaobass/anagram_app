@@ -131,6 +131,39 @@ O script falha (código 1) sem a arte da pedaleira, com menos de 100 imagens del
 arquivo na pasta. No macOS com Xcode 27, o release só compila para arm64: acrescente `ARCHS = arm64` ao
 `macos/Runner/Configs/Release.xcconfig` do clone (o `lipo` recusa `-verify_arch` com várias arquiteturas).
 
+### macOS: atualização no app (Sparkle)
+
+O app do macOS se atualiza sozinho pelo [Sparkle](https://sparkle-project.org/) (DECISOES AV4): ele lê o
+appcast anexado à última release e instala o zip dela, que tem de vir assinado com a chave EdDSA do
+projeto. Sem a chave pública no `SUPublicEDKey` do `macos/Runner/Info.plist`, o Sparkle fica desligado e o
+app só avisa da versão nova (AV1), como num clone de desenvolvimento.
+
+**Uma vez só, no Mac que publica.** Depois do primeiro build com o pacote, as ferramentas do Sparkle ficam
+na pasta `…/SourcePackages/artifacts/sparkle/Sparkle/bin` (em `build/macos` ou no DerivedData):
+
+```bash
+"$SPARKLE_BIN/generate_keys"              # cria o par nas Chaves e mostra a chave pública
+"$SPARKLE_BIN/generate_keys" -x chave.txt  # backup da privada: guarde fora deste Mac e apague o arquivo
+```
+
+Cole a pública no `SUPublicEDKey` do `Info.plist` e faça commit. Perder a privada é perder a atualização no
+app de quem já instalou; noutro Mac, importe o backup com `generate_keys -f chave.txt`.
+
+**A cada release**, para cada arquitetura, logo depois do build dela (o build seguinte sobrescreve o app):
+
+```bash
+flutter build macos --release
+ferramentas/gerar_appcast_mac.sh macos        # Apple Silicon; para o Intel, macos-intel
+```
+
+O script faz o zip com o nome de sempre (`anagram-app-<macos|macos-intel>-<versão>.zip`), assina com
+`sign_update` e escreve `appcast-<macos|macos-intel>.xml` em `build/release/`. Ele falha se o app for de
+outra arquitetura, se não tiver a chave ou se a chave das Chaves não for a do app. Suba **esses** zips e os
+dois appcasts na release (`gh release upload v<versão> build/release/*`): um zip refeito à mão tem outra
+assinatura e o app o recusa. O Sparkle compara o número de build (`+N` do `version:` no `pubspec.yaml`),
+que tem de subir a cada release, e lê o appcast em `releases/latest/download/`: a release precisa ser a
+última estável, não rascunho nem prerelease.
+
 ## Estrutura
 
 As camadas só dependem para dentro: `apresentacao` → `aplicacao` → `dados` → `nucleo`, e
