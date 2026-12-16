@@ -3869,6 +3869,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{cents} cents'**
   String afCentsDica(String cents);
+
+  /// Configurações › Atualizações, só no macOS com o Sparkle ativo (DECISOES AV4): pede ao Sparkle uma verificação agora; ele responde até quando não há versão nova
+  ///
+  /// In pt, this message translates to:
+  /// **'PROCURAR ATUALIZAÇÕES'**
+  String get versaoNovaProcurar;
 }
 
 class _AppLocalizationsDelegate

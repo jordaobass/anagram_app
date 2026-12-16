@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram se collegata, altrimenti quello predefinito",
   "afEntradaSumiu": "L'ingresso “{nome}” è scomparso. L'accordatore ascolta quello predefinito di sistema.",
   "afEntradaFalhou": "L'ingresso audio non si è aperto. Controlla il permesso del microfono di sistema o scegli un altro ingresso.",
-  "afCentsDica": "{cents} cent"
+  "afCentsDica": "{cents} cent",
+  "versaoNovaProcurar": "CERCA AGGIORNAMENTI"
 }

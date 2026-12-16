@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram if connected, else the default",
   "afEntradaSumiu": "The input “{nome}” disappeared. The tuner listens on the system default.",
   "afEntradaFalhou": "The audio input did not open. Check the system microphone permission or choose another input.",
-  "afCentsDica": "{cents} cents"
+  "afCentsDica": "{cents} cents",
+  "versaoNovaProcurar": "CHECK FOR UPDATES"
 }

@@ -1,12 +1,14 @@
 // Aviso de versão nova (DECISOES AV1–AV3): ao abrir, uma consulta à última
 // release do GitHub; se for maior que a do app, a barra avisa até a pessoa
-// baixar ou dispensar aquela versão.
+// baixar ou dispensar aquela versão. No macOS com o Sparkle ativo (AV4), a
+// mesma verificação ao abrir vai para ele, que avisa, baixa e instala.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../dados/preferencias_versao.dart';
 import '../nucleo/versao/release_publicada.dart';
 import '../nucleo/versao/versao_semantica.dart';
 import '../plataforma/abrir_link.dart';
+import '../plataforma/atualizador_no_app.dart';
 import '../plataforma/consulta_http.dart';
 import 'busca_ultima_release.dart';
 import 'versao_app.dart';
@@ -34,10 +36,17 @@ final class VersaoSemResposta extends SituacaoVersao {
 }
 
 class EstadoVersaoNova {
-  const EstadoVersaoNova({this.configuracao = const ConfiguracaoVersao(), this.situacao = const VersaoNaoVerificada()});
+  const EstadoVersaoNova(
+      {this.configuracao = const ConfiguracaoVersao(),
+      this.situacao = const VersaoNaoVerificada(),
+      this.atualizaNoApp = false});
 
   final ConfiguracaoVersao configuracao;
   final SituacaoVersao situacao;
+
+  /// O app se atualiza sozinho (AV4): quem avisa e instala é a janela do
+  /// Sparkle, então não há consulta ao GitHub nem ponto na engrenagem.
+  final bool atualizaNoApp;
 
   /// A release que a barra anuncia: a disponível, se não foi dispensada.
   ReleasePublicada? get avisoNaBarra {
@@ -48,8 +57,11 @@ class EstadoVersaoNova {
     return null;
   }
 
-  EstadoVersaoNova copiar({ConfiguracaoVersao? configuracao, SituacaoVersao? situacao}) =>
-      EstadoVersaoNova(configuracao: configuracao ?? this.configuracao, situacao: situacao ?? this.situacao);
+  EstadoVersaoNova copiar({ConfiguracaoVersao? configuracao, SituacaoVersao? situacao, bool? atualizaNoApp}) =>
+      EstadoVersaoNova(
+          configuracao: configuracao ?? this.configuracao,
+          situacao: situacao ?? this.situacao,
+          atualizaNoApp: atualizaNoApp ?? this.atualizaNoApp);
 }
 
 final preferenciasVersaoProvider = Provider<PreferenciasVersao>((ref) => PreferenciasVersaoLocais());
@@ -58,6 +70,9 @@ final consultaHttpProvider = Provider<ConsultaHttp>((ref) => criarConsultaHttp()
 
 /// Desktop sim, celular e web não (os testes fixam).
 final verificacaoVersaoDisponivelProvider = Provider<bool>((ref) => verificacaoVersaoDisponivel);
+
+/// O Sparkle no macOS; nulo nas outras plataformas (os testes trocam por um falso).
+final atualizadorNoAppProvider = Provider<AtualizadorNoApp?>((ref) => atualizadorDaPlataforma());
 
 /// Abre a página da release no navegador (os testes trocam por um falso).
 final abridorDeLinkProvider = Provider<AbridorDeLink>((ref) => abrirNoNavegador);
@@ -72,8 +87,9 @@ class ControladorVersaoNova extends Notifier<EstadoVersaoNova> {
   Future<void> verificarAoAbrir() async {
     if (!ref.read(verificacaoVersaoDisponivelProvider)) return;
     final salva = await ref.read(preferenciasVersaoProvider).ler();
+    final noApp = await ref.read(atualizadorNoAppProvider)?.ativo() ?? false;
     if (!ref.mounted) return;
-    state = state.copiar(configuracao: salva);
+    state = state.copiar(configuracao: salva, atualizaNoApp: noApp);
     if (salva.verificarAoAbrir) await _verificar();
   }
 
@@ -95,7 +111,18 @@ class ControladorVersaoNova extends Notifier<EstadoVersaoNova> {
     await ref.read(abridorDeLinkProvider)(release.pagina);
   }
 
+  /// "Procurar atualizações" (AV4): pedido da pessoa, vale com a opção
+  /// desligada; o Sparkle responde até "em dia". Sem ele, não há o botão.
+  Future<void> verificarAgora() async {
+    if (state.atualizaNoApp) await ref.read(atualizadorNoAppProvider)?.verificarAgora();
+  }
+
   Future<void> _verificar() async {
+    if (state.atualizaNoApp) {
+      // a janela do Sparkle é o aviso: aparece só se houver versão nova
+      await ref.read(atualizadorNoAppProvider)?.verificarEmSegundoPlano();
+      return;
+    }
     final atual = await ref.read(versaoAppProvider.future);
     final situacao = await BuscaUltimaRelease(ref.read(consultaHttpProvider)).verificar(atual);
     if (ref.mounted) state = state.copiar(situacao: situacao);

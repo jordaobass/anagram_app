@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram indien verbonden, anders de standaard",
   "afEntradaSumiu": "De ingang “{nome}” is verdwenen. Het stemapparaat luistert naar de systeemstandaard.",
   "afEntradaFalhou": "De audio-ingang ging niet open. Controleer de microfoontoestemming van het systeem of kies een andere ingang.",
-  "afCentsDica": "{cents} cent"
+  "afCentsDica": "{cents} cent",
+  "versaoNovaProcurar": "ZOEKEN NAAR UPDATES"
 }

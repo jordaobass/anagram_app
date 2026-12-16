@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram si está conectada, si no la predeterminada",
   "afEntradaSumiu": "La entrada “{nome}” desapareció. El afinador escucha por la predeterminada del sistema.",
   "afEntradaFalhou": "La entrada de audio no se abrió. Revisa el permiso de micrófono del sistema o elige otra entrada.",
-  "afCentsDica": "{cents} cents"
+  "afCentsDica": "{cents} cents",
+  "versaoNovaProcurar": "BUSCAR ACTUALIZACIONES"
 }
