@@ -1,5 +1,6 @@
 // Escolha do gabinete no painel do bloco, em três cartões do mesmo tamanho:
-// GABINETE (a foto da caixa), MICROFONE (o ícone do tipo) e POSIÇÃO, cada um
+// GABINETE (a foto da caixa), MICROFONE (o desenho do modelo) e POSIÇÃO (onde
+// o microfone fica no falante, desenhado; DECISOES A22), cada um
 // com setas ‹ › para passar opção a opção ouvindo cada uma, e a lista
 // completa ao tocar no meio (a dos modelos em galeria com busca). Lado a lado
 // no computador, empilhados no celular. A escolha vira o arquivo de IR do
@@ -12,10 +13,12 @@ import '../../aplicacao/provedores.dart';
 import '../../l10n/app_localizations.dart';
 import '../../nucleo/catalogo/catalogo_gabinetes.dart';
 import '../../nucleo/catalogo/definicao_bloco.dart';
+import '../../nucleo/catalogo/microfone_gabinete.dart';
 import '../../nucleo/modelo/bloco_preset.dart';
 import '../tema/tokens.dart';
 import 'arte_bloco.dart';
 import 'cartoes_de_opcoes.dart';
+import 'desenho_posicao_microfone.dart';
 import 'pintor_microfone.dart';
 
 /// Quantos cartões cabem na linha: com menos escolhas, os que há não esticam.
@@ -99,26 +102,36 @@ class _Escolhas {
   }
 
   Widget _microfone(OpcaoGabinete escolhido) {
-    Widget icone(String mic, double tamanho) =>
-        IconeMicrofone(tipo: TipoMicrofone.doNome(mic), cor: context.cores.aluminioClaro, tamanho: tamanho);
+    Widget icone(String mic, double tamanho) => DesenhoMicrofone(
+        key: ValueKey('desenho-microfone-$mic'),
+        modelo: ModeloMicrofone.doNome(mic),
+        cor: context.cores.aluminioClaro,
+        tamanho: tamanho);
     return CartaoDeOpcoes(
       chave: 'microfone',
       rotulo: l.cbMicrofone,
       opcoes: catalogo.microfones(tipo, escolhido.modelo),
       atual: escolhido.microfone,
-      visual: (mic) => icone(mic, Medidas.iconeMicrofone),
-      noCartao: icone(escolhido.microfone, Medidas.iconeNoCartaoGabinete),
+      visual: (mic) => icone(mic, Medidas.desenhoMicrofoneNaGaleria),
+      noCartao: icone(escolhido.microfone, Medidas.desenhoMicrofoneNoCartao),
       aoEscolher: (mic) =>
           _gravar(catalogo.escolher(tipo, escolhido.modelo, microfone: mic, posicao: escolhido.posicao)),
     );
   }
+
+  /// Posição que o nome não explica (sem calota, cone ou borda) fica no ícone genérico.
+  Widget _desenhoDaPosicao(String nome, Size tamanho) => switch (PosicaoMicrofone.doNome(nome)) {
+        final posicao? => DesenhoPosicaoMicrofone(key: ValueKey('desenho-posicao-$nome'), posicao: posicao, tamanho: tamanho),
+        null => Icon(Icons.track_changes, size: tamanho.height / 2, color: context.cores.aluminioClaro),
+      };
 
   Widget _posicao(OpcaoGabinete escolhido, List<String> posicoes) => CartaoDeOpcoes(
         chave: 'posicao',
         rotulo: l.cbPosicao,
         opcoes: posicoes,
         atual: escolhido.posicao,
-        noCartao: Icon(Icons.track_changes, size: Medidas.iconeNoCartaoGabinete, color: context.cores.aluminioClaro),
+        visual: (pos) => _desenhoDaPosicao(pos, Medidas.desenhoPosicaoNaGaleria),
+        noCartao: _desenhoDaPosicao(escolhido.posicao, Medidas.desenhoPosicaoNoCartao),
         aoEscolher: (pos) =>
             _gravar(catalogo.escolher(tipo, escolhido.modelo, microfone: escolhido.microfone, posicao: pos)),
       );

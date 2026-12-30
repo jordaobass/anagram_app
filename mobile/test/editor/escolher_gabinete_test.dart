@@ -6,6 +6,9 @@ import 'dart:async';
 import 'package:anagram_app/aplicacao/arte/indice_miniaturas.dart';
 import 'package:anagram_app/aplicacao/estado/controlador_conexao.dart';
 import 'package:anagram_app/aplicacao/estado/controlador_editor.dart';
+import 'package:anagram_app/apresentacao/componentes/desenho_posicao_microfone.dart';
+import 'package:anagram_app/apresentacao/componentes/pintor_microfone.dart';
+import 'package:anagram_app/nucleo/catalogo/microfone_gabinete.dart';
 import 'package:anagram_app/nucleo/demonstracao/transporte_demonstracao.dart';
 import 'package:anagram_app/nucleo/modelo/bloco_preset.dart';
 import 'package:anagram_app/nucleo/protocolo/api_anagram.dart';
@@ -59,6 +62,23 @@ void main() {
     expect(_nomeNoCartao(tester, 'posicao'), 'Cap On Axis');
     final tamanhos = {for (final c in ['gabinete', 'microfone', 'posicao']) tester.getSize(find.byKey(ValueKey('cartao-$c')))};
     expect(tamanhos, hasLength(1), reason: 'os três cartões ficam do mesmo tamanho');
+  });
+
+  testWidgets('should_draw_the_mic_model_and_where_it_points_on_the_speaker_and_follow_the_arrows', (tester) async {
+    await _abrirGabinete(tester, indice: _comEscolhas);
+    PosicaoMicrofone desenhada() => tester.widget<DesenhoPosicaoMicrofone>(find.byType(DesenhoPosicaoMicrofone)).posicao;
+    ModeloMicrofone microfone() =>
+        tester.widget<DesenhoMicrofone>(find.descendant(of: find.byKey(const ValueKey('cartao-microfone')), matching: find.byType(DesenhoMicrofone))).modelo;
+
+    expect(microfone(), ModeloMicrofone.tlm103);
+    expect(desenhada(), const PosicaoMicrofone(AlvoNoFalante.calota, foraDoEixo: false));
+
+    await _tocar(tester, 'posicao-proximo');
+    expect(_nomeNoCartao(tester, 'posicao'), 'Edge On Axis');
+    expect(desenhada(), const PosicaoMicrofone(AlvoNoFalante.borda, foraDoEixo: false), reason: 'o desenho segue a posição');
+
+    await _tocar(tester, 'microfone-proximo');
+    expect(microfone(), ModeloMicrofone.d112, reason: 'o desenho segue o microfone');
   });
 
   testWidgets('should_step_the_model_with_the_arrows_and_play_the_new_ir_live', (tester) async {
