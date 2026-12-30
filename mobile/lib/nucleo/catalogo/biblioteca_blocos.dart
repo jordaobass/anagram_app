@@ -17,14 +17,13 @@ class GrupoBiblioteca {
   final List<DefinicaoBloco> blocos;
 }
 
-/// Blocos do sistema (saída, mixer, medidores, MIDI, captura), não efeitos de
-/// cadeia. Split e Merge NÃO estão aqui: entram pela biblioteca como os outros,
-/// um de cada vez (DECISOES M11). Hipótese a conferir na bancada: se a
-/// pedaleira aceita algum destes numa casa comum (DECISOES B3). O Capture
-/// (firmware 1.20) é conduzido pela pedaleira e pelo Darkglass Suite (FW1).
+/// Blocos do sistema (mixer, medidores, MIDI, captura), não efeitos de
+/// cadeia: a pedaleira não traz arte deles no menu de blocos. Split, Merge e
+/// Output NÃO estão aqui: a pedaleira tem arte deles e eles entram pela
+/// biblioteca como os outros (DECISOES M11, M12). O Capture (firmware 1.20) é
+/// conduzido pela pedaleira e pelo Darkglass Suite (FW1).
 const _blocosDeSistema = {
   'urn:darkglass-anagram:capture',
-  'urn:darkglass-anagram:output',
   'urn:darkglass-anagram:mixer',
   'urn:darkglass-anagram:meters',
   'urn:darkglass-anagram:exp-pedal',
