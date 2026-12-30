@@ -2247,4 +2247,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String afCentsDica(String cents) {
     return '$cents центов';
   }
+
+  @override
+  String get versaoNovaProcurar => 'ПРОВЕРИТЬ ОБНОВЛЕНИЯ';
 }

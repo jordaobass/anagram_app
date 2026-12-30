@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram, hvis tilsluttet, ellers standard",
   "afEntradaSumiu": "Indgangen »{nome}« forsvandt. Stemmeapparatet lytter på systemets standard.",
   "afEntradaFalhou": "Lydindgangen kunne ikke åbnes. Tjek systemets mikrofontilladelse, eller vælg en anden indgang.",
-  "afCentsDica": "{cents} cent"
+  "afCentsDica": "{cents} cent",
+  "versaoNovaProcurar": "SØG EFTER OPDATERINGER"
 }

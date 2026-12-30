@@ -2246,4 +2246,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String afCentsDica(String cents) {
     return '$cents cent';
   }
+
+  @override
+  String get versaoNovaProcurar => 'ZOEKEN NAAR UPDATES';
 }

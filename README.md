@@ -48,7 +48,8 @@ Intel. The Apple Silicon build doesn't open on an Intel Mac (macOS says it "is n
 No ads and no telemetry. The app talks to the pedal over USB; its only network call is an optional
 check on launch (Windows, macOS and Linux) that asks GitHub for the latest release. That request
 sends only the app's version (in the User-Agent header); as with any connection, GitHub sees your IP
-address. It can be turned off in **Settings › Updates**.
+address. It can be turned off in **Settings › Updates**. On macOS, when you accept an update, the app
+also downloads it from that GitHub release.
 
 The interface is in **English, Portuguese, Spanish, French and Russian** (it follows your system language; you can
 change it in **Settings**, the gear icon).
@@ -160,6 +161,11 @@ Keep all the files together in the folder: `hidapi.dll` talks to the pedal over 
 3. The first time, macOS blocks it because the app isn't notarized yet: open **System Settings ›
    Privacy & Security** and click **Open Anyway**. Or, in Terminal:
    `xattr -cr "/Applications/Anagram App.app"`.
+
+- **Update:** the app offers each new version itself, on launch or from **Anagram App › Check for
+  Updates…**: click **Install Update** and it reopens on the new version, after checking the download's
+  signature. A copy older than this feature has to be replaced by hand once: download the new zip and
+  drag the app over the old one in **Applications**.
 
 #### macOS: first launch
 

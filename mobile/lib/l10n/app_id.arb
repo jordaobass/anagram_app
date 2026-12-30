@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram jika terhubung, jika tidak bawaan sistem",
   "afEntradaSumiu": "Input “{nome}” hilang. Tuner mendengarkan dari bawaan sistem.",
   "afEntradaFalhou": "Input audio tidak terbuka. Periksa izin mikrofon sistem atau pilih input lain.",
-  "afCentsDica": "{cents} sen"
+  "afCentsDica": "{cents} sen",
+  "versaoNovaProcurar": "PERIKSA PEMBARUAN"
 }

@@ -97,4 +97,25 @@ void main() {
     expect(find.text('Você está na versão mais recente.'), findsNothing);
     expect(github.pedidos, hasLength(1), reason: 'só a consulta da abertura, antes de desligar');
   });
+
+  testWidgets('should_leave_the_notice_to_sparkle_and_offer_check_for_updates_on_the_mac', (tester) async {
+    final github = GithubFalso(tag: 'v9.9.9');
+    final sparkle = AtualizadorFalso();
+    await montarApp(tester,
+        github: github, overrides: [atualizadorNoAppProvider.overrideWithValue(sparkle)]);
+
+    expect(sparkle.pedidos, ['verificarEmSegundoPlano']);
+    expect(github.pedidos, isEmpty);
+    expect(_pontoNaEngrenagem(tester), isFalse, reason: 'a janela do Sparkle é o aviso (AV4)');
+
+    await _abrirConfiguracoes(tester);
+    expect(find.text('Você está na versão mais recente.'), findsNothing, reason: 'quem sabe a situação é o Sparkle');
+    final procurar = find.byKey(const ValueKey('versao-nova-procurar'));
+    await tester.ensureVisible(procurar);
+    await tester.pumpAndSettle();
+    expect(find.text('PROCURAR ATUALIZAÇÕES'), findsOneWidget);
+    await tester.tap(procurar);
+    await tester.pumpAndSettle();
+    expect(sparkle.pedidos, ['verificarEmSegundoPlano', 'verificarAgora']);
+  });
 }

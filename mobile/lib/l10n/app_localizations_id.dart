@@ -2244,4 +2244,7 @@ class AppLocalizationsId extends AppLocalizations {
   String afCentsDica(String cents) {
     return '$cents sen';
   }
+
+  @override
+  String get versaoNovaProcurar => 'PERIKSA PEMBARUAN';
 }

@@ -48,7 +48,8 @@ Intel. A versão Apple Silicon não abre em Mac Intel (o macOS diz que "não é 
 Sem anúncios e sem telemetria. O app conversa com a pedaleira pelo USB; a única chamada de rede é
 uma verificação opcional ao abrir (Windows, macOS e Linux) que pergunta ao GitHub qual é a última
 versão. Essa consulta envia apenas a versão do app (no cabeçalho User-Agent); como em toda conexão,
-o GitHub vê o seu endereço IP. Ela pode ser desligada em **Configurações › Atualizações**.
+o GitHub vê o seu endereço IP. Ela pode ser desligada em **Configurações › Atualizações**. No macOS,
+quando você aceita uma atualização, o app também a baixa dessa release do GitHub.
 
 Interface em **português, inglês, espanhol, francês e russo** (segue o idioma do sistema; dá para trocar em
 **Configurações**, na engrenagem).
@@ -161,6 +162,11 @@ Mantenha todos os arquivos juntos na pasta: a `hidapi.dll` é quem fala com a pe
 3. Na primeira vez, o macOS bloqueia porque o app ainda não é notarizado: abra **Ajustes do Sistema ›
    Privacidade e Segurança** e clique em **Abrir Mesmo Assim**. Ou, no Terminal:
    `xattr -cr "/Applications/Anagram App.app"`.
+
+- **Atualizar:** o próprio app oferece cada versão nova, ao abrir ou em **Anagram App › Check for
+  Updates…**: aceite a instalação e ele reabre na versão nova, depois de conferir a assinatura do
+  download. Uma cópia anterior a esse recurso precisa ser trocada à mão uma vez: baixe o
+  zip novo e arraste o app por cima do antigo em **Aplicativos**.
 
 #### macOS: primeira abertura
 

@@ -1,10 +1,11 @@
 // Falsos da verificação de versão nova: o GitHub roteirizado (nenhuma
-// chamada de rede de verdade), as preferências em memória e o registro
-// capturado para conferir a causa das falhas.
+// chamada de rede de verdade), o Sparkle do macOS (AV4), as preferências em
+// memória e o registro capturado para conferir a causa das falhas.
 import 'dart:convert';
 
 import 'package:anagram_app/dados/preferencias_versao.dart';
 import 'package:anagram_app/nucleo/registro.dart';
+import 'package:anagram_app/plataforma/atualizador_no_app.dart';
 import 'package:anagram_app/plataforma/consulta_http.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logger/logger.dart';
@@ -27,6 +28,23 @@ class GithubFalso implements ConsultaHttp {
     if (erro case final erro?) throw erro;
     return jsonEncode({'tag_name': tag, 'html_url': paginaDa(tag), 'prerelease': prerelease, 'draft': draft});
   }
+}
+
+/// O Sparkle do macOS (AV4): diz se está [ligado] e anota cada pedido.
+class AtualizadorFalso implements AtualizadorNoApp {
+  AtualizadorFalso({this.ligado = true});
+
+  final bool ligado;
+  final pedidos = <String>[];
+
+  @override
+  Future<bool> ativo() async => ligado;
+
+  @override
+  Future<void> verificarEmSegundoPlano() async => pedidos.add('verificarEmSegundoPlano');
+
+  @override
+  Future<void> verificarAgora() async => pedidos.add('verificarAgora');
 }
 
 class PreferenciasVersaoEmMemoria implements PreferenciasVersao {

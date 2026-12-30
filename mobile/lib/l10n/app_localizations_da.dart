@@ -2241,4 +2241,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String afCentsDica(String cents) {
     return '$cents cent';
   }
+
+  @override
+  String get versaoNovaProcurar => 'SØG EFTER OPDATERINGER';
 }

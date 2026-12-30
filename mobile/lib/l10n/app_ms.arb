@@ -624,5 +624,6 @@
   "afEntradaAutomaticaDetalhe": "Anagram jika disambung, jika tidak lalai sistem",
   "afEntradaSumiu": "Input “{nome}” hilang. Penala mendengar pada lalai sistem.",
   "afEntradaFalhou": "Input audio tidak dibuka. Semak kebenaran mikrofon sistem atau pilih input lain.",
-  "afCentsDica": "{cents} sen"
+  "afCentsDica": "{cents} sen",
+  "versaoNovaProcurar": "SEMAK KEMAS KINI"
 }

@@ -53,5 +53,20 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<!-- Atualização no app pelo Sparkle (DECISOES AV4). Vazia, a chave pública
+	     deixa o Sparkle desligado e vale o aviso da AV1 (é o caso de quem só
+	     desenvolve). Quem verifica é o Dart, ao abrir: o Sparkle não agenda nada,
+	     não manda o perfil do Mac e não instala sem a pessoa confirmar. O app é
+	     sandboxed, por isso a instalação passa pelo serviço do Sparkle. -->
+	<key>SUPublicEDKey</key>
+	<string></string>
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
 </dict>
 </plist>
